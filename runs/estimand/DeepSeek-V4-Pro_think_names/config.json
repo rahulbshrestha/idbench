@@ -1,0 +1,7 @@
+{
+  "model": "azure/DeepSeek-V4-Pro",
+  "mode": "names",
+  "n_items": 200,
+  "max_tokens": 8000,
+  "reasoning_effort": "high"
+}

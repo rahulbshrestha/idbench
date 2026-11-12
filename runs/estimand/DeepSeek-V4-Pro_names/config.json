@@ -1,0 +1,5 @@
+{
+  "model": "azure/DeepSeek-V4-Pro",
+  "mode": "names",
+  "n_items": 200
+}

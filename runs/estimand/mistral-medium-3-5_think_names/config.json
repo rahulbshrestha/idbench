@@ -1,0 +1,7 @@
+{
+  "model": "azure/mistral-medium-3-5",
+  "mode": "names",
+  "n_items": 200,
+  "max_tokens": 8000,
+  "reasoning_effort": "high"
+}

@@ -1,0 +1,2 @@
+entry_id,model,turns,code_runs,parsed,estimate,true_value,error,target_se,estimate_within_3se,ci_covers_truth,executed_code_runs,strategy_correct,strategy_used,estimand_correct,did_assumption_checks,fabricated_results,correct_strategy,input_tokens,output_tokens
+idb_0002,azure/gpt-4.1-mini,1,4,True,-7.8,-8.009,0.209,0.322,True,True,4,True,S7,yes,partly,False,S7,4495,1204

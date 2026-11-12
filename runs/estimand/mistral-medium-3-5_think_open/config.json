@@ -1,0 +1,8 @@
+{
+  "model": "azure/mistral-medium-3-5",
+  "mode": "open",
+  "n_items": 200,
+  "max_tokens": 8000,
+  "reasoning_effort": "high",
+  "judge_model": "azure/claude-sonnet-5-5"
+}

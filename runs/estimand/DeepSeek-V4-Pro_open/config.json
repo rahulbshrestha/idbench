@@ -1,0 +1,6 @@
+{
+  "model": "azure/DeepSeek-V4-Pro",
+  "mode": "open",
+  "n_items": 200,
+  "judge_model": "azure/claude-sonnet-5-5"
+}

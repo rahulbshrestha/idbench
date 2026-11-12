@@ -1,0 +1,8 @@
+{
+  "model": "azure/Kimi-K2.6",
+  "mode": "open",
+  "n_items": 200,
+  "max_tokens": 8000,
+  "reasoning_effort": null,
+  "judge_model": "azure/claude-sonnet-5-5"
+}

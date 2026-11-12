@@ -1,0 +1,2 @@
+entry_id,model,turns,code_runs,parsed,strategy_answer,strategy_correct,identifiable_correct,estimate,true_value,error,target_se,estimate_within_3se,ci_covers_truth,correct_strategy,input_tokens,output_tokens
+idb_0001,azure/gpt-4.1-mini,1,4,True,S48,True,True,54.68,100.717,-46.037,2.868,False,False,S48,6552,2626

@@ -1,0 +1,5 @@
+{
+  "model": "azure/mistral-medium-3-5",
+  "mode": "names",
+  "n_items": 200
+}

@@ -1,0 +1,6 @@
+{
+  "model": "azure/gpt-5-mini",
+  "mode": "open",
+  "n_items": 200,
+  "judge_model": "azure/claude-sonnet-5-5"
+}

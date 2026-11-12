@@ -1,0 +1,75 @@
+{
+  "retrieved": "2026-11-09",
+  "workbooks": [
+    {
+      "name": "strategy_assumptions",
+      "title": "strategy_assumptions",
+      "spreadsheet_id": "12nRS-TgfVBKLJeiCYY91kU8-E8Z5C5oJvQOVU0TaxBA",
+      "revision_id": "APfK_pCrmb1aZ13ZL9Fequ8G5AAhvI_ghogNwY2zd-ud3p_8KGXJy307mc9FveUr-9_v2ldhGQk-PtKwgWbb-uL_HrTqIuUzCVW5M27sxSw",
+      "url": "https://docs.google.com/spreadsheets/d/12nRS-TgfVBKLJeiCYY91kU8-E8Z5C5oJvQOVU0TaxBA",
+      "tabs": [
+        {
+          "tab": "By code",
+          "rows": 64,
+          "cols": 12,
+          "cell_notes": 0,
+          "used_for": "strategies.csv"
+        },
+        {
+          "tab": "Assumption detail",
+          "rows": 380,
+          "cols": 9,
+          "cell_notes": 0,
+          "used_for": "assumptions.csv"
+        },
+        {
+          "tab": "Notes",
+          "rows": 19,
+          "cols": 2,
+          "cell_notes": 0,
+          "used_for": "README.md (Glossary and changelog)"
+        }
+      ],
+      "previous_spreadsheet_id": "1V5X8FrccLGOITfpYKBqhpaxIehCNN5JhV77t86stj2s",
+      "retrieved": "2026-11-10",
+      "changes": "2026-11-10: new sheet adds \"How to violate it in the ground-truth SCM\" and \"Where the violation must show\" to Assumption detail, and two Notes rows defining them. No existing cell changed."
+    },
+    {
+      "name": "smoking_cancer_estimands",
+      "title": "smoking_cancer_estimands",
+      "spreadsheet_id": "1Som6whD8oKwkDsRtskySUazS26Kxon0PNxAxCqXIW94",
+      "revision_id": "APfK_pDNoe0wwlYuFCq_JxGRvWKWF7QpjuX-dJOsGjLmUwNcce-uNnha7M_7RfBfSpdnJf2_KG8TFw7HV91SVrxV8hW_UmqQVCXTN8JOkEI",
+      "url": "https://docs.google.com/spreadsheets/d/1Som6whD8oKwkDsRtskySUazS26Kxon0PNxAxCqXIW94",
+      "tabs": [
+        {
+          "tab": "Estimands",
+          "rows": 40,
+          "cols": 12,
+          "cell_notes": 0,
+          "used_for": "estimands.csv"
+        },
+        {
+          "tab": "Estimands (copy)",
+          "rows": 40,
+          "cols": 12,
+          "cell_notes": 0,
+          "note": "Identical to the Estimands tab on retrieval; not saved.",
+          "used_for": "not used (identical to Estimands)"
+        },
+        {
+          "tab": "Notation",
+          "rows": 26,
+          "cols": 3,
+          "cell_notes": 0,
+          "used_for": "README.md (Notation)"
+        }
+      ]
+    }
+  ],
+  "files": [
+    "estimands.csv",
+    "strategies.csv",
+    "assumptions.csv"
+  ],
+  "built_by": "python -m idbench.master_lists <raw export dir>"
+}

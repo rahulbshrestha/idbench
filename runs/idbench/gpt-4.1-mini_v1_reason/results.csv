@@ -1,0 +1,2 @@
+entry_id,model,mode,estimand_correct,did_assumption_checks,strategy_proposed_code,strategy_correct,estimation_plan_correct,correct_strategy,input_tokens,output_tokens
+idb_0002,azure/gpt-4.1-mini,reason,partly,partly,S7,False,False,S7,986,1404
