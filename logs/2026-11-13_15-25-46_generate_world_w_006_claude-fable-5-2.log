@@ -1,0 +1,19 @@
+====================================================================================================
+      what: generate_world_w_006_claude-fable-5-2
+   started: 2026-11-13T15:25:46
+   command: python -m idbench.generate --world w_006 --model fable --rounds 3
+       cwd: /Users/rshrestha/projects/idbench
+    python: 3.12.15 (/Users/rshrestha/miniconda3/envs/idbench/bin/python)
+      host: ei-lagoon.is.localnet
+       git: b3aff5c (uncommitted changes)
+     model: azure/claude-fable-5-2
+story_model: azure/claude-opus-5-5
+      args: {"world": "w_006", "model": "fable", "story_model": "opus", "rounds": 3, "max_tokens": 64000, "timeout": 1800}
+   outputs: /Users/rshrestha/projects/idbench/data/worlds_gen/claude-fable-5-2/w_006
+====================================================================================================
+[log] /Users/rshrestha/projects/idbench/logs/2026-11-13_15-25-46_generate_world_w_006_claude-fable-5-2.log
+[w_006] round 1: calling azure/claude-fable-5-2 ...
+====================================================================================================
+    status: interrupted (SIGTERM)
+  duration: 288.8s
+  finished: 2026-11-13T15:30:35

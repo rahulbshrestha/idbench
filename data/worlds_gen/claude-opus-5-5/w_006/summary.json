@@ -1,0 +1,24 @@
+{
+ "world_id": "w_006",
+ "model": "azure/claude-opus-5-5",
+ "story_model": "azure/claude-opus-5-5",
+ "effort": "high",
+ "rounds": [
+  {
+   "round": 1,
+   "effort": "high",
+   "seconds": 292.3,
+   "usage": {
+    "input_tokens": 24071,
+    "output_tokens": 31375
+   },
+   "finish_reason": "stop",
+   "error": null,
+   "reasoning_chars": 23531,
+   "passed": true,
+   "problems": []
+  }
+ ],
+ "accepted": "/Users/rshrestha/projects/idbench/idbench/worlds/generated/claude-opus-5-5/w_006.py",
+ "passed": true
+}

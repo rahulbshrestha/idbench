@@ -164,7 +164,7 @@ def _read_key() -> str:
     return key
 
 
-def make_client():
+def make_client(timeout: float = 120):
     import httpx
     from openai import OpenAI
 
@@ -173,7 +173,7 @@ def make_client():
         base_url=os.environ.get("IDBENCH_BASE_URL", DEFAULT_BASE_URL),
         api_key=key,
         default_headers={"x-bf-vk": key},
-        http_client=httpx.Client(verify=False, timeout=120),
+        http_client=httpx.Client(verify=False, timeout=timeout),
     )
 
 
@@ -213,7 +213,7 @@ def _is_openai_reasoning(model: str) -> bool:
     return re.search(r"(^|/)(gpt-5|o\d)", model) is not None
 
 
-def _call_responses(client, model, system, prompt, effort):
+def _call_responses(client, model, system, prompt, effort, temperature=None):
     """OpenAI reasoning models: the Responses API is the only way to get a reasoning summary
     (chat completions returns just a token count). The raw chain of thought is never exposed."""
     resp = client.responses.create(
@@ -238,7 +238,7 @@ def _call_responses(client, model, system, prompt, effort):
     }
 
 
-def _call_chat(client, model, system, prompt, effort):
+def _call_chat(client, model, system, prompt, effort, temperature=None):
     """Other models via chat completions. Thinking models (Kimi, DeepSeek with reasoning_effort) return
     their trace in message.reasoning_content. Mistral returns content as a list of chunks whose
     thinking text the gateway strips, so only the final text is recoverable."""
@@ -246,6 +246,8 @@ def _call_chat(client, model, system, prompt, effort):
     # temperature is only pinned to 0 when thinking is not requested.
     params = {"max_tokens": MAX_TOKENS, "reasoning_effort": effort} if effort else \
              {"temperature": 0, "max_tokens": MAX_TOKENS}
+    if temperature is not None and not effort:  # caller overrides the greedy default (e.g. for generation)
+        params["temperature"] = temperature
     resp = client.chat.completions.create(
         model=model,
         messages=[{"role": "system", "content": system}, {"role": "user", "content": prompt}],
@@ -285,14 +287,14 @@ def _call_chat(client, model, system, prompt, effort):
 
 
 def chat_full(client, model: str, system: str, prompt: str, effort: str | None = None,
-              retries: int = 3) -> dict:
+              retries: int = 3, temperature: float | None = None) -> dict:
     """One call with retries. Returns text, reasoning (trace or summary, if the model exposes one),
     finish_reason, token usage and error."""
     err = None
     call = _call_responses if _is_openai_reasoning(model) else _call_chat
     for attempt in range(retries):
         try:
-            return {**call(client, model, system, prompt, effort), "error": None}
+            return {**call(client, model, system, prompt, effort, temperature), "error": None}
         except Exception as e:  # network or gateway errors: back off and retry
             err = f"{type(e).__name__}: {e}"
             time.sleep(2 ** attempt)
@@ -465,6 +467,9 @@ def main() -> None:
     s = sub.add_parser("score", help="print the report for a saved run")
     s.add_argument("run_dir")
     a = p.parse_args()
+    from idbench import logs
+    logs.start(f"estimand_task_{a.cmd}" + (f"_{a.mode}_{a.model.split('/')[-1]}" if a.cmd == "run" else ""),
+               args=vars(a))
 
     if a.cmd == "build":
         df = build_dataset()

@@ -22,6 +22,8 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+from . import logs
+
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -512,6 +514,8 @@ def main():
     run_name = a.run_name or f"{a.model.replace('/', '_')}_{a.version}_{a.mode}_{datetime.now():%Y%m%d_%H%M%S}"
     run_dir = ROOT / "runs" / "idbench" / run_name
     run_dir.mkdir(parents=True, exist_ok=True)
+    logs.start(f"test_{a.mode}_{a.model.split('/')[-1]}_{a.version}_{'-'.join(meta.entry_id)}",
+               model=a.model, judge_model=a.judge_model, args=vars(a), outputs=str(run_dir))
     client = make_client()
 
     rows = []
@@ -533,6 +537,7 @@ def main():
             print(json.dumps(r["judge"], indent=2, ensure_ascii=False))
     pd.DataFrame(rows).to_csv(run_dir / "results.csv", index=False)
     print(f"Saved to {run_dir}")
+    logs.note(entries=len(rows), results_csv=str(run_dir / "results.csv"))
 
 
 if __name__ == "__main__":

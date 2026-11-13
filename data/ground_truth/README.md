@@ -64,6 +64,28 @@ Lists inside a cell are `;`-separated.
 
 The consistency recipe (63 strategies) and the no-interference recipe (58 strategies) are identical wherever they appear.
 
+### estimands_final.csv and strategies_final.csv (the final design)
+
+The benchmark uses 12 estimands, chosen so that no causal question maps to two of them:
+ATE, ATT, CATE, LATE, QTE, DOSE_RESPONSE, DTR, CDE, NDE, NIE, SPILLOVER, PN.
+
+- `estimands_final.csv` has the same columns as estimands.csv, plus:
+  - `row_full`: the row in the full list.
+  - `distinguishing_feature`: what a causal question must say to single out this estimand.
+  - `absorbs`: dropped estimands that are special cases or relabelings of this one. Questions of that kind map here.
+  - `reattached`: strategies moved here from a dropped estimand. Its strategy links include them:
+    - S29 and S31 to CATE (local, at the cutoff);
+    - S30 to LATE (local);
+    - S48 to DTR;
+    - S44 to ATT.
+- `strategies_final.csv` has the same columns as strategies.csv. It holds the 42 strategies linked to the final
+  estimands, with main_for / added_for / bounds_for recomputed for the 12, plus `n_final_estimands`.
+- assumptions.csv applies unchanged, since it is keyed by strategy code.
+- In code, read these with `catalog.estimands(final=True)`, `catalog.strategies(final=True)` and
+  `catalog.candidates(key, final=True)`.
+- To rebuild: `python -m idbench.final_design`. The design (which estimands to keep, the reattachments, and the
+  features) lives in that script.
+
 ## Rebuilding
 
 Export each sheet tab to CSV under a raw folder (`<raw>/smoking_cancer_estimands/estimands.csv`,

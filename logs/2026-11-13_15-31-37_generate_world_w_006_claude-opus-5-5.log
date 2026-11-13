@@ -1,0 +1,52 @@
+====================================================================================================
+      what: generate_world_w_006_claude-opus-5-5
+   started: 2026-11-13T15:31:37
+   command: python -m idbench.generate --world w_006 --model opus --effort high --rounds 3
+       cwd: /Users/rshrestha/projects/idbench
+    python: 3.12.15 (/Users/rshrestha/miniconda3/envs/idbench/bin/python)
+      host: ei-lagoon.is.localnet
+       git: b3aff5c (uncommitted changes)
+     model: azure/claude-opus-5-5
+story_model: azure/claude-opus-5-5
+      args: {"world": "w_006", "model": "opus", "story_model": "opus", "rounds": 3, "effort": "high", "max_tokens": 64000, "timeout": 1800}
+    effort: high
+   outputs: /Users/rshrestha/projects/idbench/data/worlds_gen/claude-opus-5-5/w_006
+====================================================================================================
+[log] /Users/rshrestha/projects/idbench/logs/2026-11-13_15-31-37_generate_world_w_006_claude-opus-5-5.log
+[w_006] round 1: calling azure/claude-opus-5-5 (thinking: high) ...
+[w_006] round 1 ... 30s: thinking (reasoning 3,237 chars, reply 0 chars)
+[w_006] round 1 ... 61s: thinking (reasoning 6,691 chars, reply 0 chars)
+[w_006] round 1 ... 92s: thinking (reasoning 9,780 chars, reply 0 chars)
+[w_006] round 1 ... 122s: thinking (reasoning 13,407 chars, reply 0 chars)
+[w_006] round 1 ... 153s: thinking (reasoning 16,345 chars, reply 0 chars)
+[w_006] round 1 ... 184s: thinking (reasoning 19,923 chars, reply 0 chars)
+[w_006] round 1 ... 215s: thinking (reasoning 22,699 chars, reply 0 chars)
+[w_006] round 1 ... 245s: writing (reasoning 23,531 chars, reply 6,531 chars)
+[w_006] round 1 ... 275s: writing (reasoning 23,531 chars, reply 17,125 chars)
+[w_006] round 1: reply in 292.3s, usage {'input_tokens': 24071, 'output_tokens': 31375}, reasoning 23,531 chars, finish stop
+[w_006] round 1: PASSED  truth={'value': -0.0854, 'att': -0.0898, 'risk_difference_ate': -0.0859, 'weight_path_approx': -0.0444, 'medication_path_approx': -0.0528, 'share_enrolled': 0.6688}  variables=15
+   ok  [target] AIPW: per-arm outcome regressions + logistic propensity on s S7    est=-0.084 err=+0.001 se=0.017
+   ok  [decoy ] 2SLS: distance to program building as instrument, with covar S16   est=-0.468 err=-0.383 se=0.076
+   ok  [decoy ] Wald: lives within 2.5 km of the program building            S16   est=-0.522 err=-0.437 se=0.122
+   ok  [decoy ] fuzzy RD at HbA1c 6.0% (6.0 vs 5.9 bins)                     S30   est=0.396 err=+0.482 se=0.050
+   ok  [info  ] fuzzy RD at HbA1c 6.0% (local linear, bandwidth 0.3)         S30   est=0.366 err=+0.452 se=0.077
+   ok  [decoy ] front-door through 6-month weight change                     S14   est=-0.029 err=+0.057 se=0.008
+   ok  [decoy ] naive difference in means                                    None  est=-0.029 err=+0.056 se=0.011
+   ok  [data] propensity overlap (share with estimated propensity in (0.02 S7.1       value=0.995 violated=False expected=False
+   ok  [data] clinic × HbA1c band × slot cells with only enrolled or only  S7.1       value=0 violated=False expected=False
+   ok  [data] first-stage F of enrollment on distance to program building  S16.1      value=138.34 violated=False expected=False
+   ok  [data] enrollment jump between HbA1c 5.9% and 6.0% (difference, t)  S30.1      value=[0.307, 17.56] violated=False expected=False
+   ok  [data] difference in 6-month weight change, enrolled minus not (kg, S14.1      value=[-3.795, -62.48] violated=False expected=False
+[w_006] round 1: card -> /Users/rshrestha/projects/idbench/data/worlds_gen/claude-opus-5-5/w_006/card.md  scores {'target_z': 0.06, 'min_decoy_miss_ratio': 1.19, 'decoys_detected_in_data': 0, 'n_decoys': 3, 'checks_passed': '12/12'}
+{
+ "world_id": "w_006",
+ "model": "azure/claude-opus-5-5",
+ "passed": true,
+ "rounds": 1,
+ "accepted": "/Users/rshrestha/projects/idbench/idbench/worlds/generated/claude-opus-5-5/w_006.py"
+}
+====================================================================================================
+    status: finished
+  duration: 306.2s
+   results: {"passed": true, "rounds": 1, "accepted": "/Users/rshrestha/projects/idbench/idbench/worlds/generated/claude-opus-5-5/w_006.py"}
+  finished: 2026-11-13T15:36:43

@@ -1,0 +1,126 @@
+world_id,estimand,strategy,strategy_name,link,domain,visibility,replicate
+w_001,ATE,S1,Randomization,main,sociology_crime_law,data,1
+w_002,ATE,S1,Randomization,main,development_urban_transport,description,2
+w_003,ATE,S1,Randomization,main,business_platforms,data + description,3
+w_004,ATE,S1,Randomization,main,political_science,data,4
+w_005,ATE,S1,Randomization,main,environment_agriculture_energy,description,5
+w_006,ATE,S7,Backdoor adjustment,main,public_health,description,1
+w_007,ATE,S7,Backdoor adjustment,main,labor_public_econ,data + description,2
+w_008,ATE,S7,Backdoor adjustment,main,clinical_medicine,data,3
+w_009,ATE,S7,Backdoor adjustment,main,psychology_behavior,description,4
+w_010,ATE,S7,Backdoor adjustment,main,education,data + description,5
+w_011,ATT,S1,Randomization,main,environment_agriculture_energy,data + description,1
+w_012,ATT,S1,Randomization,main,psychology_behavior,data,2
+w_013,ATT,S1,Randomization,main,clinical_medicine,description,3
+w_014,ATT,S1,Randomization,main,political_science,data + description,4
+w_015,ATT,S1,Randomization,main,education,data,5
+w_016,ATT,S7,Backdoor adjustment,main,sociology_crime_law,data,1
+w_017,ATT,S7,Backdoor adjustment,main,labor_public_econ,description,2
+w_018,ATT,S7,Backdoor adjustment,main,development_urban_transport,data + description,3
+w_019,ATT,S7,Backdoor adjustment,main,business_platforms,data,4
+w_020,ATT,S7,Backdoor adjustment,main,public_health,description,5
+w_021,ATT,S34,DiD,main,business_platforms,description,1
+w_022,ATT,S34,DiD,main,psychology_behavior,data + description,2
+w_023,ATT,S34,DiD,main,political_science,data,3
+w_024,ATT,S34,DiD,main,clinical_medicine,description,4
+w_025,ATT,S34,DiD,main,education,data + description,5
+w_026,ATT,S35,Staggered DiD,main,environment_agriculture_energy,data + description,1
+w_027,ATT,S35,Staggered DiD,main,sociology_crime_law,data,2
+w_028,ATT,S35,Staggered DiD,main,public_health,description,3
+w_029,ATT,S35,Staggered DiD,main,development_urban_transport,data + description,4
+w_030,ATT,S35,Staggered DiD,main,labor_public_econ,data,5
+w_031,ATT,S36,Triple differences,main,business_platforms,data,1
+w_032,ATT,S36,Triple differences,main,education,description,2
+w_033,ATT,S36,Triple differences,main,political_science,data + description,3
+w_034,ATT,S36,Triple differences,main,psychology_behavior,data,4
+w_035,ATT,S36,Triple differences,main,development_urban_transport,description,5
+w_036,ATT,S41,Synthetic control,main,public_health,description,1
+w_037,ATT,S41,Synthetic control,main,environment_agriculture_energy,data + description,2
+w_038,ATT,S41,Synthetic control,main,clinical_medicine,data,3
+w_039,ATT,S41,Synthetic control,main,sociology_crime_law,description,4
+w_040,ATT,S41,Synthetic control,main,labor_public_econ,data + description,5
+w_041,ATT,S42,Factor models,main,environment_agriculture_energy,data + description,1
+w_042,ATT,S42,Factor models,main,sociology_crime_law,data,2
+w_043,ATT,S42,Factor models,main,development_urban_transport,description,3
+w_044,ATT,S42,Factor models,main,political_science,data + description,4
+w_045,ATT,S42,Factor models,main,labor_public_econ,data,5
+w_046,ATT,S43,Synthetic DiD,main,clinical_medicine,data,1
+w_047,ATT,S43,Synthetic DiD,main,psychology_behavior,description,2
+w_048,ATT,S43,Synthetic DiD,main,education,data + description,3
+w_049,ATT,S43,Synthetic DiD,main,business_platforms,data,4
+w_050,ATT,S43,Synthetic DiD,main,public_health,description,5
+w_051,CATE,S1,Randomization,main,sociology_crime_law,description,1
+w_052,CATE,S1,Randomization,main,labor_public_econ,data + description,2
+w_053,CATE,S1,Randomization,main,education,data,3
+w_054,CATE,S1,Randomization,main,environment_agriculture_energy,description,4
+w_055,CATE,S1,Randomization,main,development_urban_transport,data + description,5
+w_056,CATE,S7,Backdoor adjustment,main,clinical_medicine,data + description,1
+w_057,CATE,S7,Backdoor adjustment,main,public_health,data,2
+w_058,CATE,S7,Backdoor adjustment,main,political_science,description,3
+w_059,CATE,S7,Backdoor adjustment,main,psychology_behavior,data + description,4
+w_060,CATE,S7,Backdoor adjustment,main,business_platforms,data,5
+w_061,LATE,S16,IV,main,public_health,data,1
+w_062,LATE,S16,IV,main,development_urban_transport,description,2
+w_063,LATE,S16,IV,main,business_platforms,data + description,3
+w_064,LATE,S16,IV,main,political_science,data,4
+w_065,LATE,S16,IV,main,labor_public_econ,description,5
+w_066,QTE,S1,Randomization,main,sociology_crime_law,description,1
+w_067,QTE,S1,Randomization,main,environment_agriculture_energy,data + description,2
+w_068,QTE,S1,Randomization,main,education,data,3
+w_069,QTE,S1,Randomization,main,psychology_behavior,description,4
+w_070,QTE,S1,Randomization,main,clinical_medicine,data + description,5
+w_071,QTE,S7,Backdoor adjustment,main,business_platforms,data + description,1
+w_072,QTE,S7,Backdoor adjustment,main,political_science,data,2
+w_073,QTE,S7,Backdoor adjustment,main,public_health,description,3
+w_074,QTE,S7,Backdoor adjustment,main,sociology_crime_law,data + description,4
+w_075,QTE,S7,Backdoor adjustment,main,development_urban_transport,data,5
+w_076,DOSE_RESPONSE,S2,Randomized dose,main,clinical_medicine,data,1
+w_077,DOSE_RESPONSE,S2,Randomized dose,main,environment_agriculture_energy,description,2
+w_078,DOSE_RESPONSE,S2,Randomized dose,main,labor_public_econ,data + description,3
+w_079,DOSE_RESPONSE,S2,Randomized dose,main,education,data,4
+w_080,DOSE_RESPONSE,S2,Randomized dose,main,psychology_behavior,description,5
+w_081,DOSE_RESPONSE,S7,Backdoor adjustment,main,education,description,1
+w_082,DOSE_RESPONSE,S7,Backdoor adjustment,main,sociology_crime_law,data + description,2
+w_083,DOSE_RESPONSE,S7,Backdoor adjustment,main,business_platforms,data,3
+w_084,DOSE_RESPONSE,S7,Backdoor adjustment,main,political_science,description,4
+w_085,DOSE_RESPONSE,S7,Backdoor adjustment,main,labor_public_econ,data + description,5
+w_086,DTR,S4,Sequential randomization,main,environment_agriculture_energy,data + description,1
+w_087,DTR,S4,Sequential randomization,main,public_health,data,2
+w_088,DTR,S4,Sequential randomization,main,psychology_behavior,description,3
+w_089,DTR,S4,Sequential randomization,main,development_urban_transport,data + description,4
+w_090,DTR,S4,Sequential randomization,main,clinical_medicine,data,5
+w_091,DTR,S45,Sequential exchangeability with g-methods,main,labor_public_econ,data,1
+w_092,DTR,S45,Sequential exchangeability with g-methods,main,clinical_medicine,description,2
+w_093,DTR,S45,Sequential exchangeability with g-methods,main,public_health,data + description,3
+w_094,DTR,S45,Sequential exchangeability with g-methods,main,sociology_crime_law,data,4
+w_095,DTR,S45,Sequential exchangeability with g-methods,main,development_urban_transport,description,5
+w_096,CDE,S49,Randomized treatment and mediator,main,environment_agriculture_energy,description,1
+w_097,CDE,S49,Randomized treatment and mediator,main,business_platforms,data + description,2
+w_098,CDE,S49,Randomized treatment and mediator,main,political_science,data,3
+w_099,CDE,S49,Randomized treatment and mediator,main,education,description,4
+w_100,CDE,S49,Randomized treatment and mediator,main,psychology_behavior,data + description,5
+w_101,CDE,S50,No unmeasured treatment or mediator confounding,main,development_urban_transport,data + description,1
+w_102,CDE,S50,No unmeasured treatment or mediator confounding,main,business_platforms,data,2
+w_103,CDE,S50,No unmeasured treatment or mediator confounding,main,clinical_medicine,description,3
+w_104,CDE,S50,No unmeasured treatment or mediator confounding,main,labor_public_econ,data + description,4
+w_105,CDE,S50,No unmeasured treatment or mediator confounding,main,public_health,data,5
+w_106,NDE,S51,Imai et al. sequential ignorability,main,political_science,data,1
+w_107,NDE,S51,Imai et al. sequential ignorability,main,education,description,2
+w_108,NDE,S51,Imai et al. sequential ignorability,main,environment_agriculture_energy,data + description,3
+w_109,NDE,S51,Imai et al. sequential ignorability,main,psychology_behavior,data,4
+w_110,NDE,S51,Imai et al. sequential ignorability,main,sociology_crime_law,description,5
+w_111,NIE,S51,Imai et al. sequential ignorability,main,political_science,description,1
+w_112,NIE,S51,Imai et al. sequential ignorability,main,sociology_crime_law,data + description,2
+w_113,NIE,S51,Imai et al. sequential ignorability,main,education,data,3
+w_114,NIE,S51,Imai et al. sequential ignorability,main,development_urban_transport,description,4
+w_115,NIE,S51,Imai et al. sequential ignorability,main,psychology_behavior,data + description,5
+w_116,SPILLOVER,S6,Two-stage randomization,main,public_health,data + description,1
+w_117,SPILLOVER,S6,Two-stage randomization,main,business_platforms,data,2
+w_118,SPILLOVER,S6,Two-stage randomization,main,labor_public_econ,description,3
+w_119,SPILLOVER,S6,Two-stage randomization,main,environment_agriculture_energy,data + description,4
+w_120,SPILLOVER,S6,Two-stage randomization,main,clinical_medicine,data,5
+w_121,PN,S59,Experimental and observational data plus monotonicity,main,labor_public_econ,data,1
+w_122,PN,S59,Experimental and observational data plus monotonicity,main,education,description,2
+w_123,PN,S59,Experimental and observational data plus monotonicity,main,development_urban_transport,data + description,3
+w_124,PN,S59,Experimental and observational data plus monotonicity,main,environment_agriculture_energy,data,4
+w_125,PN,S59,Experimental and observational data plus monotonicity,main,public_health,description,5

@@ -31,7 +31,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import catalog
+from . import catalog, logs
 from .estimators import bootstrap_se
 from .worlds import bp_monitoring, cardiac_rehab, cgm_coverage, tutoring
 
@@ -149,7 +149,9 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--version", default="v1", choices=list(VERSIONS))
     a = p.parse_args()
+    logs.start(f"build_{a.version}", outputs=str(ROOT / "data" / "idbench" / a.version))
     meta, out = build(a.version)
+    logs.note(entries=len(meta), verified=int(meta.verified.sum()))
     for _, r in meta.iterrows():
         print(f"\n{r.entry_id}  {r.dataset_file}  {r.n_variables} variables  estimand={r.estimand}  "
               f"answer={r.answer_strategy or 'none'}  true={r.true_value}  verified={r.verified}")

@@ -1,0 +1,5 @@
+started,what,status,seconds,results,command,log_file
+2026-11-13T15:22:38,plan,finished,0.0,"{""worlds"": 125}",python -m idbench.plan,2026-11-13_15-22-38_plan.log
+2026-11-13T15:25:46,generate_world_w_006_claude-fable-5-2,interrupted (SIGTERM),288.8,{},python -m idbench.generate --world w_006 --model fable --rounds 3,2026-11-13_15-25-46_generate_world_w_006_claude-fable-5-2.log
+2026-11-13T15:30:50,generate_world_w_006_claude-opus-5-5,interrupted (SIGTERM),15.3,{},python -m idbench.generate --world w_006 --model opus --rounds 3,2026-11-13_15-30-50_generate_world_w_006_claude-opus-5-5.log
+2026-11-13T15:31:37,generate_world_w_006_claude-opus-5-5,finished,306.2,"{""passed"": true, ""rounds"": 1, ""accepted"": ""/Users/rshrestha/projects/idbench/idbench/worlds/generated/claude-opus-5-5/w_006.py""}",python -m idbench.generate --world w_006 --model opus --effort high --rounds 3,2026-11-13_15-31-37_generate_world_w_006_claude-opus-5-5.log

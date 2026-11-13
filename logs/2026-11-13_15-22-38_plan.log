@@ -1,0 +1,19 @@
+====================================================================================================
+      what: plan
+   started: 2026-11-13T15:22:38
+   command: python -m idbench.plan
+       cwd: /Users/rshrestha/projects/idbench
+    python: 3.12.15 (/Users/rshrestha/miniconda3/envs/idbench/bin/python)
+      host: ei-lagoon.is.localnet
+       git: b3aff5c (uncommitted changes)
+   outputs: /Users/rshrestha/projects/idbench/data/plan/plan.csv
+====================================================================================================
+[log] /Users/rshrestha/projects/idbench/logs/2026-11-13_15-22-38_plan.log
+125 worlds from 25 pairs -> /Users/rshrestha/projects/idbench/data/plan/plan.csv
+per domain: {'development_urban_transport': 13, 'environment_agriculture_energy': 13, 'public_health': 13, 'labor_public_econ': 13, 'education': 13, 'sociology_crime_law': 12, 'business_platforms': 12, 'political_science': 12, 'clinical_medicine': 12, 'psychology_behavior': 12}
+per visibility: {'data': 42, 'description': 42, 'data + description': 41}
+====================================================================================================
+    status: finished
+  duration: 0.0s
+   results: {"worlds": 125}
+  finished: 2026-11-13T15:22:38

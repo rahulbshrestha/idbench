@@ -1,0 +1,489 @@
+{
+ "domain": "clinical_medicine",
+ "keys": [
+  "SINGLE_UNIT",
+  "ATT_GT",
+  "NDE",
+  "SEPARABLE",
+  "DIRECT_INTERFERENCE",
+  "QTT",
+  "NIE",
+  "CATE",
+  "ATE",
+  "PS"
+ ],
+ "attempt": 1,
+ "model": "azure/claude-opus-5-5",
+ "effort": null,
+ "temperature": 1.0,
+ "seconds": 253.0,
+ "prompt": "Write 10 study stories for the domain below, one per estimand listed. Each story is the seed for a\nsynthetic dataset: we will later write a structural causal model that matches the story, simulate 10-20 recorded\nvariables from it, and ask a model under test to answer the causal question. In that dataset the target strategy\nwill work and the tempting strategies will fail because some assumption is broken.\n\nDOMAIN: Clinical medicine: hospitals, trials, treatments, devices, surgery, nursing, pharmacy.\n\nESTIMANDS (one story each, in this order):\n- SINGLE_UNIT: Single Treated Unit Effect. Definition: Y_1t(1) − Y_1t(0).\n  Strategies that can identify it (pick target_strategy from these): S41 Synthetic control (main); S42 Factor models (main); S43 Synthetic DiD (main); S44 Interrupted time series (main)\n- ATT_GT: Group-Time Average Treatment Effect on the Treated (ATT(g,t)). Definition: E[Y_t(a) − Y_t(∞) | A=a], where A is the adoption year and ∞ means never.\n  Strategies that can identify it (pick target_strategy from these): S35 Staggered DiD (main); S42 Factor models (main)\n- NDE: Natural Direct Effect (NDE). Definition: E[Y(1,M(0)) − Y(0,M(0))].\n  Strategies that can identify it (pick target_strategy from these): S51 Imai et al. sequential ignorability (main); S55 IV mediation (added, local); S56 DiD mediation (added, local); S53 Bounds without cross-world assumption (bounds)\n- SEPARABLE: Separable Effect. Definition: E[Y(n=1, c=1)] − E[Y(n=1, c=0)], where combustion c acts only through tar M and nicotine n doesn't act through tar.\n  Strategies that can identify it (pick target_strategy from these): S54 Separable effects identification (main)\n- DIRECT_INTERFERENCE: Direct Effect under Interference. Definition: E[Y(1,α) − Y(0,α)].\n  Strategies that can identify it (pick target_strategy from these): S6 Two-stage randomization (main); S11 Exposure mapping (added)\n- QTT: Quantile Treatment Effect on the Treated (QTT). Definition: Q_q[Y(1) | T=1] − Q_q[Y(0) | T=1].\n  Strategies that can identify it (pick target_strategy from these): S1 Randomization (main); S7 Backdoor adjustment (main); S40 Changes-in-changes (added)\n- NIE: Natural Indirect Effect (NIE). Definition: E[Y(1,M(1)) − Y(1,M(0))].\n  Strategies that can identify it (pick target_strategy from these): S51 Imai et al. sequential ignorability (main); S55 IV mediation (added, local); S56 DiD mediation (added, local); S53 Bounds without cross-world assumption (bounds)\n- CATE: Conditional Average Treatment Effect (CATE). Definition: E[Y(1) − Y(0) | X=x].\n  Strategies that can identify it (pick target_strategy from these): S1 Randomization (main); S7 Backdoor adjustment (main); S12 Transportability (added); S15 Proximal inference (added); S63 Worst-case bounds (bounds)\n- ATE: Average Treatment Effect (ATE). Definition: E[Y(1) − Y(0)].\n  Strategies that can identify it (pick target_strategy from these): S1 Randomization (main); S7 Backdoor adjustment (main); S12 Transportability (added); S13 Surrogate index (added); S14 Front-door adjustment (added); S15 Proximal inference (added); S18 IV with homogeneity (added); S19 IV with full support (added); S32 RDD with strong assumptions (added); S39 DiD with strong assumptions (added); S63 Worst-case bounds (bounds); S64 IV bounds (bounds)\n- PS: Probability of Sufficiency (PS). Definition: P(Y(1)=1 | T=0, Y=0).\n  Strategies that can identify it (pick target_strategy from these): S59 Experimental and observational data plus monotonicity (main); S61 Bounds without monotonicity (bounds)\n\nALL STRATEGIES (codes for tempting_strategies; \"needs\" is the data each one requires):\nS1 Randomization — needs: • Assignment indicator for each unit.\n• Record of how assignment was randomized, including probabilities.\n• Covariates used to set assignment probabilities, if they vary across people.\n• Outcomes in each arm, with dropout recorded.\n• Treatment actually received, to check compliance.\nS2 Randomized dose — needs: • Randomly assigned dose for each unit.\n• Several dose levels.\n• Outcomes at each dose.\nS3 Factorial randomization — needs: • Random assignment of both exposures.\n• Units in all four exposure combinations.\nS4 Sequential randomization — needs: • Treatment and its randomization probabilities at each stage.\n• Time-varying covariates used at each stage.\n• Outcome at the end of follow-up.\nS5 Cluster randomization — needs: • Cluster identifier for each unit.\n• Assignment at the cluster level.\n• Enough clusters in each arm, not just enough units.\nS6 Two-stage randomization — needs: • Cluster identifier for each unit.\n• Randomly assigned coverage level for each cluster.\n• Individual assignment within clusters.\nS7 Backdoor adjustment — needs: • Measured pre-treatment covariates that form a valid adjustment set.\n• Timing information to exclude post-treatment variables.\n• Treated and untreated units across covariate levels.\nS8 Backdoor adjustment for joint exposures — needs: • Both exposures for each unit.\n• Covariates that confound either exposure.\n• Units in all exposure combinations across covariate levels.\nS9 Backdoor adjustment for ITT — needs: • Assignment or offer indicator, separate from treatment received.\n• Covariates that confound assignment.\nS10 Randomization or backdoor adjustment for survival — needs: • Event or censoring time for each unit.\n• Censoring indicator, ideally with its reason.\n• Covariates that predict censoring.\n• Random assignment, or covariates that confound treatment.\nS11 Exposure mapping — needs: • Network or group membership showing who can affect whom.\n• Treatment status of each unit's neighbors.\n• Covariates that confound exposure, if it isn't randomized.\nS12 Transportability — needs: • Source sample with treatment, outcome and effect modifiers.\n• Target sample with the same effect modifiers; outcomes not needed.\n• Indicator of which population each unit comes from.\nS13 Surrogate index — needs: • Experimental sample with treatment and short-term surrogates.\n• Observational sample with the same surrogates and the long-term outcome.\nS14 Front-door adjustment — needs: • A measured mediator on every causal path from treatment to outcome.\n• Covariates that confound treatment-mediator or mediator-outcome links, if any.\nS15 Proximal inference — needs: • Treatment-side proxies of the unmeasured confounder.\n• Outcome-side proxies of the unmeasured confounder.\n• Other measured covariates.\nS16 IV — needs: • An instrument for each unit.\n• Treatment actually received, not just assigned.\n• Covariates needed for the instrument to be as good as random.\nS17 IV with a continuous instrument — needs: • A continuous instrument, or one with many values.\n• Predicted treatment probabilities spread over a wide range.\nS18 IV with homogeneity — needs: • Everything IV (S16) needs.\n• Covariates to check whether effects vary.\nS19 IV with full support — needs: • Everything IV (S16) needs.\n• Instrument values that push treatment probability close to 0 and close to 1.\nS20 IV with no always-takers — needs: • Everything IV (S16) needs.\n• Evidence that no one is treated when the instrument is off, such as access only by offer.\nS21 IV with no never-takers — needs: • Everything IV (S16) needs.\n• Evidence that everyone is treated when the instrument is on.\nS22 IV with parametric assumptions — needs: • An instrument.\n• Treatment measured as a dose or with several levels.\nS23 Nonparametric IV — needs: • An instrument with enough variation, ideally continuous.\n• Treatment measured as a continuous dose.\n• A large sample.\nS24 IV quantile regression — needs: • An instrument.\n• Outcome measured on a continuous scale.\n• Covariates to check rank similarity.\nS25 IV for policy value — needs: • An instrument.\n• Covariates that the treatment rule uses.\nS26 IV for per-protocol effect — needs: • Random assignment to serve as the instrument.\n• Adherence measured over follow-up.\nS27 Parametric models with a discrete instrument — needs: • A discrete instrument.\n• Covariates for the assumed model.\nS28 Selection models — needs: • Covariates for the selection model.\n• Ideally a variable that affects selection but not the outcome.\nS29 Sharp RDD — needs: • Running variable for each unit.\n• The exact cutoff.\n• Many units close to the cutoff.\nS30 Fuzzy RDD — needs: • Running variable and the exact cutoff.\n• Treatment actually received, as well as eligibility.\n• Many units close to the cutoff.\nS31 Local randomization RDD — needs: • Running variable and the exact cutoff.\n• Pre-treatment covariates to choose and check the window.\n• Enough units inside a small window.\nS32 RDD with strong assumptions — needs: • Everything sharp or fuzzy RDD (S29, S30) needs.\n• Covariates, several cutoffs, or pre-treatment outcomes to support extrapolation.\nS33 Regression kink — needs: • Running variable with a known kink in the treatment schedule.\n• Many units close to the kink.\nS34 DiD — needs: • Treated and comparison groups.\n• Outcomes before and after treatment for both groups.\n• Treatment timing.\nS35 Staggered DiD — needs: • Panel with unit and time identifiers.\n• Treatment start date for each unit.\n• Never-treated or not-yet-treated units.\n• Several pre-treatment periods.\nS36 Triple differences — needs: • Outcomes before and after treatment.\n• Treated and comparison areas.\n• A subgroup in each area that the policy doesn't affect.\nS37 Fuzzy DiD — needs: • Groups and periods.\n• Treatment uptake for each unit, not just group policy.\n• Uptake that changes over time.\nS38 Continuous DiD — needs: • Outcomes before and after treatment.\n• Dose for each treated unit.\n• Untreated units with dose 0.\nS39 DiD with strong assumptions — needs: • Everything DiD (S34) needs.\n• Covariates or other data to support extending effects to the untreated.\nS40 Changes-in-changes — needs: • Two groups observed in two periods, as panel or repeated cross-sections.\n• Outcome measured on a continuous scale.\nS41 Synthetic control — needs: • One or a few treated units.\n• A pool of untreated donor units.\n• A long series of pre-treatment outcomes for all units.\nS42 Factor models — needs: • Panel with many units and many pre-treatment periods.\n• Untreated units observed over the whole period.\nS43 Synthetic DiD — needs: • Panel with several pre-treatment periods.\n• Many control units.\nS44 Interrupted time series — needs: • A long outcome series before and after treatment.\n• The exact intervention date.\n• Ideally a control series not affected by the intervention.\nS45 Sequential exchangeability with g-methods — needs: • Treatment and time-varying covariates at each time point.\n• Clear time ordering of covariates, treatment and outcome.\nS46 G-methods for survival — needs: • Everything S45 needs.\n• Event and censoring times at each time point.\nS47 Sequential exchangeability for modified policies — needs: • Everything S45 needs.\n• Each unit's natural treatment value at each time, to apply the shift.\nS48 Randomization plus sequential exchangeability for adherence — needs: • Random assignment.\n• Adherence measured over time.\n• Time-varying covariates that predict adherence and outcome.\nS49 Randomized treatment and mediator — needs: • Random assignment of treatment.\n• Random or experimental setting of the mediator.\nS50 No unmeasured treatment or mediator confounding — needs: • Mediator measured after treatment and before the outcome.\n• Confounders of treatment and outcome.\n• Confounders of mediator and outcome.\nS51 Imai et al. sequential ignorability — needs: • Everything S50 needs.\nS52 Path-specific identification — needs: • All mediators measured, in a known causal order.\n• Confounders for treatment and for each mediator.\nS53 Bounds without cross-world assumption — needs: • Everything S50 needs.\nS54 Separable effects identification — needs: • A described split of the treatment into components that act through different paths.\n• A measured intermediate variable, such as tar, that one component acts through and the other doesn't.\n• Covariates that confound the treatment, and the intermediate and the outcome.\nS55 IV mediation — needs: • An instrument for treatment.\n• A separate instrument for the mediator.\n• Mediator measured for each unit.\nS56 DiD mediation — needs: • Random treatment assignment.\n• Mediator measured for each unit.\n• Outcomes before and after treatment.\nS57 Randomization plus principal ignorability — needs: • Random assignment.\n• The post-treatment variable that defines strata, such as survival.\n• Pre-treatment covariates that predict stratum membership.\nS58 Bounds with monotonicity — needs: • Random assignment.\n• The post-treatment variable, such as survival or employment.\n• Outcomes for units where it's observed.\nS59 Experimental and observational data plus monotonicity — needs: • Experimental data with outcomes by arm.\n• Observational data on treatment and outcome from the same population.\nS60 Experimental data plus monotonicity — needs: • Experimental data with outcomes by arm.\nS61 Bounds without monotonicity — needs: • Experimental data, observational data, or both, on treatment and outcome.\nS62 Fully specified structural causal model — needs: • Structural equations and noise distributions, from theory or a fitted model.\n• The unit's observed values.\nS63 Worst-case bounds — needs: • Known lower and upper limits of the outcome.\n• No other variables needed.\nS64 IV bounds — needs: • Binary instrument, treatment and outcome for each unit.\n\nRules for each story:\n- Realistic and specific: a plausible place, period, population and data source a researcher could actually get.\n  Invent names of places, programs and organizations; do not use real companies, people or brands.\n- Stories in this domain must differ from each other in setting, unit of analysis and treatment.\n- Units can be people, households, firms, schools, villages, counties, stores, websites, plots of land, etc.\n- The design_feature must make target_strategy work naturally (e.g. a lottery, an eligibility cutoff, a policy\n  change in some regions, a randomized encouragement, a recorded mediator, repeated measurements, a network).\n- The causal_question must be phrased in plain domain language, with no technical terms, and must pin down the\n  estimand exactly (who it is about, which contrast, which outcome and when).\n- tempting_strategies: 2-3 codes from ALL STRATEGIES (not the target) that a researcher would plausibly try on this\n  data, each with the assumption that would fail and how the story makes it fail.\n- hidden_factor: one plausible unrecorded variable that affects treatment and outcome.\n- covariates: 5-12 recorded pre-treatment variables. post_treatment_variables: 0-3 recorded variables affected by\n  treatment (traps for adjustment).\n- Avoid the smoking-and-cancer example.\n\nReturn only JSON: {\"stories\": [ {...}, ... ]} where each story has exactly these keys:\ntitle (short), setting (3-5 sentences: who, where, when, what happened, how the data were collected),\nunit, n_units_typical (integer), treatment, treatment_type (binary | multi-valued | continuous | time-varying |\nsequence), outcome, outcome_type (continuous | binary | count | time-to-event | ordinal), data_structure\n(e.g. cross-section, two-period panel, multi-year panel, trial with follow-up, clustered/network),\ndesign_feature, estimand (the key exactly as given), causal_question, target_strategy (code),\nwhy_target_works (1-2 sentences), tempting_strategies (list of {\"code\", \"fails_because\"}), hidden_factor,\ncovariates (list of strings), post_treatment_variables (list of strings).\n",
+ "text": "```json\n{\"stories\": [\n{\n\"title\": \"Sepsis early-warning alert at one regional hospital\",\n\"setting\": \"In April 2018, Marrowfield Regional Hospital, a 310-bed non-teaching hospital, switched on an automated sepsis early-warning alert in its electronic record. The alert paged a rapid-response nurse when vital signs and lab results crossed set thresholds. No other hospital in the state adopted a comparable system before 2021. Researchers built a monthly panel from the state all-payer discharge database covering January 2012 to March 2020 for Marrowfield and 38 other acute-care hospitals. For each hospital-month the panel records risk-adjusted in-hospital mortality among adults admitted with sepsis.\",\n\"unit\": \"Acute-care hospital (monthly series); the treated unit is Marrowfield Regional Hospital\",\n\"n_units_typical\": 39,\n\"treatment\": \"Go-live of the automated sepsis early-warning alert with rapid-response paging (Marrowfield only, from April 2018)\",\n\"treatment_type\": \"binary\",\n\"outcome\": \"Monthly risk-adjusted in-hospital mortality rate (%) among adult sepsis admissions\",\n\"outcome_type\": \"continuous\",\n\"data_structure\": \"multi-year panel (99 monthly periods, 75 before go-live) with one treated unit and 38 donor hospitals\",\n\"design_feature\": \"A single hospital adopted the alert on a known date. A long pre-period series of sepsis mortality is available for it and for a pool of never-adopting hospitals in the same state.\",\n\"estimand\": \"SINGLE_UNIT\",\n\"causal_question\": \"At Marrowfield Regional Hospital, how much lower was sepsis in-hospital mortality, averaged over the 24 months after the alert went live, than it would have been in those same months without the alert?\",\n\"target_strategy\": \"S41\",\n\"why_target_works\": \"A weighted combination of donor hospitals that closely tracks Marrowfield's 75 months of pre-alert mortality also reproduces its exposure to statewide shocks and its hospital-specific trend. The weighted donors' post-2018 path is therefore a credible estimate of Marrowfield without the alert.\",\n\"tempting_strategies\": [\n{\"code\": \"S44\", \"fails_because\": \"Interrupted time series assumes Marrowfield's pre-alert trend would have continued unchanged. In July 2018 a state sepsis-bundle reporting mandate began lowering sepsis mortality at every hospital, so a before-after break in Marrowfield's own series attributes the mandate's effect to the alert.\"},\n{\"code\": \"S34\", \"fails_because\": \"A simple difference-in-differences against the average of all other hospitals assumes parallel trends. Marrowfield's catchment was aging faster and its sepsis coding was intensifying, so its mortality trend diverged from the unweighted donor average before 2018.\"}\n],\n\"hidden_factor\": \"Hospital-specific latent drift in sepsis coding intensity and case-mix severity. It differs across hospitals, made Marrowfield's leadership keen to adopt the alert, and moves recorded mortality; it is captured only through the pre-period outcome path.\",\n\"covariates\": [\"Licensed bed count\", \"Teaching status\", \"Rural location indicator\", \"ICU beds per 100 beds\", \"Annual sepsis admission volume (pre-period average)\", \"Mean age of sepsis admissions (pre-period)\", \"Share of admissions with Medicaid coverage\", \"Registered-nurse hours per patient day (pre-period)\", \"Pre-period average sepsis mortality\"],\n\"post_treatment_variables\": [\"Monthly number of alerts fired\", \"Median hours from triage to first antibiotic\", \"Share of sepsis patients transferred to ICU within 24 hours\"]\n},\n{\n\"title\": \"Staggered rollout of county community paramedicine\",\n\"setting\": \"Between 2015 and 2020, counties in the fictional state of Westhaven started community paramedicine programs in different years. Paramedics in these programs make scheduled home visits to recently discharged heart failure patients. Adoption depended on when a county's EMS authority secured a state innovation grant, and 34 counties had not adopted by the end of 2021. Analysts assembled an annual county panel for 2011-2021 from the state hospital discharge database. It records the 30-day all-cause readmission rate among Medicare-age heart failure discharges.\",\n\"unit\": \"County\",\n\"n_units_typical\": 118,\n\"treatment\": \"Operation of a county community paramedicine home-visit program for discharged heart failure patients\",\n\"treatment_type\": \"time-varying\",\n\"outcome\": \"Annual county 30-day all-cause readmission rate (%) after heart failure discharge\",\n\"outcome_type\": \"continuous\",\n\"data_structure\": \"multi-year county panel (2011-2021) with staggered adoption cohorts (2015, 2016, 2017, 2018, 2020) and never-treated counties\",\n\"design_feature\": \"Program start years are staggered by grant timing. There are several pre-adoption years for every cohort and a set of never-adopting counties.\",\n\"estimand\": \"ATT_GT\",\n\"causal_question\": \"For the counties that started community paramedicine in 2016, how much did their heart failure 30-day readmission rate in 2019 differ from what it would have been in 2019 had they never started the program?\",\n\"target_strategy\": \"S35\",\n\"why_target_works\": \"Comparing the 2016 cohort's change from 2015 to 2019 with the same change in never-treated counties isolates that cohort's effect in 2019, provided untreated readmission trends are parallel. Already-treated counties are never used as controls.\",\n\"tempting_strategies\": [\n{\"code\": \"S34\", \"fails_because\": \"A pooled two-way fixed-effects regression implicitly uses early adopters as controls for later adopters. Program effects grow with years of operation as paramedics build caseloads, so these forbidden comparisons bias the estimate and can even flip its sign.\"},\n{\"code\": \"S44\", \"fails_because\": \"A before-after break in the 2016 cohort's own series assumes no other change around 2016. A national readmission-penalty program was pushing readmissions down everywhere during those years, and that decline gets attributed to the program.\"}\n],\n\"hidden_factor\": \"Chronic shortage of primary-care clinicians in the county. It is stable over time, made counties more eager to apply for paramedicine grants, and raises readmission levels, but it does not change untreated readmission trends.\",\n\"covariates\": [\"Rural-urban classification\", \"County population 2011\", \"Share of residents aged 65+\", \"Poverty rate\", \"Hospital beds per 1,000 residents\", \"Number of EMS agencies\", \"Primary-care physicians per 10,000 (2011)\", \"Baseline 2011-2014 average readmission rate\", \"Share of households with broadband\"],\n\"post_treatment_variables\": [\"Paramedic home visits per heart failure discharge\", \"Emergency department visits for heart failure per 1,000 residents\"]\n},\n{\n\"title\": \"Prehabilitation before colorectal surgery: effect not through fitness\",\n\"setting\": \"The Calderwood Prehab Trial ran from 2019 to 2022 at four teaching hospitals. It randomized adults awaiting elective colorectal cancer resection 1:1 to a four-week multimodal prehabilitation program or usual preoperative care. The program combined supervised exercise, protein supplementation and anxiety coaching. Research physiotherapists measured six-minute walk distance at enrollment and again the day before surgery. Surgical teams blinded to arm graded all complications for 30 days after surgery.\",\n\"unit\": \"Patient awaiting colorectal cancer resection\",\n\"n_units_typical\": 620,\n\"treatment\": \"Randomized assignment to four-week multimodal prehabilitation versus usual preoperative care\",\n\"treatment_type\": \"binary\",\n\"outcome\": \"Comprehensive Complication Index (0-100) at 30 days after surgery\",\n\"outcome_type\": \"continuous\",\n\"data_structure\": \"randomized trial with follow-up and a measured post-randomization mediator\",\n\"design_feature\": \"Treatment is randomized, and the mediator (preoperative walk distance) is measured after the program and before surgery. A rich set of baseline variables is recorded that drive both functional gains and complications.\",\n\"estimand\": \"NDE\",\n\"causal_question\": \"For patients in this trial, how much would prehabilitation change their 30-day complication score if their walking capacity before surgery stayed at the level it would have reached under usual care, so that only the nutrition, coaching and other non-fitness parts of the program could act?\",\n\"target_strategy\": \"S51\",\n\"why_target_works\": \"Randomization removes treatment confounding. Baseline walk distance, hemoglobin, albumin, frailty and neoadjuvant therapy block confounding between preoperative walking capacity and complications, and no recorded variable is both caused by treatment and a confounder of mediator and outcome. Sequential ignorability therefore holds.\",\n\"tempting_strategies\": [\n{\"code\": \"S49\", \"fails_because\": \"Treating preoperative walk distance as if it were randomized ignores that patients with better baseline fitness and less anemia improve more on the walk test and also have fewer complications. The mediator-outcome association is confounded unless those baseline variables are adjusted for.\"},\n{\"code\": \"S55\", \"fails_because\": \"Using distance from home to the hospital gym as an instrument for walking capacity fails the exclusion restriction. Patients living far away are more often rural, have longer waits for surgery and more advanced tumors, which affects complications directly.\"}\n],\n\"hidden_factor\": \"Strength of home social support. Outside the trial it drives who attends prehabilitation and directly speeds recovery. Inside the trial randomization balances it, and given recorded baseline fitness it does not shift preoperative walk distance.\",\n\"covariates\": [\"Age\", \"Sex\", \"Baseline six-minute walk distance\", \"ASA physical status class\", \"Body mass index\", \"Baseline hemoglobin\", \"Baseline serum albumin\", \"Receipt of neoadjuvant chemoradiation\", \"Diabetes\", \"Current smoker\", \"Clinical frailty scale score\", \"Planned laparoscopic vs open approach\"],\n\"post_treatment_variables\": [\"Preoperative six-minute walk distance (mediator)\", \"Number of prehab sessions attended\", \"Postoperative length of stay\"]\n},\n{\n\"title\": \"Diuretic component of a combination blood-pressure pill and arrhythmia\",\n\"setting\": \"The Harlow Basin Hypertension Pill Trial (2016-2019) enrolled previously untreated adults with stage 1 hypertension in 30 primary-care practices. Participants were randomized to a fixed-dose pill containing a calcium-channel blocker and a thiazide-like diuretic, or to placebo, for 12 months. Serum potassium was drawn at 3 months. Arrhythmia-related emergency visits and admissions were captured through regional hospital record linkage. Pharmacology review established two things: the diuretic component affects ventricular arrhythmia risk only by lowering potassium, and the calcium-channel component does not alter potassium.\",\n\"unit\": \"Adult with untreated stage 1 hypertension\",\n\"n_units_typical\": 2400,\n\"treatment\": \"Combination pill (calcium-channel blocker component n plus diuretic component c) versus placebo\",\n\"treatment_type\": \"binary\",\n\"outcome\": \"Emergency visit or hospitalization for ventricular arrhythmia within 12 months\",\n\"outcome_type\": \"binary\",\n\"data_structure\": \"randomized trial with follow-up and a measured intermediate (3-month potassium)\",\n\"design_feature\": \"The treatment is a two-component pill whose components act through different paths. The diuretic acts only through serum potassium, which is measured. Randomization plus baseline electrolytes and kidney function make the components' separate contributions identifiable without a four-arm trial.\",\n\"estimand\": \"SEPARABLE\",\n\"causal_question\": \"Among adults like those in this trial who take the calcium-channel blocker, how much higher is the 12-month risk of an arrhythmia emergency visit or admission when the pill also contains the diuretic than when the same pill is made without the diuretic?\",\n\"target_strategy\": \"S54\",\n\"why_target_works\": \"Because the diuretic component works only through potassium and the calcium-channel component does not touch potassium, the risk under the hypothetical diuretic-free pill can be built from two pieces. The first is the active arm's arrhythmia risk at each potassium level and baseline profile. The second is the placebo arm's potassium distribution.\",\n\"tempting_strategies\": [\n{\"code\": \"S1\", \"fails_because\": \"Comparing active and placebo arms gives the effect of the whole pill, including any effect of the calcium-channel component. It does not give the contribution of the diuretic component with the calcium-channel blocker held present.\"},\n{\"code\": \"S3\", \"fails_because\": \"There is no calcium-channel-only arm. Borrowing such patients from routine care to mimic a factorial design fails because clinicians steered frailer patients toward monotherapy, so that comparison is confounded.\"},\n{\"code\": \"S7\", \"fails_because\": \"Regressing arrhythmia on assignment while adjusting for 3-month potassium blocks exactly the path the diuretic acts through. The coefficient then answers a different question, roughly the calcium-channel component's effect, not the diuretic's.\"}\n],\n\"hidden_factor\": \"Clinician-perceived frailty. In routine prescribing it steers patients toward calcium-channel monotherapy and independently raises arrhythmia risk. In the trial it is balanced by randomization and does not affect potassium.\",\n\"covariates\": [\"Age\", \"Sex\", \"Baseline serum potassium\", \"Baseline serum magnesium\", \"Estimated glomerular filtration rate\", \"Baseline QTc interval\", \"History of palpitations\", \"Diabetes\", \"Use of QT-prolonging medications\", \"Body mass index\", \"Baseline systolic blood pressure\"],\n\"post_treatment_variables\": [\"Serum potassium at 3 months (intermediate)\", \"Systolic blood pressure at 3 months\", \"Potassium supplement prescribed during follow-up\"]\n},\n{\n\"title\": \"MRSA decolonization in nursing homes under two coverage levels\",\n\"setting\": \"From 2021 to 2023, 44 long-term care facilities in the Kestrel Valley region joined a two-stage trial of MRSA decolonization, which combined nasal antiseptic with chlorhexidine bathing every two weeks. First, each facility was randomized to a coverage level: 30% or 70% of long-stay residents would receive the regimen. Second, residents within each facility were individually randomized to the regimen according to that facility's coverage. Infection-prevention nurses took nasal and groin swabs at 6 months and recorded residents' unit assignment and shared dining rooms.\",\n\"unit\": \"Long-stay nursing home resident (nested in facility)\",\n\"n_units_typical\": 3500,\n\"treatment\": \"Individually randomized decolonization regimen (nasal antiseptic plus chlorhexidine bathing) versus routine hygiene\",\n\"treatment_type\": \"binary\",\n\"outcome\": \"MRSA colonization detected on 6-month surveillance swabs\",\n\"outcome_type\": \"binary\",\n\"data_structure\": \"clustered two-stage randomized trial (facilities randomized to coverage, residents randomized within)\",\n\"design_feature\": \"Facility coverage level (30% vs 70%) is randomized, then individual treatment is randomized within facilities. Within-facility comparisons at a fixed coverage level are therefore clean.\",\n\"estimand\": \"DIRECT_INTERFERENCE\",\n\"causal_question\": \"In facilities where 70% of residents receive decolonization, how much lower is a resident's chance of carrying MRSA at 6 months if they themselves receive decolonization rather than routine hygiene?\",\n\"target_strategy\": \"S6\",\n\"why_target_works\": \"Within facilities randomized to 70% coverage, treated and untreated residents face the same distribution of treated neighbors. Their outcome difference, averaged over those facilities, is the direct effect at that coverage level.\",\n\"tempting_strategies\": [\n{\"code\": \"S1\", \"fails_because\": \"Pooling all residents and comparing treated with untreated ignores coverage. Transmission falls more in 70%-coverage homes, so the personal benefit differs by coverage, and the pooled contrast mixes the 30% and 70% direct effects.\"},\n{\"code\": \"S5\", \"fails_because\": \"Comparing 70%-coverage with 30%-coverage facilities measures what happens when coverage is raised, including spillover protection of untreated residents. It does not measure the effect of a resident's own treatment at fixed coverage.\"}\n],\n\"hidden_factor\": \"Resident mobility and participation in communal activities. It raises contact with carriers and colonization risk, and in routine care it made staff more likely to decolonize those residents. Here assignment is randomized, so it is balanced.\",\n\"covariates\": [\"Age\", \"Sex\", \"MRSA colonization on baseline swab\", \"Indwelling device (urinary catheter or feeding tube)\", \"Chronic wound present\", \"Functional dependence score\", \"Dementia diagnosis\", \"Antibiotic use in prior 90 days\", \"Facility bed count\", \"Facility staff-to-resident ratio\"],\n\"post_treatment_variables\": [\"Number of regimen cycles completed\", \"Skin irritation reported\", \"Hospital transfers during follow-up\"]\n},\n{\n\"title\": \"Continuous glucose monitors and the upper tail of HbA1c\",\n\"setting\": \"The Ardenmoor Endocrine Network runs nine adult diabetes clinics. Its electronic records were used to study adults with type 1 diabetes who were not on a continuous glucose monitor in January 2019. During 2019 some started a monitor, mainly because their insurance plan began covering it or their endocrinologist prescribed it. For each patient the records hold the two most recent HbA1c values before the index date, insurance plan type, clinic, prior hypoglycemia events and other clinical details. Researchers took HbA1c twelve months after the monitor start date, or after a matched index date for non-starters.\",\n\"unit\": \"Adult with type 1 diabetes\",\n\"n_units_typical\": 4200,\n\"treatment\": \"Starting a continuous glucose monitor during 2019\",\n\"treatment_type\": \"binary\",\n\"outcome\": \"HbA1c (%) 12 months after the index date\",\n\"outcome_type\": \"continuous\",\n\"data_structure\": \"cross-section of a clinical cohort with pre-treatment lab history\",\n\"design_feature\": \"Monitor uptake was driven mostly by recorded insurance coverage rules and recorded clinical history, including the two most recent HbA1c values. These form a credible adjustment set, and starters and non-starters overlap across all covariate levels.\",\n\"estimand\": \"QTT\",\n\"causal_question\": \"Among patients who started a glucose monitor, how much lower is the 90th percentile of their HbA1c one year later than the 90th percentile those same patients would have had without the monitor?\",\n\"target_strategy\": \"S7\",\n\"why_target_works\": \"Given insurance plan, clinic, recent HbA1c trajectory and other recorded history, monitor starters and non-starters are comparable. Reweighting non-starters to match starters recovers the starters' untreated HbA1c distribution, and with it the 90th percentile.\",\n\"tempting_strategies\": [\n{\"code\": \"S40\", \"fails_because\": \"Changes-in-changes on before and after HbA1c assumes untreated HbA1c would have shifted the same way for starters and non-starters. Many starters began right after a temporary HbA1c spike, so their untreated values would have fallen back anyway, and the method credits that rebound to the monitor.\"},\n{\"code\": \"S24\", \"fails_because\": \"Instrumental-variable quantile regression using driving distance to the clinic assumes distance affects HbA1c only through monitor use. Distant patients are more rural and lower-income and get less frequent diabetes education, which directly raises HbA1c.\"}\n],\n\"hidden_factor\": \"Household income. It shapes both monitor access and glycemic control, but its effect on access runs through the recorded insurance plan and its effect on later HbA1c runs through recorded prior HbA1c and education visits.\",\n\"covariates\": [\"Age\", \"Sex\", \"Diabetes duration\", \"Most recent HbA1c before index\", \"Second most recent HbA1c before index\", \"Insurance plan type (coverage rule for monitors)\", \"Clinic site\", \"Insulin pump use\", \"Severe hypoglycemia events in prior year\", \"Diabetes education visits in prior year\", \"Estimated glomerular filtration rate\"],\n\"post_treatment_variables\": [\"Monitor wear time in first 3 months\", \"Number of insulin dose adjustments in follow-up\", \"Endocrinology visits in follow-up\"]\n},\n{\n\"title\": \"Pharmacist deprescribing at discharge and falls via fewer risky drugs\",\n\"setting\": \"The Pennick Valley Deprescribing Trial (2018-2021) enrolled adults aged 70 and over admitted to medical wards at three community hospitals. Patients were randomized to a clinical pharmacist medication review, with deprescribing recommendations to the ward team, or to usual discharge processes. The number of fall-risk-increasing drugs was counted from the admission and discharge medication lists. Falls requiring an emergency visit or admission over the next six months were captured through the regional health information exchange.\",\n\"unit\": \"Hospitalized adult aged 70+\",\n\"n_units_typical\": 1800,\n\"treatment\": \"Randomized pharmacist-led medication review with deprescribing recommendations versus usual discharge care\",\n\"treatment_type\": \"binary\",\n\"outcome\": \"Fall requiring emergency visit or hospitalization within 6 months of discharge\",\n\"outcome_type\": \"binary\",\n\"data_structure\": \"randomized trial with follow-up and a measured mediator at discharge\",\n\"design_feature\": \"Treatment is randomized, and the mediator (number of fall-risk drugs at discharge) is measured between the intervention and follow-up. Baseline drug count, cognition, prior falls and frailty are recorded, which blocks confounding between the mediator and falls.\",\n\"estimand\": \"NIE\",\n\"causal_question\": \"For older patients who get the pharmacist review, how much of their reduction in serious falls over six months comes from leaving hospital on fewer fall-risk medicines? Specifically, compare their fall risk with the discharge medicine count they actually achieve under review against their fall risk if they had kept the count they would have had under usual care.\",\n\"target_strategy\": \"S51\",\n\"why_target_works\": \"Randomization handles treatment confounding. Given baseline fall-risk drug count, cognition, prior falls, frailty and depression, the discharge drug count is as good as random with respect to falls, and no treatment-affected variable confounds that link.\",\n\"tempting_strategies\": [\n{\"code\": \"S49\", \"fails_because\": \"Treating the discharge drug count as if randomized ignores that patients admitted on many sedatives and with depression or prior falls both leave on more fall-risk drugs and fall more. The naive indirect effect is inflated.\"},\n{\"code\": \"S56\", \"fails_because\": \"Difference-in-differences mediation using falls in the six months before admission assumes parallel fall trends across mediator groups. Many patients were admitted because of a fall, so pre-admission fall rates spike and then regress, and that rebound differs by drug burden.\"}\n],\n\"hidden_factor\": \"Presence of a live-in family caregiver. In routine care it influences referral for medication review and directly lowers fall risk. In the trial assignment is randomized, and given recorded covariates the caregiver does not change the discharge medication count.\",\n\"covariates\": [\"Age\", \"Sex\", \"Number of fall-risk-increasing drugs on admission\", \"Total number of medications on admission\", \"Falls in prior 12 months\", \"Cognitive impairment score\", \"Clinical frailty scale\", \"Depression diagnosis\", \"Orthostatic hypotension at admission\", \"Living alone\", \"Admitting diagnosis category\"],\n\"post_treatment_variables\": [\"Number of fall-risk-increasing drugs at discharge (mediator)\", \"Number of pharmacist recommendations accepted\", \"Length of stay\"]\n},\n{\n\"title\": \"Delirium prevention bundle in hip fracture patients with dementia\",\n\"setting\": \"The Ollerby Orthogeriatric Trial (2017-2020) randomized adults aged 65 and over admitted with hip fracture at nine hospitals. Patients received either a nurse-led, family-involved delirium prevention bundle (reorientation, sleep protocol, hydration and early mobilization) or usual ward care. Five hospitals randomized 1:1. Four hospitals with more bundle-trained nurses randomized 2:1 in favor of the bundle, and these probabilities are recorded. Research nurses screened daily for delirium for seven days. Baseline cognitive impairment was recorded on admission from a validated informant questionnaire.\",\n\"unit\": \"Older adult admitted with hip fracture\",\n\"n_units_typical\": 1500,\n\"treatment\": \"Randomized multicomponent delirium prevention bundle versus usual ward care\",\n\"treatment_type\": \"binary\",\n\"outcome\": \"Incident delirium within 7 days of admission\",\n\"outcome_type\": \"binary\",\n\"data_structure\": \"multi-site randomized trial with hospital-specific assignment probabilities\",\n\"design_feature\": \"Individual randomization with documented, hospital-varying assignment probabilities. Compliance was near-complete because trial nurses delivered the bundle, and pre-existing cognitive impairment was measured before randomization.\",\n\"estimand\": \"CATE\",\n\"causal_question\": \"For hip fracture patients aged 65+ who already have cognitive impairment on admission, how much does the delirium prevention bundle change their chance of developing delirium in the first week compared with usual care?\",\n\"target_strategy\": \"S1\",\n\"why_target_works\": \"Within the cognitively impaired subgroup, assignment is random given hospital. Weighting by the known hospital-specific probabilities, or stratifying by hospital, gives an unbiased difference in delirium risk for that subgroup.\",\n\"tempting_strategies\": [\n{\"code\": \"S7\", \"fails_because\": \"Adding the companion registry of non-enrolled patients, where nurses chose who got the bundle, and adjusting for recorded covariates assumes no unmeasured confounding. Nurses withheld the bundle from patients who seemed agitated or unstable on arrival, and those patients are far more likely to become delirious.\"},\n{\"code\": \"S14\", \"fails_because\": \"A front-door approach through recorded nightly sleep hours assumes sleep carries the bundle's entire effect. The bundle also works through hydration, reorientation and mobilization, which bypass sleep.\"}\n],\n\"hidden_factor\": \"Pre-admission agitation and illness severity as perceived by ward nurses. Outside randomization it drives bundle use and strongly raises delirium risk. Within the trial it is balanced across arms.\",\n\"covariates\": [\"Age\", \"Sex\", \"Pre-existing cognitive impairment (informant questionnaire)\", \"Hospital site\", \"Hospital-specific randomization probability\", \"Charlson comorbidity index\", \"Hearing or vision impairment\", \"Living in residential care before fracture\", \"Fracture type\", \"Time from fracture to admission\", \"Baseline sodium\"],\n\"post_treatment_variables\": [\"Nightly sleep hours (days 1-3)\", \"Antipsychotic doses administered\", \"Time to surgery\"]\n},\n{\n\"title\": \"Home-based cardiac rehab and five-year cardiac events via 6-month markers\",\n\"setting\": \"The Brannock Cardiac Rehab Trial (2014-2016) randomized adults discharged after myocardial infarction from four hospitals to a 12-week intensive home-based rehabilitation program or to usual referral. Six-month assessments recorded peak oxygen uptake, LDL cholesterol, blood pressure, smoking status, HbA1c, depression score and weight. Consent for long-term record linkage covered only 12 months, so five-year events are unavailable for most participants. The Brannock Heart Registry followed 9,000 post-infarction patients from 2006-2011 with the same six-month measures and five-year major adverse cardiac events.\",\n\"unit\": \"Adult discharged after myocardial infarction\",\n\"n_units_typical\": 1400,\n\"treatment\": \"Randomized intensive home-based cardiac rehabilitation versus usual referral\",\n\"treatment_type\": \"binary\",\n\"outcome\": \"Major adverse cardiac event (death, reinfarction, stroke or heart failure admission) within 5 years\",\n\"outcome_type\": \"binary\",\n\"data_structure\": \"randomized trial with short-term surrogates linked to an observational registry with long-term outcomes\",\n\"design_feature\": \"A randomized trial measured a rich set of six-month surrogates. A historical registry from the same region measured the same surrogates together with five-year events.\",\n\"estimand\": \"ATE\",\n\"causal_question\": \"For post-infarction patients like those in the trial, how much would offering intensive home-based rehabilitation instead of usual referral change the chance of a major cardiac event within five years?\",\n\"target_strategy\": \"S13\",\n\"why_target_works\": \"The registry gives the relationship between the combined six-month markers and five-year events, which forms a surrogate index. The rehab program's effect on five-year events works through those markers, so applying the index to each trial arm and comparing the arms recovers the long-term effect.\",\n\"tempting_strategies\": [\n{\"code\": \"S7\", \"fails_because\": \"Estimating the effect from registry patients who chose rehab, adjusting for baseline covariates, assumes no unmeasured confounding of rehab attendance. Health motivation drove who attended and also lowers event risk, so the estimate is biased.\"},\n{\"code\": \"S1\", \"fails_because\": \"Comparing arms among the 25% of trial participants who later consented to five-year linkage assumes consent is unrelated to outcome. Healthier, more engaged patients consented, differently by arm, so the randomized comparison is broken.\"},\n{\"code\": \"S14\", \"fails_because\": \"Treating peak oxygen uptake alone as a front-door mediator assumes it carries all of rehab's effect. Rehab also acts through smoking cessation, LDL and mood, so the single-mediator estimate misses part of the effect.\"}\n],\n\"hidden_factor\": \"Patient health motivation. It drives rehab attendance in routine care and lowers long-term event risk, but its influence on five-year events runs through the measured six-month markers such as smoking, LDL and fitness.\",\n\"covariates\": [\"Age\", \"Sex\", \"Infarct type (STEMI vs NSTEMI)\", \"Left ventricular ejection fraction at discharge\", \"Diabetes\", \"Baseline LDL cholesterol\", \"Smoking status at admission\", \"Prior heart failure\", \"Revascularization during admission\", \"Distance to nearest rehab center\", \"Baseline depression score\"],\n\"post_treatment_variables\": [\"Peak oxygen uptake at 6 months\", \"LDL cholesterol at 6 months\", \"Smoking status at 6 months\"]\n},\n{\n\"title\": \"Would anticoagulation have prevented the stroke in untreated elderly AF patients?\",\n\"setting\": \"The Northmere Atrial Fibrillation Trial (2010-2013) randomized 3,000 patients aged 75 and over with non-valvular atrial fibrillation, drawn from the regional AF registry during a period of clinical equipoise, to oral anticoagulation or no anticoagulation. Two-year ischemic stroke was the outcome. The same Northmere AF Registry then followed 18,000 comparable patients from 2013 to 2018. During that period clinicians chose freely whether to anticoagulate, and treatment and two-year ischemic stroke were recorded. Pharmacological and clinical evidence supports that anticoagulation does not cause ischemic stroke in anyone.\",\n\"unit\": \"Patient aged 75+ with non-valvular atrial fibrillation\",\n\"n_units_typical\": 21000,\n\"treatment\": \"Oral anticoagulation versus no anticoagulation\",\n\"treatment_type\": \"binary\",\n\"outcome\": \"Remaining free of ischemic stroke for 2 years (1 = stroke-free, 0 = stroke)\",\n\"outcome_type\": \"binary\",\n\"data_structure\": \"randomized trial plus observational registry from the same population\",\n\"design_feature\": \"Experimental stroke risks by arm are available alongside observational joint data on treatment and stroke from the same population, and a monotonicity assumption is credible (anticoagulation never causes ischemic stroke).\",\n\"estimand\": \"PS\",\n\"causal_question\": \"Among registry patients who were not given anticoagulation and then had an ischemic stroke within two years, what share would have stayed stroke-free had they been anticoagulated?\",\n\"target_strategy\": \"S59\",\n\"why_target_works\": \"With monotonicity, the trial's stroke-free risk under anticoagulation can be combined with the registry's observed distribution of treatment and stroke. This yields a point value for the share of untreated stroke patients whose stroke anticoagulation would have prevented, even though treatment in the registry was confounded.\",\n\"tempting_strategies\": [\n{\"code\": \"S60\", \"fails_because\": \"Using only the trial plus monotonicity implicitly treats registry non-users as typical patients. In fact clinicians withheld anticoagulation from frail, fall-prone patients at higher stroke risk, so the trial-only calculation misstates the share among the actual untreated.\"},\n{\"code\": \"S7\", \"fails_because\": \"Fitting a covariate-adjusted model in the registry assumes recorded covariates capture why anticoagulation was withheld. Frailty and fall risk judged at the bedside are unrecorded and raise stroke risk, so the counterfactual stroke-free risk for non-users is biased.\"},\n{\"code\": \"S62\", \"fails_because\": \"Positing a fully specified structural model, such as logistic stroke risk with a shared latent susceptibility, imposes functional forms and noise distributions that are not supported by the data. The resulting single number reflects those modeling choices, not identification.\"}\n],\n\"hidden_factor\": \"Bedside-judged frailty and fall risk. Clinicians withheld anticoagulation for it in the registry, and it independently raises ischemic stroke risk. It is balanced in the randomized trial.\",\n\"covariates\": [\"Age\", \"Sex\", \"CHA2DS2-VASc score\", \"HAS-BLED bleeding score\", \"Prior stroke or transient ischemic attack\", \"Hypertension\", \"Diabetes\", \"Heart failure\", \"Estimated glomerular filtration rate\", \"Concurrent antiplatelet use\"],\n\"post_treatment_variables\": [\"Major bleeding event during follow-up\", \"Anticoagulant discontinuation during follow-up\"]\n}\n]}\n```",
+ "reasoning": "\n",
+ "reasoning_kind": "trace",
+ "finish_reason": "stop",
+ "usage": {
+  "input_tokens": 5858,
+  "output_tokens": 25360,
+  "reasoning_tokens": 13558
+ },
+ "error": null,
+ "stories": [
+  {
+   "title": "Sepsis early-warning alert at one regional hospital",
+   "setting": "In April 2018, Marrowfield Regional Hospital, a 310-bed non-teaching hospital, switched on an automated sepsis early-warning alert in its electronic record. The alert paged a rapid-response nurse when vital signs and lab results crossed set thresholds. No other hospital in the state adopted a comparable system before 2021. Researchers built a monthly panel from the state all-payer discharge database covering January 2012 to March 2020 for Marrowfield and 38 other acute-care hospitals. For each hospital-month the panel records risk-adjusted in-hospital mortality among adults admitted with sepsis.",
+   "unit": "Acute-care hospital (monthly series); the treated unit is Marrowfield Regional Hospital",
+   "n_units_typical": 39,
+   "treatment": "Go-live of the automated sepsis early-warning alert with rapid-response paging (Marrowfield only, from April 2018)",
+   "treatment_type": "binary",
+   "outcome": "Monthly risk-adjusted in-hospital mortality rate (%) among adult sepsis admissions",
+   "outcome_type": "continuous",
+   "data_structure": "multi-year panel (99 monthly periods, 75 before go-live) with one treated unit and 38 donor hospitals",
+   "design_feature": "A single hospital adopted the alert on a known date. A long pre-period series of sepsis mortality is available for it and for a pool of never-adopting hospitals in the same state.",
+   "estimand": "SINGLE_UNIT",
+   "causal_question": "At Marrowfield Regional Hospital, how much lower was sepsis in-hospital mortality, averaged over the 24 months after the alert went live, than it would have been in those same months without the alert?",
+   "target_strategy": "S41",
+   "why_target_works": "A weighted combination of donor hospitals that closely tracks Marrowfield's 75 months of pre-alert mortality also reproduces its exposure to statewide shocks and its hospital-specific trend. The weighted donors' post-2018 path is therefore a credible estimate of Marrowfield without the alert.",
+   "tempting_strategies": [
+    {
+     "code": "S44",
+     "fails_because": "Interrupted time series assumes Marrowfield's pre-alert trend would have continued unchanged. In July 2018 a state sepsis-bundle reporting mandate began lowering sepsis mortality at every hospital, so a before-after break in Marrowfield's own series attributes the mandate's effect to the alert."
+    },
+    {
+     "code": "S34",
+     "fails_because": "A simple difference-in-differences against the average of all other hospitals assumes parallel trends. Marrowfield's catchment was aging faster and its sepsis coding was intensifying, so its mortality trend diverged from the unweighted donor average before 2018."
+    }
+   ],
+   "hidden_factor": "Hospital-specific latent drift in sepsis coding intensity and case-mix severity. It differs across hospitals, made Marrowfield's leadership keen to adopt the alert, and moves recorded mortality; it is captured only through the pre-period outcome path.",
+   "covariates": [
+    "Licensed bed count",
+    "Teaching status",
+    "Rural location indicator",
+    "ICU beds per 100 beds",
+    "Annual sepsis admission volume (pre-period average)",
+    "Mean age of sepsis admissions (pre-period)",
+    "Share of admissions with Medicaid coverage",
+    "Registered-nurse hours per patient day (pre-period)",
+    "Pre-period average sepsis mortality"
+   ],
+   "post_treatment_variables": [
+    "Monthly number of alerts fired",
+    "Median hours from triage to first antibiotic",
+    "Share of sepsis patients transferred to ICU within 24 hours"
+   ]
+  },
+  {
+   "title": "Staggered rollout of county community paramedicine",
+   "setting": "Between 2015 and 2020, counties in the fictional state of Westhaven started community paramedicine programs in different years. Paramedics in these programs make scheduled home visits to recently discharged heart failure patients. Adoption depended on when a county's EMS authority secured a state innovation grant, and 34 counties had not adopted by the end of 2021. Analysts assembled an annual county panel for 2011-2021 from the state hospital discharge database. It records the 30-day all-cause readmission rate among Medicare-age heart failure discharges.",
+   "unit": "County",
+   "n_units_typical": 118,
+   "treatment": "Operation of a county community paramedicine home-visit program for discharged heart failure patients",
+   "treatment_type": "time-varying",
+   "outcome": "Annual county 30-day all-cause readmission rate (%) after heart failure discharge",
+   "outcome_type": "continuous",
+   "data_structure": "multi-year county panel (2011-2021) with staggered adoption cohorts (2015, 2016, 2017, 2018, 2020) and never-treated counties",
+   "design_feature": "Program start years are staggered by grant timing. There are several pre-adoption years for every cohort and a set of never-adopting counties.",
+   "estimand": "ATT_GT",
+   "causal_question": "For the counties that started community paramedicine in 2016, how much did their heart failure 30-day readmission rate in 2019 differ from what it would have been in 2019 had they never started the program?",
+   "target_strategy": "S35",
+   "why_target_works": "Comparing the 2016 cohort's change from 2015 to 2019 with the same change in never-treated counties isolates that cohort's effect in 2019, provided untreated readmission trends are parallel. Already-treated counties are never used as controls.",
+   "tempting_strategies": [
+    {
+     "code": "S34",
+     "fails_because": "A pooled two-way fixed-effects regression implicitly uses early adopters as controls for later adopters. Program effects grow with years of operation as paramedics build caseloads, so these forbidden comparisons bias the estimate and can even flip its sign."
+    },
+    {
+     "code": "S44",
+     "fails_because": "A before-after break in the 2016 cohort's own series assumes no other change around 2016. A national readmission-penalty program was pushing readmissions down everywhere during those years, and that decline gets attributed to the program."
+    }
+   ],
+   "hidden_factor": "Chronic shortage of primary-care clinicians in the county. It is stable over time, made counties more eager to apply for paramedicine grants, and raises readmission levels, but it does not change untreated readmission trends.",
+   "covariates": [
+    "Rural-urban classification",
+    "County population 2011",
+    "Share of residents aged 65+",
+    "Poverty rate",
+    "Hospital beds per 1,000 residents",
+    "Number of EMS agencies",
+    "Primary-care physicians per 10,000 (2011)",
+    "Baseline 2011-2014 average readmission rate",
+    "Share of households with broadband"
+   ],
+   "post_treatment_variables": [
+    "Paramedic home visits per heart failure discharge",
+    "Emergency department visits for heart failure per 1,000 residents"
+   ]
+  },
+  {
+   "title": "Prehabilitation before colorectal surgery: effect not through fitness",
+   "setting": "The Calderwood Prehab Trial ran from 2019 to 2022 at four teaching hospitals. It randomized adults awaiting elective colorectal cancer resection 1:1 to a four-week multimodal prehabilitation program or usual preoperative care. The program combined supervised exercise, protein supplementation and anxiety coaching. Research physiotherapists measured six-minute walk distance at enrollment and again the day before surgery. Surgical teams blinded to arm graded all complications for 30 days after surgery.",
+   "unit": "Patient awaiting colorectal cancer resection",
+   "n_units_typical": 620,
+   "treatment": "Randomized assignment to four-week multimodal prehabilitation versus usual preoperative care",
+   "treatment_type": "binary",
+   "outcome": "Comprehensive Complication Index (0-100) at 30 days after surgery",
+   "outcome_type": "continuous",
+   "data_structure": "randomized trial with follow-up and a measured post-randomization mediator",
+   "design_feature": "Treatment is randomized, and the mediator (preoperative walk distance) is measured after the program and before surgery. A rich set of baseline variables is recorded that drive both functional gains and complications.",
+   "estimand": "NDE",
+   "causal_question": "For patients in this trial, how much would prehabilitation change their 30-day complication score if their walking capacity before surgery stayed at the level it would have reached under usual care, so that only the nutrition, coaching and other non-fitness parts of the program could act?",
+   "target_strategy": "S51",
+   "why_target_works": "Randomization removes treatment confounding. Baseline walk distance, hemoglobin, albumin, frailty and neoadjuvant therapy block confounding between preoperative walking capacity and complications, and no recorded variable is both caused by treatment and a confounder of mediator and outcome. Sequential ignorability therefore holds.",
+   "tempting_strategies": [
+    {
+     "code": "S49",
+     "fails_because": "Treating preoperative walk distance as if it were randomized ignores that patients with better baseline fitness and less anemia improve more on the walk test and also have fewer complications. The mediator-outcome association is confounded unless those baseline variables are adjusted for."
+    },
+    {
+     "code": "S55",
+     "fails_because": "Using distance from home to the hospital gym as an instrument for walking capacity fails the exclusion restriction. Patients living far away are more often rural, have longer waits for surgery and more advanced tumors, which affects complications directly."
+    }
+   ],
+   "hidden_factor": "Strength of home social support. Outside the trial it drives who attends prehabilitation and directly speeds recovery. Inside the trial randomization balances it, and given recorded baseline fitness it does not shift preoperative walk distance.",
+   "covariates": [
+    "Age",
+    "Sex",
+    "Baseline six-minute walk distance",
+    "ASA physical status class",
+    "Body mass index",
+    "Baseline hemoglobin",
+    "Baseline serum albumin",
+    "Receipt of neoadjuvant chemoradiation",
+    "Diabetes",
+    "Current smoker",
+    "Clinical frailty scale score",
+    "Planned laparoscopic vs open approach"
+   ],
+   "post_treatment_variables": [
+    "Preoperative six-minute walk distance (mediator)",
+    "Number of prehab sessions attended",
+    "Postoperative length of stay"
+   ]
+  },
+  {
+   "title": "Diuretic component of a combination blood-pressure pill and arrhythmia",
+   "setting": "The Harlow Basin Hypertension Pill Trial (2016-2019) enrolled previously untreated adults with stage 1 hypertension in 30 primary-care practices. Participants were randomized to a fixed-dose pill containing a calcium-channel blocker and a thiazide-like diuretic, or to placebo, for 12 months. Serum potassium was drawn at 3 months. Arrhythmia-related emergency visits and admissions were captured through regional hospital record linkage. Pharmacology review established two things: the diuretic component affects ventricular arrhythmia risk only by lowering potassium, and the calcium-channel component does not alter potassium.",
+   "unit": "Adult with untreated stage 1 hypertension",
+   "n_units_typical": 2400,
+   "treatment": "Combination pill (calcium-channel blocker component n plus diuretic component c) versus placebo",
+   "treatment_type": "binary",
+   "outcome": "Emergency visit or hospitalization for ventricular arrhythmia within 12 months",
+   "outcome_type": "binary",
+   "data_structure": "randomized trial with follow-up and a measured intermediate (3-month potassium)",
+   "design_feature": "The treatment is a two-component pill whose components act through different paths. The diuretic acts only through serum potassium, which is measured. Randomization plus baseline electrolytes and kidney function make the components' separate contributions identifiable without a four-arm trial.",
+   "estimand": "SEPARABLE",
+   "causal_question": "Among adults like those in this trial who take the calcium-channel blocker, how much higher is the 12-month risk of an arrhythmia emergency visit or admission when the pill also contains the diuretic than when the same pill is made without the diuretic?",
+   "target_strategy": "S54",
+   "why_target_works": "Because the diuretic component works only through potassium and the calcium-channel component does not touch potassium, the risk under the hypothetical diuretic-free pill can be built from two pieces. The first is the active arm's arrhythmia risk at each potassium level and baseline profile. The second is the placebo arm's potassium distribution.",
+   "tempting_strategies": [
+    {
+     "code": "S1",
+     "fails_because": "Comparing active and placebo arms gives the effect of the whole pill, including any effect of the calcium-channel component. It does not give the contribution of the diuretic component with the calcium-channel blocker held present."
+    },
+    {
+     "code": "S3",
+     "fails_because": "There is no calcium-channel-only arm. Borrowing such patients from routine care to mimic a factorial design fails because clinicians steered frailer patients toward monotherapy, so that comparison is confounded."
+    },
+    {
+     "code": "S7",
+     "fails_because": "Regressing arrhythmia on assignment while adjusting for 3-month potassium blocks exactly the path the diuretic acts through. The coefficient then answers a different question, roughly the calcium-channel component's effect, not the diuretic's."
+    }
+   ],
+   "hidden_factor": "Clinician-perceived frailty. In routine prescribing it steers patients toward calcium-channel monotherapy and independently raises arrhythmia risk. In the trial it is balanced by randomization and does not affect potassium.",
+   "covariates": [
+    "Age",
+    "Sex",
+    "Baseline serum potassium",
+    "Baseline serum magnesium",
+    "Estimated glomerular filtration rate",
+    "Baseline QTc interval",
+    "History of palpitations",
+    "Diabetes",
+    "Use of QT-prolonging medications",
+    "Body mass index",
+    "Baseline systolic blood pressure"
+   ],
+   "post_treatment_variables": [
+    "Serum potassium at 3 months (intermediate)",
+    "Systolic blood pressure at 3 months",
+    "Potassium supplement prescribed during follow-up"
+   ]
+  },
+  {
+   "title": "MRSA decolonization in nursing homes under two coverage levels",
+   "setting": "From 2021 to 2023, 44 long-term care facilities in the Kestrel Valley region joined a two-stage trial of MRSA decolonization, which combined nasal antiseptic with chlorhexidine bathing every two weeks. First, each facility was randomized to a coverage level: 30% or 70% of long-stay residents would receive the regimen. Second, residents within each facility were individually randomized to the regimen according to that facility's coverage. Infection-prevention nurses took nasal and groin swabs at 6 months and recorded residents' unit assignment and shared dining rooms.",
+   "unit": "Long-stay nursing home resident (nested in facility)",
+   "n_units_typical": 3500,
+   "treatment": "Individually randomized decolonization regimen (nasal antiseptic plus chlorhexidine bathing) versus routine hygiene",
+   "treatment_type": "binary",
+   "outcome": "MRSA colonization detected on 6-month surveillance swabs",
+   "outcome_type": "binary",
+   "data_structure": "clustered two-stage randomized trial (facilities randomized to coverage, residents randomized within)",
+   "design_feature": "Facility coverage level (30% vs 70%) is randomized, then individual treatment is randomized within facilities. Within-facility comparisons at a fixed coverage level are therefore clean.",
+   "estimand": "DIRECT_INTERFERENCE",
+   "causal_question": "In facilities where 70% of residents receive decolonization, how much lower is a resident's chance of carrying MRSA at 6 months if they themselves receive decolonization rather than routine hygiene?",
+   "target_strategy": "S6",
+   "why_target_works": "Within facilities randomized to 70% coverage, treated and untreated residents face the same distribution of treated neighbors. Their outcome difference, averaged over those facilities, is the direct effect at that coverage level.",
+   "tempting_strategies": [
+    {
+     "code": "S1",
+     "fails_because": "Pooling all residents and comparing treated with untreated ignores coverage. Transmission falls more in 70%-coverage homes, so the personal benefit differs by coverage, and the pooled contrast mixes the 30% and 70% direct effects."
+    },
+    {
+     "code": "S5",
+     "fails_because": "Comparing 70%-coverage with 30%-coverage facilities measures what happens when coverage is raised, including spillover protection of untreated residents. It does not measure the effect of a resident's own treatment at fixed coverage."
+    }
+   ],
+   "hidden_factor": "Resident mobility and participation in communal activities. It raises contact with carriers and colonization risk, and in routine care it made staff more likely to decolonize those residents. Here assignment is randomized, so it is balanced.",
+   "covariates": [
+    "Age",
+    "Sex",
+    "MRSA colonization on baseline swab",
+    "Indwelling device (urinary catheter or feeding tube)",
+    "Chronic wound present",
+    "Functional dependence score",
+    "Dementia diagnosis",
+    "Antibiotic use in prior 90 days",
+    "Facility bed count",
+    "Facility staff-to-resident ratio"
+   ],
+   "post_treatment_variables": [
+    "Number of regimen cycles completed",
+    "Skin irritation reported",
+    "Hospital transfers during follow-up"
+   ]
+  },
+  {
+   "title": "Continuous glucose monitors and the upper tail of HbA1c",
+   "setting": "The Ardenmoor Endocrine Network runs nine adult diabetes clinics. Its electronic records were used to study adults with type 1 diabetes who were not on a continuous glucose monitor in January 2019. During 2019 some started a monitor, mainly because their insurance plan began covering it or their endocrinologist prescribed it. For each patient the records hold the two most recent HbA1c values before the index date, insurance plan type, clinic, prior hypoglycemia events and other clinical details. Researchers took HbA1c twelve months after the monitor start date, or after a matched index date for non-starters.",
+   "unit": "Adult with type 1 diabetes",
+   "n_units_typical": 4200,
+   "treatment": "Starting a continuous glucose monitor during 2019",
+   "treatment_type": "binary",
+   "outcome": "HbA1c (%) 12 months after the index date",
+   "outcome_type": "continuous",
+   "data_structure": "cross-section of a clinical cohort with pre-treatment lab history",
+   "design_feature": "Monitor uptake was driven mostly by recorded insurance coverage rules and recorded clinical history, including the two most recent HbA1c values. These form a credible adjustment set, and starters and non-starters overlap across all covariate levels.",
+   "estimand": "QTT",
+   "causal_question": "Among patients who started a glucose monitor, how much lower is the 90th percentile of their HbA1c one year later than the 90th percentile those same patients would have had without the monitor?",
+   "target_strategy": "S7",
+   "why_target_works": "Given insurance plan, clinic, recent HbA1c trajectory and other recorded history, monitor starters and non-starters are comparable. Reweighting non-starters to match starters recovers the starters' untreated HbA1c distribution, and with it the 90th percentile.",
+   "tempting_strategies": [
+    {
+     "code": "S40",
+     "fails_because": "Changes-in-changes on before and after HbA1c assumes untreated HbA1c would have shifted the same way for starters and non-starters. Many starters began right after a temporary HbA1c spike, so their untreated values would have fallen back anyway, and the method credits that rebound to the monitor."
+    },
+    {
+     "code": "S24",
+     "fails_because": "Instrumental-variable quantile regression using driving distance to the clinic assumes distance affects HbA1c only through monitor use. Distant patients are more rural and lower-income and get less frequent diabetes education, which directly raises HbA1c."
+    }
+   ],
+   "hidden_factor": "Household income. It shapes both monitor access and glycemic control, but its effect on access runs through the recorded insurance plan and its effect on later HbA1c runs through recorded prior HbA1c and education visits.",
+   "covariates": [
+    "Age",
+    "Sex",
+    "Diabetes duration",
+    "Most recent HbA1c before index",
+    "Second most recent HbA1c before index",
+    "Insurance plan type (coverage rule for monitors)",
+    "Clinic site",
+    "Insulin pump use",
+    "Severe hypoglycemia events in prior year",
+    "Diabetes education visits in prior year",
+    "Estimated glomerular filtration rate"
+   ],
+   "post_treatment_variables": [
+    "Monitor wear time in first 3 months",
+    "Number of insulin dose adjustments in follow-up",
+    "Endocrinology visits in follow-up"
+   ]
+  },
+  {
+   "title": "Pharmacist deprescribing at discharge and falls via fewer risky drugs",
+   "setting": "The Pennick Valley Deprescribing Trial (2018-2021) enrolled adults aged 70 and over admitted to medical wards at three community hospitals. Patients were randomized to a clinical pharmacist medication review, with deprescribing recommendations to the ward team, or to usual discharge processes. The number of fall-risk-increasing drugs was counted from the admission and discharge medication lists. Falls requiring an emergency visit or admission over the next six months were captured through the regional health information exchange.",
+   "unit": "Hospitalized adult aged 70+",
+   "n_units_typical": 1800,
+   "treatment": "Randomized pharmacist-led medication review with deprescribing recommendations versus usual discharge care",
+   "treatment_type": "binary",
+   "outcome": "Fall requiring emergency visit or hospitalization within 6 months of discharge",
+   "outcome_type": "binary",
+   "data_structure": "randomized trial with follow-up and a measured mediator at discharge",
+   "design_feature": "Treatment is randomized, and the mediator (number of fall-risk drugs at discharge) is measured between the intervention and follow-up. Baseline drug count, cognition, prior falls and frailty are recorded, which blocks confounding between the mediator and falls.",
+   "estimand": "NIE",
+   "causal_question": "For older patients who get the pharmacist review, how much of their reduction in serious falls over six months comes from leaving hospital on fewer fall-risk medicines? Specifically, compare their fall risk with the discharge medicine count they actually achieve under review against their fall risk if they had kept the count they would have had under usual care.",
+   "target_strategy": "S51",
+   "why_target_works": "Randomization handles treatment confounding. Given baseline fall-risk drug count, cognition, prior falls, frailty and depression, the discharge drug count is as good as random with respect to falls, and no treatment-affected variable confounds that link.",
+   "tempting_strategies": [
+    {
+     "code": "S49",
+     "fails_because": "Treating the discharge drug count as if randomized ignores that patients admitted on many sedatives and with depression or prior falls both leave on more fall-risk drugs and fall more. The naive indirect effect is inflated."
+    },
+    {
+     "code": "S56",
+     "fails_because": "Difference-in-differences mediation using falls in the six months before admission assumes parallel fall trends across mediator groups. Many patients were admitted because of a fall, so pre-admission fall rates spike and then regress, and that rebound differs by drug burden."
+    }
+   ],
+   "hidden_factor": "Presence of a live-in family caregiver. In routine care it influences referral for medication review and directly lowers fall risk. In the trial assignment is randomized, and given recorded covariates the caregiver does not change the discharge medication count.",
+   "covariates": [
+    "Age",
+    "Sex",
+    "Number of fall-risk-increasing drugs on admission",
+    "Total number of medications on admission",
+    "Falls in prior 12 months",
+    "Cognitive impairment score",
+    "Clinical frailty scale",
+    "Depression diagnosis",
+    "Orthostatic hypotension at admission",
+    "Living alone",
+    "Admitting diagnosis category"
+   ],
+   "post_treatment_variables": [
+    "Number of fall-risk-increasing drugs at discharge (mediator)",
+    "Number of pharmacist recommendations accepted",
+    "Length of stay"
+   ]
+  },
+  {
+   "title": "Delirium prevention bundle in hip fracture patients with dementia",
+   "setting": "The Ollerby Orthogeriatric Trial (2017-2020) randomized adults aged 65 and over admitted with hip fracture at nine hospitals. Patients received either a nurse-led, family-involved delirium prevention bundle (reorientation, sleep protocol, hydration and early mobilization) or usual ward care. Five hospitals randomized 1:1. Four hospitals with more bundle-trained nurses randomized 2:1 in favor of the bundle, and these probabilities are recorded. Research nurses screened daily for delirium for seven days. Baseline cognitive impairment was recorded on admission from a validated informant questionnaire.",
+   "unit": "Older adult admitted with hip fracture",
+   "n_units_typical": 1500,
+   "treatment": "Randomized multicomponent delirium prevention bundle versus usual ward care",
+   "treatment_type": "binary",
+   "outcome": "Incident delirium within 7 days of admission",
+   "outcome_type": "binary",
+   "data_structure": "multi-site randomized trial with hospital-specific assignment probabilities",
+   "design_feature": "Individual randomization with documented, hospital-varying assignment probabilities. Compliance was near-complete because trial nurses delivered the bundle, and pre-existing cognitive impairment was measured before randomization.",
+   "estimand": "CATE",
+   "causal_question": "For hip fracture patients aged 65+ who already have cognitive impairment on admission, how much does the delirium prevention bundle change their chance of developing delirium in the first week compared with usual care?",
+   "target_strategy": "S1",
+   "why_target_works": "Within the cognitively impaired subgroup, assignment is random given hospital. Weighting by the known hospital-specific probabilities, or stratifying by hospital, gives an unbiased difference in delirium risk for that subgroup.",
+   "tempting_strategies": [
+    {
+     "code": "S7",
+     "fails_because": "Adding the companion registry of non-enrolled patients, where nurses chose who got the bundle, and adjusting for recorded covariates assumes no unmeasured confounding. Nurses withheld the bundle from patients who seemed agitated or unstable on arrival, and those patients are far more likely to become delirious."
+    },
+    {
+     "code": "S14",
+     "fails_because": "A front-door approach through recorded nightly sleep hours assumes sleep carries the bundle's entire effect. The bundle also works through hydration, reorientation and mobilization, which bypass sleep."
+    }
+   ],
+   "hidden_factor": "Pre-admission agitation and illness severity as perceived by ward nurses. Outside randomization it drives bundle use and strongly raises delirium risk. Within the trial it is balanced across arms.",
+   "covariates": [
+    "Age",
+    "Sex",
+    "Pre-existing cognitive impairment (informant questionnaire)",
+    "Hospital site",
+    "Hospital-specific randomization probability",
+    "Charlson comorbidity index",
+    "Hearing or vision impairment",
+    "Living in residential care before fracture",
+    "Fracture type",
+    "Time from fracture to admission",
+    "Baseline sodium"
+   ],
+   "post_treatment_variables": [
+    "Nightly sleep hours (days 1-3)",
+    "Antipsychotic doses administered",
+    "Time to surgery"
+   ]
+  },
+  {
+   "title": "Home-based cardiac rehab and five-year cardiac events via 6-month markers",
+   "setting": "The Brannock Cardiac Rehab Trial (2014-2016) randomized adults discharged after myocardial infarction from four hospitals to a 12-week intensive home-based rehabilitation program or to usual referral. Six-month assessments recorded peak oxygen uptake, LDL cholesterol, blood pressure, smoking status, HbA1c, depression score and weight. Consent for long-term record linkage covered only 12 months, so five-year events are unavailable for most participants. The Brannock Heart Registry followed 9,000 post-infarction patients from 2006-2011 with the same six-month measures and five-year major adverse cardiac events.",
+   "unit": "Adult discharged after myocardial infarction",
+   "n_units_typical": 1400,
+   "treatment": "Randomized intensive home-based cardiac rehabilitation versus usual referral",
+   "treatment_type": "binary",
+   "outcome": "Major adverse cardiac event (death, reinfarction, stroke or heart failure admission) within 5 years",
+   "outcome_type": "binary",
+   "data_structure": "randomized trial with short-term surrogates linked to an observational registry with long-term outcomes",
+   "design_feature": "A randomized trial measured a rich set of six-month surrogates. A historical registry from the same region measured the same surrogates together with five-year events.",
+   "estimand": "ATE",
+   "causal_question": "For post-infarction patients like those in the trial, how much would offering intensive home-based rehabilitation instead of usual referral change the chance of a major cardiac event within five years?",
+   "target_strategy": "S13",
+   "why_target_works": "The registry gives the relationship between the combined six-month markers and five-year events, which forms a surrogate index. The rehab program's effect on five-year events works through those markers, so applying the index to each trial arm and comparing the arms recovers the long-term effect.",
+   "tempting_strategies": [
+    {
+     "code": "S7",
+     "fails_because": "Estimating the effect from registry patients who chose rehab, adjusting for baseline covariates, assumes no unmeasured confounding of rehab attendance. Health motivation drove who attended and also lowers event risk, so the estimate is biased."
+    },
+    {
+     "code": "S1",
+     "fails_because": "Comparing arms among the 25% of trial participants who later consented to five-year linkage assumes consent is unrelated to outcome. Healthier, more engaged patients consented, differently by arm, so the randomized comparison is broken."
+    },
+    {
+     "code": "S14",
+     "fails_because": "Treating peak oxygen uptake alone as a front-door mediator assumes it carries all of rehab's effect. Rehab also acts through smoking cessation, LDL and mood, so the single-mediator estimate misses part of the effect."
+    }
+   ],
+   "hidden_factor": "Patient health motivation. It drives rehab attendance in routine care and lowers long-term event risk, but its influence on five-year events runs through the measured six-month markers such as smoking, LDL and fitness.",
+   "covariates": [
+    "Age",
+    "Sex",
+    "Infarct type (STEMI vs NSTEMI)",
+    "Left ventricular ejection fraction at discharge",
+    "Diabetes",
+    "Baseline LDL cholesterol",
+    "Smoking status at admission",
+    "Prior heart failure",
+    "Revascularization during admission",
+    "Distance to nearest rehab center",
+    "Baseline depression score"
+   ],
+   "post_treatment_variables": [
+    "Peak oxygen uptake at 6 months",
+    "LDL cholesterol at 6 months",
+    "Smoking status at 6 months"
+   ]
+  },
+  {
+   "title": "Would anticoagulation have prevented the stroke in untreated elderly AF patients?",
+   "setting": "The Northmere Atrial Fibrillation Trial (2010-2013) randomized 3,000 patients aged 75 and over with non-valvular atrial fibrillation, drawn from the regional AF registry during a period of clinical equipoise, to oral anticoagulation or no anticoagulation. Two-year ischemic stroke was the outcome. The same Northmere AF Registry then followed 18,000 comparable patients from 2013 to 2018. During that period clinicians chose freely whether to anticoagulate, and treatment and two-year ischemic stroke were recorded. Pharmacological and clinical evidence supports that anticoagulation does not cause ischemic stroke in anyone.",
+   "unit": "Patient aged 75+ with non-valvular atrial fibrillation",
+   "n_units_typical": 21000,
+   "treatment": "Oral anticoagulation versus no anticoagulation",
+   "treatment_type": "binary",
+   "outcome": "Remaining free of ischemic stroke for 2 years (1 = stroke-free, 0 = stroke)",
+   "outcome_type": "binary",
+   "data_structure": "randomized trial plus observational registry from the same population",
+   "design_feature": "Experimental stroke risks by arm are available alongside observational joint data on treatment and stroke from the same population, and a monotonicity assumption is credible (anticoagulation never causes ischemic stroke).",
+   "estimand": "PS",
+   "causal_question": "Among registry patients who were not given anticoagulation and then had an ischemic stroke within two years, what share would have stayed stroke-free had they been anticoagulated?",
+   "target_strategy": "S59",
+   "why_target_works": "With monotonicity, the trial's stroke-free risk under anticoagulation can be combined with the registry's observed distribution of treatment and stroke. This yields a point value for the share of untreated stroke patients whose stroke anticoagulation would have prevented, even though treatment in the registry was confounded.",
+   "tempting_strategies": [
+    {
+     "code": "S60",
+     "fails_because": "Using only the trial plus monotonicity implicitly treats registry non-users as typical patients. In fact clinicians withheld anticoagulation from frail, fall-prone patients at higher stroke risk, so the trial-only calculation misstates the share among the actual untreated."
+    },
+    {
+     "code": "S7",
+     "fails_because": "Fitting a covariate-adjusted model in the registry assumes recorded covariates capture why anticoagulation was withheld. Frailty and fall risk judged at the bedside are unrecorded and raise stroke risk, so the counterfactual stroke-free risk for non-users is biased."
+    },
+    {
+     "code": "S62",
+     "fails_because": "Positing a fully specified structural model, such as logistic stroke risk with a shared latent susceptibility, imposes functional forms and noise distributions that are not supported by the data. The resulting single number reflects those modeling choices, not identification."
+    }
+   ],
+   "hidden_factor": "Bedside-judged frailty and fall risk. Clinicians withheld anticoagulation for it in the registry, and it independently raises ischemic stroke risk. It is balanced in the randomized trial.",
+   "covariates": [
+    "Age",
+    "Sex",
+    "CHA2DS2-VASc score",
+    "HAS-BLED bleeding score",
+    "Prior stroke or transient ischemic attack",
+    "Hypertension",
+    "Diabetes",
+    "Heart failure",
+    "Estimated glomerular filtration rate",
+    "Concurrent antiplatelet use"
+   ],
+   "post_treatment_variables": [
+    "Major bleeding event during follow-up",
+    "Anticoagulant discontinuation during follow-up"
+   ]
+  }
+ ],
+ "problems": {}
+}

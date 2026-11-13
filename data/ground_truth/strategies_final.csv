@@ -1,0 +1,289 @@
+code,number,group,strategy,main_for,main_for_local,added_for,added_for_local,bounds_for,bounds_for_local,data_requirements,holds_by_design,n_assumptions,n_by_design,n_testable,n_untestable,testable_assumptions,untestable_assumptions,notes,key_references,n_final_estimands
+S1,1,Randomized designs,Randomization,ATE;ATT;CATE;QTE,,,,,,"• Assignment indicator for each unit.
+• Record of how assignment was randomized, including probabilities.
+• Covariates used to set assignment probabilities, if they vary across people.
+• Outcomes in each arm, with dropout recorded.
+• Treatment actually received, to check compliance.","• Each arm has a nonzero treatment probability.
+• Treatment was randomly assigned.",7,2,1,4,"• Full compliance, for effects of the treatment received: treatment received equals treatment assigned.","• No informative loss to follow-up: missing outcomes are unrelated to potential outcomes, given arm and X †.
+• For effects of the treatment received: assignment affects the outcome only through treatment, for example because assignment is blinded.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.","Full compliance and the blinding condition are needed only for effects of the treatment received; without them, randomization identifies the ITT (row 6). If assignment probabilities depend on covariates (conditional or stratified randomization), standardize or weight by them. Smoking can't be blinded, so the blinding condition needs a domain argument.","• Rubin, Journal of Educational Psychology, 1974 ✓
+• Imbens and Rubin, Causal Inference for Statistics, Social, and Biomedical Sciences, Cambridge University Press, 2015 ✓
+• Hernán and Robins, Causal Inference: What If, Chapman & Hall/CRC, 2020 ✓
+• Ding, A First Course in Causal Inference, arXiv 2305.18793, 2023 ✓",4
+S2,2,Randomized designs,Randomized dose,DOSE_RESPONSE,,,,,,"• Randomly assigned dose for each unit.
+• Several dose levels.
+• Outcomes at each dose.",• Dose was randomly assigned.,6,1,2,3,"• Each dose has a nonzero probability.
+• Full compliance: dose received equals dose assigned.","• No informative loss to follow-up: missing outcomes are unrelated to potential outcomes, given arm and X †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Imbens and Rubin, Causal Inference for Statistics, Social, and Biomedical Sciences, Cambridge University Press, 2015 ✓",1
+S4,4,Randomized designs,Sequential randomization,DTR,,,,,,"• Treatment and its randomization probabilities at each stage.
+• Time-varying covariates used at each stage.
+• Outcome at the end of follow-up.",• Treatment was randomized at each stage.,5,1,2,2,"• Treatment probabilities at each stage are nonzero.
+• Full compliance at each stage.","• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Murphy, Statistics in Medicine, 2005",1
+S6,6,Randomized designs,Two-stage randomization,SPILLOVER,,,,,,"• Cluster identifier for each unit.
+• Randomly assigned coverage level for each cluster.
+• Individual assignment within clusters.",• Randomization held at both levels.,4,1,1,2,• Coverage varies across clusters.,"• No spillovers between clusters †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.",—,"• Hudgens and Halloran, JASA, 2008",1
+S7,7,Covariate adjustment,Backdoor adjustment,ATE;ATT;CATE;QTE;DOSE_RESPONSE,,,,,,"• Measured pre-treatment covariates that form a valid adjustment set.
+• Timing information to exclude post-treatment variables.
+• Treated and untreated units across covariate levels.",—,6,0,1,5,• Overlap: every covariate level has treated and untreated units.,"• No unmeasured confounding given X †.
+• No post-treatment adjustment.
+• Outcome or propensity model is correct, if a model is used †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.","Stated here for a binary treatment and the ATE. For the ATT, ATT-type targets need less: no unmeasured confounding for Y(0) only, and overlap only among the treated (every smoker has comparable non-smokers). For a continuous dose (rows 15 and 16), overlap means every dose is possible at every covariate level. For a modified treatment policy (row 18), it means the shifted dose is possible for everyone.","• Rosenbaum and Rubin, Biometrika, 1983
+• Pearl, Biometrika, 1995",5
+S11,11,Covariate adjustment,Exposure mapping,,,SPILLOVER,,,,"• Network or group membership showing who can affect whom.
+• Treatment status of each unit's neighbors.
+• Covariates that confound exposure, if it isn't randomized.",—,4,0,1,3,• Exposure varies across units.,"• Mapping captures all interference †.
+• Random assignment or no unmeasured confounding of exposure †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.",—,"• Aronow and Samii, Annals of Applied Statistics, 2017
+• Tchetgen Tchetgen and VanderWeele, Statistical Methods in Medical Research, 2012",1
+S12,12,Data combination,Transportability,,,ATE;ATT;CATE,,,,"• Source sample with treatment, outcome and effect modifiers.
+• Target sample with the same effect modifiers; outcomes not needed.
+• Indicator of which population each unit comes from.",—,6,0,1,5,• Every covariate profile in the target population also appears in the source.,"• Effects in the source population are unbiased, through randomization or backdoor adjustment †.
+• Given X, the effect is the same in the source and target populations †.
+• Treatment and outcome mean the same thing in both populations.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Bareinboim and Pearl, PNAS, 2016 ✓
+• Dahabreh et al., Biometrics, 2019 ✓",3
+S13,13,Data combination,Surrogate index,,,ATE;ATT,,,,"• Experimental sample with treatment and short-term surrogates.
+• Observational sample with the same surrogates and the long-term outcome.",• Treatment was randomly assigned.,7,1,2,4,"• The same short-term outcomes are measured in the experimental and observational samples.
+• Surrogate values in the experiment also appear in the observational sample.","• Surrogacy: given the surrogates, treatment doesn't affect the long-term outcome †.
+• The link between surrogates and the long-term outcome is the same in both samples †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Athey, Chetty, Imbens and Kang, NBER Working Paper w26463, 2019 ✓",2
+S14,14,Front-door and proxy methods,Front-door adjustment,,,ATE;ATT,,,,"• A measured mediator on every causal path from treatment to outcome.
+• Covariates that confound treatment-mediator or mediator-outcome links, if any.",—,7,0,2,5,"• Treatment affects the mediator.
+• Positivity for treatment and mediator.","• Mediator fully carries the effect.
+• No unmeasured treatment-mediator confounding.
+• No unmeasured mediator-outcome confounding, given treatment.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Pearl, Biometrika, 1995",2
+S15,15,Front-door and proxy methods,Proximal inference,,,ATE;ATT;CATE,,,,"• Treatment-side proxies of the unmeasured confounder.
+• Outcome-side proxies of the unmeasured confounder.
+• Other measured covariates.",—,6,0,1,5,• Proxies are related to treatment and outcome.,"• Proxy independence conditions hold.
+• Completeness conditions hold.
+• A confounding bridge function exists.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Miao, Geng and Tchetgen Tchetgen, Biometrika, 2018
+• Tchetgen Tchetgen et al., An Introduction to Proximal Causal Learning, arXiv, 2020",3
+S16,16,Instrumental variables,IV,LATE,,,,,,"• An instrument for each unit.
+• Treatment actually received, not just assigned.
+• Covariates needed for the instrument to be as good as random.",—,6,0,1,5,• Instrument affects treatment.,"• Instrument is as good as random †.
+• Exclusion: instrument affects the outcome only through treatment †.
+• Monotonicity: no defiers †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Imbens and Angrist, Econometrica, 1994
+• Angrist, Imbens and Rubin, JASA, 1996",1
+S18,18,Instrumental variables,IV with homogeneity,,,ATE,,,,"• Everything IV (S16) needs.
+• Covariates to check whether effects vary.",—,7,0,1,6,• Instrument affects treatment.,"• Instrument is as good as random †.
+• Exclusion: instrument affects the outcome only through treatment †.
+• Monotonicity: no defiers †.
+• Effect homogeneity conditions hold.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Wang and Tchetgen Tchetgen, JRSS Series B, 2018",1
+S19,19,Instrumental variables,IV with full support,,,ATE,,,,"• Everything IV (S16) needs.
+• Instrument values that push treatment probability close to 0 and close to 1.",—,7,0,2,5,"• Instrument affects treatment.
+• Treatment probability reaches 0 and 1 across instrument values.","• Instrument is as good as random †.
+• Exclusion: instrument affects the outcome only through treatment †.
+• Monotonicity: no defiers †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Heckman, American Economic Review, 1990
+• Cornelissen et al., Labour Economics, 2016 ✓",1
+S20,20,Instrumental variables,IV with no always-takers,,,ATT,,,,"• Everything IV (S16) needs.
+• Evidence that no one is treated when the instrument is off, such as access only by offer.",—,6,0,2,4,"• Instrument affects treatment.
+• No treated units when the instrument is off.","• Instrument is as good as random †.
+• Exclusion: instrument affects the outcome only through treatment †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Bloom, Evaluation Review, 1984",1
+S23,23,Instrumental variables,Nonparametric IV,,,DOSE_RESPONSE,,,,"• An instrument with enough variation, ideally continuous.
+• Treatment measured as a continuous dose.
+• A large sample.",—,7,0,1,6,• Instrument affects treatment.,"• Instrument is as good as random †.
+• Exclusion: instrument affects the outcome only through treatment †.
+• Completeness: the instrument varies enough to pin down the whole dose-response curve.
+• Unmeasured confounding enters the outcome additively.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Newey and Powell, Econometrica, 2003 ✓
+• Hartford et al., Deep IV, ICML, 2017 ✓
+• Canay, Santos and Shaikh, Econometrica, 2013 ✓ (completeness can't be tested)",1
+S24,24,Instrumental variables,IV quantile regression,,,QTE,,,,"• An instrument.
+• Outcome measured on a continuous scale.
+• Covariates to check rank similarity.",—,6,0,1,5,• Instrument affects treatment.,"• Instrument is as good as random †.
+• Exclusion: instrument affects the outcome only through treatment †.
+• Rank similarity: a unit's rank in the outcome distribution is similar under treatment and control †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Chernozhukov and Hansen, Econometrica, 2005 ✓",1
+S29,29,Discontinuity designs,Sharp RDD,,,CATE,CATE,,,"• Running variable for each unit.
+• The exact cutoff.
+• Many units close to the cutoff.",—,6,0,1,5,• Treatment jumps from 0 to 1 at the cutoff.,"• Potential outcomes are continuous at the cutoff †.
+• No precise manipulation of the score †.
+• No other treatment changes at the same cutoff †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Hahn, Todd and van der Klaauw, Econometrica, 2001
+• Imbens and Lemieux, Journal of Econometrics, 2008",1
+S30,30,Discontinuity designs,Fuzzy RDD,,,LATE,LATE,,,"• Running variable and the exact cutoff.
+• Treatment actually received, as well as eligibility.
+• Many units close to the cutoff.",—,8,0,1,7,• Treatment probability jumps at the cutoff.,"• Potential outcomes are continuous at the cutoff †.
+• No precise manipulation of the score †.
+• Crossing the cutoff affects outcomes only through treatment.
+• Monotonicity at the cutoff †.
+• No other treatment changes at the same cutoff †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.","For the local quantile treatment effect, gives effects only for compliers at the cutoff (local).","• Hahn, Todd and van der Klaauw, Econometrica, 2001
+• Frandsen, Frölich and Melly, Journal of Econometrics, 2012 ✓",1
+S31,31,Discontinuity designs,Local randomization RDD,,,CATE,CATE,,,"• Running variable and the exact cutoff.
+• Pre-treatment covariates to choose and check the window.
+• Enough units inside a small window.",—,7,0,1,6,• Treatment or its probability jumps at the cutoff.,"• Within a small window around the cutoff, treatment is as good as randomly assigned †.
+• Within the window, outcomes don't depend on the score, or the dependence is modeled correctly †.
+• No precise manipulation of the score †.
+• No other treatment changes at the same cutoff †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Cattaneo, Frandsen and Titiunik, Journal of Causal Inference, 2015 ✓",1
+S32,32,Discontinuity designs,RDD with strong assumptions,,,ATE;ATT,,,,"• Everything sharp or fuzzy RDD (S29, S30) needs.
+• Covariates, several cutoffs, or pre-treatment outcomes to support extrapolation.",—,7,0,1,6,• Treatment or its probability jumps at the cutoff.,"• Potential outcomes are continuous at the cutoff †.
+• No precise manipulation of the score †.
+• Constant effects, conditional independence, or a correct extrapolation model.
+• No other treatment changes at the same cutoff †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Angrist and Rokkanen, JASA, 2015",2
+S34,34,Panel and time-series designs,DiD,ATT,,,,,,"• Treated and comparison groups.
+• Outcomes before and after treatment for both groups.
+• Treatment timing.",—,5,0,1,4,• Observed group composition is stable over time.,"• Parallel trends without treatment †.
+• No anticipation †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Card and Krueger, American Economic Review, 1994
+• Roth, Sant'Anna, Bilinski and Poe, Journal of Econometrics, 2023",1
+S35,35,Panel and time-series designs,Staggered DiD,ATT,,,,,,"• Panel with unit and time identifiers.
+• Treatment start date for each unit.
+• Never-treated or not-yet-treated units.
+• Several pre-treatment periods.",—,8,0,3,5,"• Observed group composition is stable over time.
+• Treatment is irreversible: once treated, a unit stays treated.
+• Overlap: each adoption cohort has comparison units with similar covariates.","• Parallel trends without treatment †.
+• No anticipation †.
+• Comparison groups are valid †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Callaway and Sant'Anna, Journal of Econometrics, 2021 ✓",1
+S36,36,Panel and time-series designs,Triple differences,ATT,,,,,,"• Outcomes before and after treatment.
+• Treated and comparison areas.
+• A subgroup in each area that the policy doesn't affect.",—,5,0,1,4,• Observed group composition is stable over time.,"• Without treatment, the gap in trends between affected and unaffected subgroups would be the same in treated and comparison areas †.
+• No anticipation †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Olden and Møen, Econometrics Journal, 2022 ✓",1
+S37,37,Panel and time-series designs,Fuzzy DiD,,,LATE,LATE,,,"• Groups and periods.
+• Treatment uptake for each unit, not just group policy.
+• Uptake that changes over time.",—,8,0,2,6,"• Treatment uptake changes more over time in one group than the other.
+• Option B, alternative estimators: the control group's treatment rate stays the same over time.","• Outcome trends would be parallel across groups if uptake hadn't changed †.
+• The change in uptake moves everyone in the same direction †.
+• No anticipation †.
+• Option A, ratio estimator: effects are stable over time and the same in both groups †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.","Needs Option A or Option B, not both (de Chaisemartin and D'Haultfœuille, 2018).","• de Chaisemartin and D'Haultfœuille, Review of Economic Studies, 2018 ✓
+• Ye et al., Biometrics, 2023 ✓",1
+S38,38,Panel and time-series designs,Continuous DiD,,,DOSE_RESPONSE,DOSE_RESPONSE,,,"• Outcomes before and after treatment.
+• Dose for each treated unit.
+• Untreated units with dose 0.",—,7,0,2,5,"• Some units stay untreated and doses vary among treated units.
+• Observed group composition is stable over time.","• Without treatment, outcome trends would be parallel across dose groups †.
+• Strong parallel trends: no selection into doses based on dose-specific effects, needed to compare doses.
+• No anticipation †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.","Under parallel trends: ATT(d|d), effects at each group's own dose among the treated. Under strong parallel trends: ATT(d) among the treated. Not the population dose-response curve (local).","• Callaway, Goodman-Bacon and Sant'Anna, arXiv 2107.02637 ✓ (journal not confirmed)",1
+S39,39,Panel and time-series designs,DiD with strong assumptions,,,ATE,,,,"• Everything DiD (S34) needs.
+• Covariates or other data to support extending effects to the untreated.",—,6,0,1,5,• Observed group composition is stable over time.,"• Parallel trends without treatment †.
+• No anticipation †.
+• An assumption extends effects from the treated to the untreated.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Roth, Sant'Anna, Bilinski and Poe, Journal of Econometrics, 2023",1
+S41,41,Panel and time-series designs,Synthetic control,ATT,,,,,,"• One or a few treated units.
+• A pool of untreated donor units.
+• A long series of pre-treatment outcomes for all units.",—,6,0,2,4,"• Donors reproduce the treated unit's pre-treatment outcomes.
+• Treated unit lies within the donor range.","• Pre-treatment relationship continues after treatment †.
+• No concurrent shock to the treated unit.
+• No spillovers to donor units.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.",Spillovers to donor units are the relevant form of interference.,"• Abadie, Diamond and Hainmueller, JASA, 2010 ✓",1
+S42,42,Panel and time-series designs,Factor models,ATT,,,,,,"• Panel with many units and many pre-treatment periods.
+• Untreated units observed over the whole period.",—,6,0,1,5,• Enough pre-treatment periods and control units to estimate the latent factors.,"• Untreated outcomes follow a low-rank latent factor model †.
+• Treatment depends on the latent factors and loadings, not on idiosyncratic shocks.
+• No anticipation †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Xu, Political Analysis, 2017 ✓
+• Athey et al., JASA, 2021 ✓",1
+S43,43,Panel and time-series designs,Synthetic DiD,ATT,,,,,,"• Panel with several pre-treatment periods.
+• Many control units.",—,5,0,1,4,• Weighted units match pre-treatment trends.,"• Weighted parallel trends continue †.
+• No concurrent shock to the treated unit.
+• No spillovers to donor units.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.",Spillovers to donor units are the relevant form of interference.,"• Arkhangelsky et al., American Economic Review, 2021 ✓",1
+S44,44,Panel and time-series designs,Interrupted time series,,,ATT,,,,"• A long outcome series before and after treatment.
+• The exact intervention date.
+• Ideally a control series not affected by the intervention.",—,5,0,1,4,• Pre-treatment trend model fits the data.,"• Trend would have continued without treatment †.
+• No concurrent event at the interruption.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Bernal, Cummins and Gasparrini, International Journal of Epidemiology, 2017
+• Brodersen et al., Annals of Applied Statistics, 2015 ✓",1
+S45,45,Time-varying treatments,Sequential exchangeability with g-methods,DTR,,,,,,"• Treatment and time-varying covariates at each time point.
+• Clear time ordering of covariates, treatment and outcome.",—,5,0,1,4,• Positivity at each time.,"• No unmeasured confounding at each time †.
+• G-method models are correct †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Robins, Mathematical Modelling, 1986
+• Hernán and Robins, Causal Inference: What If, Chapman & Hall/CRC, 2020 ✓",1
+S48,48,Time-varying treatments,Randomization plus sequential exchangeability for adherence,,,DTR,,,,"• Random assignment.
+• Adherence measured over time.
+• Time-varying covariates that predict adherence and outcome.",• Treatment was randomly assigned.,5,1,1,3,• Positivity for adherence.,"• No unmeasured confounding of adherence †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Hernán and Robins, Causal Inference: What If, Chapman & Hall/CRC, 2020 ✓",1
+S49,49,Mediation,Randomized treatment and mediator,CDE,,,,,,"• Random assignment of treatment.
+• Random or experimental setting of the mediator.",• Treatment and mediator were randomly assigned.,5,1,1,3,• Each treatment and mediator combination occurs.,"• No informative loss to follow-up: missing outcomes are unrelated to potential outcomes, given arm and X †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Robins and Greenland, Epidemiology, 1992",1
+S50,50,Mediation,No unmeasured treatment or mediator confounding,CDE,,,,,,"• Mediator measured after treatment and before the outcome.
+• Confounders of treatment and outcome.
+• Confounders of mediator and outcome.",—,5,0,1,4,• Positivity for treatment and mediator.,"• Treatment is unconfounded given X †.
+• Mediator is unconfounded given treatment and X †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.","Renamed from 'Sequential ignorability', which in Imai et al. (2010) also includes the cross-world assumption. Allows treatment-affected mediator-outcome confounders if they're measured and handled with g-methods.","• Robins and Greenland, Epidemiology, 1992
+• VanderWeele, Vansteelandt and Robins, Epidemiology, 2014 ✓
+• Vansteelandt and Daniel, Epidemiology, 2017 ✓",1
+S51,51,Mediation,Imai et al. sequential ignorability,NDE;NIE,,,,,,• Everything S50 needs.,—,7,0,1,6,• Positivity for treatment and mediator.,"• Treatment is unconfounded given X †.
+• Mediator is unconfounded given treatment and X †.
+• Cross-world independence: Y(t, m) ⫫ M(t′) | X.
+• No mediator-outcome confounder is affected by treatment †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.","Matches Imai et al.'s (2010) sequential ignorability, which includes the cross-world part.","• Pearl, UAI, 2001
+• Imai, Keele and Yamamoto, Statistical Science, 2010 ✓",2
+S53,53,Mediation,Bounds without cross-world assumption,,,,,NDE;NIE,,• Everything S50 needs.,—,5,0,1,4,• Positivity for treatment and mediator.,"• Treatment is unconfounded given X †.
+• Mediator is unconfounded given treatment and X †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Robins and Richardson, in Causality and Psychopathology, Oxford University Press, 2011",2
+S55,55,Mediation,IV mediation,,,CDE;NDE;NIE,CDE;NDE;NIE,,,"• An instrument for treatment.
+• A separate instrument for the mediator.
+• Mediator measured for each unit.",—,9,0,2,7,"• Instrument affects treatment.
+• A second instrument affects the mediator.","• Instrument is as good as random †.
+• Exclusion: instrument affects the outcome only through treatment †.
+• The mediator's instrument is as good as random and affects the outcome only through the mediator †.
+• Monotonicity: no defiers †.
+• The mediator responds to its instrument in the same direction for everyone †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",Identifies effects only for compliers (local).,"• Frölich and Huber, JRSS Series B, 2017 ✓",3
+S56,56,Mediation,DiD mediation,,,NDE;NIE,NDE;NIE,,,"• Random treatment assignment.
+• Mediator measured for each unit.
+• Outcomes before and after treatment.",• Treatment was randomly assigned.,6,1,1,4,• Treatment affects the mediator.,"• Treatment moves the mediator in the same direction for everyone †.
+• Without treatment, outcome trends would be parallel across groups defined by how the mediator responds †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",Identifies effects for specific subgroups (local); which ones wasn't confirmed.,"• Deuchert, Huber and Schelker, Journal of Business & Economic Statistics, 2019 ✓",2
+S59,59,Probabilities of causation and SCMs,Experimental and observational data plus monotonicity,PN,,,,,,"• Experimental data with outcomes by arm.
+• Observational data on treatment and outcome from the same population.",—,5,0,1,4,• Testable implication of monotonicity: P(Y(1)=1) ≥ P(Y(0)=1).,"• Experimental and observational data describe the same population †.
+• Monotonicity: treatment never prevents the outcome †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Tian and Pearl, Annals of Mathematics and Artificial Intelligence, 2000",1
+S61,61,Probabilities of causation and SCMs,Bounds without monotonicity,,,,,PN,,"• Experimental data, observational data, or both, on treatment and outcome.",—,4,0,1,3,• Experimental and observational data are compatible.,"• Experimental and observational data describe the same population †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Tian and Pearl, Annals of Mathematics and Artificial Intelligence, 2000",1
+S63,63,Partial identification,Worst-case bounds,,,,,ATE;ATT;CATE,,"• Known lower and upper limits of the outcome.
+• No other variables needed.",—,3,0,1,2,• Outcome has known lower and upper limits.,"• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.","With a binary outcome, the bounds always have width 1.","• Manski, American Economic Review: Papers and Proceedings, 1990 (venue not confirmed)",3
+S64,64,Partial identification,IV bounds,,,,,ATE,,"• Binary instrument, treatment and outcome for each unit.",—,5,0,1,4,• Testable implication: the instrumental inequalities hold.,"• Instrument is as good as random †.
+• Exclusion: instrument affects the outcome only through treatment †.
+• Consistency: the observed outcome equals the potential outcome under the treatment received.
+• No interference between units †.",—,"• Balke and Pearl, JASA, 1997 ✓
+• Pearl, UAI, 1995 (instrumental inequalities)",1

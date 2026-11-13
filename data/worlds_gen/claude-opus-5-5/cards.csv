@@ -1,0 +1,2 @@
+world_id,passed,round,estimand,target,violated,domain,visibility,truth,target_z,min_decoy_miss_ratio,decoys_detected_in_data,n_decoys,checks_passed,title
+w_006,True,1,ATE,S7,S16:S16.3; S30:S30.6; S14:S14.3,public_health,description,-0.0854,0.06,1.19,0,3,12/12,Slot-driven referral to a diabetes prevention program

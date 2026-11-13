@@ -18,13 +18,15 @@ def _split(cell: str) -> list[str]:
 
 
 @lru_cache
-def estimands() -> pd.DataFrame:
-    return pd.read_csv(GT / "estimands.csv", dtype=str).fillna("")
+def estimands(final: bool = False) -> pd.DataFrame:
+    """All 40 estimands, or with final=True the 12 non-overlapping ones (estimands_final.csv)."""
+    return pd.read_csv(GT / ("estimands_final.csv" if final else "estimands.csv"), dtype=str).fillna("")
 
 
 @lru_cache
-def strategies() -> pd.DataFrame:
-    return pd.read_csv(GT / "strategies.csv", dtype=str).fillna("")
+def strategies(final: bool = False) -> pd.DataFrame:
+    """All 64 strategies, or with final=True those linked to the final estimands (strategies_final.csv)."""
+    return pd.read_csv(GT / ("strategies_final.csv" if final else "strategies.csv"), dtype=str).fillna("")
 
 
 @lru_cache
@@ -32,17 +34,17 @@ def assumptions() -> pd.DataFrame:
     return pd.read_csv(GT / "assumptions.csv", dtype=str).fillna("")
 
 
-def estimand(key: str) -> dict:
-    return estimands().set_index("key").loc[key].to_dict()
+def estimand(key: str, final: bool = False) -> dict:
+    return estimands(final).set_index("key").loc[key].to_dict()
 
 
 def strategy(code: str) -> dict:
     return strategies().set_index("code").loc[code].to_dict()
 
 
-def candidates(key: str) -> dict[str, dict]:
+def candidates(key: str, final: bool = False) -> dict[str, dict]:
     """Every strategy the ground truth links to this estimand: code -> {link, local, strategy}."""
-    row, names = estimand(key), strategies().set_index("code")["strategy"]
+    row, names = estimand(key, final), strategies().set_index("code")["strategy"]
     out = {}
     for link in LINKS:
         local = set(_split(row[f"{link}_local"]))
