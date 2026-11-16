@@ -7,3 +7,10 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
+
+# run logs stay local
+logs/
+# generated data, model runs and third-party files stay local; only the code that builds them is tracked
+data/worlds_det/
+runs/det/
+CAIS_Registry_Code_Aligned.xlsx

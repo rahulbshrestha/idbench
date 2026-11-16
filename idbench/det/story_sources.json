@@ -1,0 +1,1066 @@
+{
+ "oregon": {
+  "name": "Replication Data for: Oregon Health Insurance Experiment",
+  "doi": "doi:10.7910/DVN/SJG1ED",
+  "url": "https://doi.org/10.7910/DVN/SJG1ED",
+  "publisher": "The Abdul Latif Jameel Poverty Action Lab Dataverse",
+  "authors": [
+   "Finkelstein, Amy",
+   "Baicker, Katherine",
+   "Taubman, Sarah",
+   "Wright, Bill",
+   "Bernstein, Mira",
+   "Gruber, Jonathan",
+   "Allen, Heidi",
+   "Newhouse, Joseph P",
+   "Schneider, Eric",
+   "Zaslavsky, Alan"
+  ]
+ },
+ "hivstatus": {
+  "name": "Replication data for: The Demand for, and Impact of, Learning HIV Status",
+  "doi": "doi:10.3886/E113268V1-197827",
+  "url": "https://doi.org/10.3886/E113268V1-197827",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Thornton, Rebecca L."
+  ]
+ },
+ "springs": {
+  "name": "Replication data for: Spring Cleaning: Rural Water Impacts, Valuation, and Property Rights Institutions",
+  "doi": "doi:10.7910/DVN/28063",
+  "url": "https://doi.org/10.7910/DVN/28063",
+  "publisher": "Edward Miguel Dataverse",
+  "authors": [
+   "Kremer, Michael",
+   "Leino, Jessica",
+   "Miguel, Edward",
+   "Peterson, Alix"
+  ]
+ },
+ "chlorine": {
+  "name": "Replication Data for: Can Higher Prices Stimulate Product Use? Evidence from a Field Experiment in Zambia",
+  "doi": "doi:10.7910/DVN/7VB98T",
+  "url": "https://doi.org/10.7910/DVN/7VB98T",
+  "publisher": "The Abdul Latif Jameel Poverty Action Lab Dataverse",
+  "authors": [
+   "Ashraf, Nava",
+   "Berry, James",
+   "Shapiro, Jesse M."
+  ]
+ },
+ "insurance19": {
+  "name": "Replication data for: The Effect of Health Insurance Coverage on the Use of Medical Services",
+  "doi": "doi:10.3886/E114775",
+  "url": "https://doi.org/10.3886/E114775",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Anderson, Michael",
+   "Dobkin, Carlos",
+   "Gross, Tal"
+  ]
+ },
+ "after_midnight": {
+  "name": "Replication data for: After Midnight: A Regression Discontinuity Design in Length of Postpartum Hospital Stays",
+  "doi": "doi:10.3886/E114765",
+  "url": "https://doi.org/10.3886/E114765",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Almond, Douglas",
+   "Doyle, Joseph J."
+  ]
+ },
+ "medicare_universal": {
+  "name": "Replication data for: The Impact of Nearly Universal Insurance Coverage on Health Care Utilization: Evidence from Medicare",
+  "doi": "doi:10.3886/E113278V1-182721",
+  "url": "https://doi.org/10.3886/E113278V1-182721",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Card, David",
+   "Dobkin, Carlos",
+   "Maestas, Nicole"
+  ]
+ },
+ "lentils": {
+  "name": "Improving Immunization Coverage in Rural India",
+  "doi": "doi:10.7910/DVN/4IYQLO",
+  "url": "https://doi.org/10.7910/DVN/4IYQLO",
+  "publisher": "The Abdul Latif Jameel Poverty Action Lab Dataverse",
+  "authors": [
+   "Banerjee, Abhijit",
+   "Duflo, Esther",
+   "Glennerster, Rachel",
+   "Kothari, Dhruva"
+  ]
+ },
+ "deworm_ext": {
+  "name": "Replication Data for: Twenty Year Economic Effects of Deworming",
+  "doi": "doi:10.7910/DVN/TTYMHI",
+  "url": "https://doi.org/10.7910/DVN/TTYMHI",
+  "publisher": "Kenya Life Panel Survey Dataverse",
+  "authors": [
+   "Hamory, Joan",
+   "Miguel, Edward",
+   "Walker, Michael",
+   "Kremer, Michael",
+   "Baird, Sarah"
+  ]
+ },
+ "worms": {
+  "name": "Replication Data for: Worms at Work: Long-run Impacts of a Child Health Investment",
+  "doi": "doi:10.7910/DVN/ZNSY5O",
+  "url": "https://doi.org/10.7910/DVN/ZNSY5O",
+  "publisher": "Kenya Life Panel Survey Dataverse",
+  "authors": [
+   "Baird, Sarah",
+   "Hicks, Joan Hamory",
+   "Kremer, Michael",
+   "Miguel, Edward"
+  ]
+ },
+ "medicaid_mortality": {
+  "name": "Replication Data for: Venkataramani and Chatterjee \"Early Medicaid Expansions and Drug Overdose Mortality in the USA\"",
+  "doi": "doi:10.7910/DVN/9ZS4KR",
+  "url": "https://doi.org/10.7910/DVN/9ZS4KR",
+  "publisher": "Harvard Dataverse",
+  "authors": [
+   "Venkataramani, Atheendar"
+  ]
+ },
+ "maimonides": {
+  "name": "Replication data for: Using Maimonides' Rule to Estimate the Effect of Class Size on Student Achievement",
+  "doi": "doi:10.7910/DVN/XRSUJU",
+  "url": "https://doi.org/10.7910/DVN/XRSUJU",
+  "publisher": "Joshua Angrist Dataverse",
+  "authors": [
+   "Joshua D. Angrist",
+   "Victor Lavy"
+  ]
+ },
+ "tracking": {
+  "name": "Peer Effects, Teacher Incentives, and the Impact of Tracking: Evidence from a Randomized Evaluation in Kenya",
+  "doi": "doi:10.7910/DVN/LWFH9U",
+  "url": "https://doi.org/10.7910/DVN/LWFH9U",
+  "publisher": "The Abdul Latif Jameel Poverty Action Lab Dataverse",
+  "authors": [
+   "Duflo, Esther",
+   "Dupas, Pascaline",
+   "Kremer, Michael"
+  ]
+ },
+ "progresa": {
+  "name": "Mexico, Evaluation of PROGRESA",
+  "doi": "doi:10.7910/DVN/05BMJY",
+  "url": "https://doi.org/10.7910/DVN/05BMJY",
+  "publisher": "IFPRI Dataverse",
+  "authors": []
+ },
+ "angrist_evans": {
+  "name": "Replication data for: Children and Their Parents' Labor Supply: Evidence from Exogenous Variation in Family Size",
+  "doi": "doi:10.7910/DVN/4W9GW2",
+  "url": "https://doi.org/10.7910/DVN/4W9GW2",
+  "publisher": "Joshua Angrist Dataverse",
+  "authors": [
+   "Joshua D. Angrist",
+   "William N. Evans"
+  ]
+ },
+ "colombia_vouchers": {
+  "name": "Replication data for: Vouchers for Private Schooling in Colombia: Evidence from a Randomized Natural Experiment",
+  "doi": "doi:10.7910/DVN/K57TOZ",
+  "url": "https://doi.org/10.7910/DVN/K57TOZ",
+  "publisher": "Joshua Angrist Dataverse",
+  "authors": [
+   "Joshua D. Angrist",
+   "Eric Bettinger",
+   "Erik Bloom",
+   "Elizabeth King",
+   "Michael Kremer"
+  ]
+ },
+ "star_canada": {
+  "name": "Replication data for: Incentives and Services for College Achievement: Evidence from a Randomized Trial",
+  "doi": "doi:10.3886/E116327V1",
+  "url": "https://doi.org/10.3886/E116327V1",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Angrist, Joshua",
+   "Lang, Daniel",
+   "Oreopoulos, Philip"
+  ]
+ },
+ "charter": {
+  "name": "Replication data for: Explaining Charter School Effectiveness",
+  "doi": "doi:10.3886/E113867V1",
+  "url": "https://doi.org/10.3886/E113867V1",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Angrist, Joshua D.",
+   "Pathak, Parag A.",
+   "Walters, Christopher R."
+  ]
+ },
+ "qob": {
+  "name": "Replication data for: Does Compulsory School Attendance Affect Schooling and Earnings?",
+  "doi": "doi:10.7910/DVN/ENLGZX",
+  "url": "https://doi.org/10.7910/DVN/ENLGZX",
+  "publisher": "Joshua Angrist Dataverse",
+  "authors": [
+   "Joshua D. Angrist",
+   "Alan B. Krueger"
+  ]
+ },
+ "teacher_pay": {
+  "name": "Replication Data for: \"Teacher Performance Pay and Student Learning: Evidence from a Nationwide Program in Peru”. Economic Development and Cultural Change",
+  "doi": "doi:10.7910/DVN/98ANEA",
+  "url": "https://doi.org/10.7910/DVN/98ANEA",
+  "publisher": "\"Teacher Performance Pay and Student Learning: Evidence from a Nationwide Program in Peru”. Economic Development and Cultural Change",
+  "authors": [
+   "Lombardi, Maria",
+   "Cristina Bellés-Obrero"
+  ]
+ },
+ "cameras": {
+  "name": "Replication data for: Incentives Work: Getting Teachers to Come to School",
+  "doi": "doi:10.3886/E112523V1",
+  "url": "https://doi.org/10.3886/E112523V1",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Duflo, Esther",
+   "Hanna, Rema",
+   "Ryan, Stephen P."
+  ]
+ },
+ "wfh": {
+  "name": "Replication Data for: Does working from home work? Evidence from a Chinese experiment",
+  "doi": "doi:10.7910/DVN/PZQOB1",
+  "url": "https://doi.org/10.7910/DVN/PZQOB1",
+  "publisher": "The Abdul Latif Jameel Poverty Action Lab Dataverse",
+  "authors": [
+   "Bloom, Nicholas",
+   "Liang, James",
+   "Roberts, John",
+   "Ying, Zhichun Jenny"
+  ]
+ },
+ "nsw": {
+  "name": "National Supported Work Evaluation Study, 1975-1979: Public Use Files Version 2",
+  "doi": "doi:10.3886/ICPSR07865.V2",
+  "url": "https://doi.org/10.3886/ICPSR07865.V2",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Manpower Demonstration Research Corporation"
+  ]
+ },
+ "jobsII": {
+  "name": "Jobs II Preventive Intervention for Unemployed Job Seekers, 1991-1993: [Southeast Michigan] Version 1",
+  "doi": "doi:10.3886/ICPSR02739.V1",
+  "url": "https://doi.org/10.3886/ICPSR02739.V1",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Vinokur, Amiram D.",
+   "Price, Richard H."
+  ]
+ },
+ "vocational": {
+  "name": "The returns to vocational training and academic education: Evidence from Tanzania.",
+  "doi": "doi:10.7910/DVN/QKQLQT",
+  "url": "https://doi.org/10.7910/DVN/QKQLQT",
+  "publisher": "Network of European Economists Online Dataverse",
+  "authors": [
+   "Godius Kahyarara",
+   "Francis Teal"
+  ]
+ },
+ "gift_exchange": {
+  "name": "Replication data for: Gift Exchange versus Monetary Exchange: Theory and Evidence",
+  "doi": "doi:10.3886/E112827",
+  "url": "https://doi.org/10.3886/E112827",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Duffy, John",
+   "Puzzello, Daniela"
+  ]
+ },
+ "minwage_border": {
+  "name": "Replication data for: Minimum Wage Effects across State Borders: Estimates Using Contiguous Counties",
+  "doi": "doi:10.7910/DVN/L4DUZ7",
+  "url": "https://doi.org/10.7910/DVN/L4DUZ7",
+  "publisher": "Review of Economics and Statistics Dataverse",
+  "authors": [
+   "Arindrajit Dube",
+   "T. William Lester",
+   "Michael Reich"
+  ]
+ },
+ "jobcorps": {
+  "name": "Replication data for: Estimating the Effects of Length of Exposure to Instruction in a Training Program: The Case of Job Corps",
+  "doi": "doi:10.7910/DVN/CQG5G3",
+  "url": "https://doi.org/10.7910/DVN/CQG5G3",
+  "publisher": "Review of Economics and Statistics Dataverse",
+  "authors": [
+   "Flores, Carlos A.",
+   "Flores-Lagunes, Alfonso",
+   "Gonzalez, Arturo",
+   "Neumann, Todd C."
+  ]
+ },
+ "colombia_training": {
+  "name": "Replication data for: Subsidizing Vocational Training for Disadvantaged Youth in Colombia: Evidence from a Randomized Trial",
+  "doi": "doi:10.3886/E113791",
+  "url": "https://doi.org/10.3886/E113791",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Attanasio, Orazio",
+   "Kugler, Adriana",
+   "Meghir, Costas"
+  ]
+ },
+ "ethiopia_jobs": {
+  "name": "The Impacts of Industrial and Entrepreneurial Work on Income and Health: Experimental Evidence from Ethiopia",
+  "doi": "doi:10.7910/DVN/DNQHTO",
+  "url": "https://doi.org/10.7910/DVN/DNQHTO",
+  "publisher": "Innovations for Poverty Action Dataverse",
+  "authors": [
+   "Blattman, Christopher",
+   "Dercon, Stefan"
+  ]
+ },
+ "jobsearch": {
+  "name": "Replication data for: Optimal Use of Labor Market Policies: The Role of Job Search Assistance",
+  "doi": "doi:10.7910/DVN/23476",
+  "url": "https://doi.org/10.7910/DVN/23476",
+  "publisher": "Review of Economics and Statistics Dataverse",
+  "authors": [
+   "Wunsch, Conny"
+  ]
+ },
+ "incumbency_dis": {
+  "name": "Replication Data for \"Corruption and the Incumbency Disadvantage: Theory and Evidence\"",
+  "doi": "doi:10.7910/DVN/XTQJEN",
+  "url": "https://doi.org/10.7910/DVN/XTQJEN",
+  "publisher": "The Journal of Politics Dataverse",
+  "authors": [
+   "Klasnja, Marko"
+  ]
+ },
+ "minimal_persuasion": {
+  "name": "Replication Data for: The Minimal Persuasive Effects of Campaign Contact in General Elections: Evidence from 49 Field Experiments",
+  "doi": "doi:10.7910/DVN/RAMHWP",
+  "url": "https://doi.org/10.7910/DVN/RAMHWP",
+  "publisher": "American Political Science Review Dataverse",
+  "authors": [
+   "Kalla, Joshua",
+   "Broockman, David E."
+  ]
+ },
+ "canvass_gatekeepers": {
+  "name": "Replication Data for: Canvassing the Gatekeepers: A Field Experiment to Increase Women Voters' Turnout in Pakistan",
+  "doi": "doi:10.7910/DVN/OMPDH0",
+  "url": "https://doi.org/10.7910/DVN/OMPDH0",
+  "publisher": "American Political Science Review Dataverse",
+  "authors": [
+   "Cheema, Ali",
+   "Khan, Sarah",
+   "Liaqat, Asad",
+   "Khan Mohmand, Shandana"
+  ]
+ },
+ "reservations": {
+  "name": "Women as Policy Makers: Evidence from a Randomized Policy Experiment in India, 1998-2002",
+  "doi": "doi:10.7910/DVN/2ENLN4",
+  "url": "https://doi.org/10.7910/DVN/2ENLN4",
+  "publisher": "The Abdul Latif Jameel Poverty Action Lab Dataverse",
+  "authors": [
+   "Chattopadhyay, Raghabendra",
+   "Duflo, Esther"
+  ]
+ },
+ "voter_gratitude": {
+  "name": "Replication data for: How Lasting Is Voter Gratitude? An Analysis of the Short- and Long-term Electoral Returns to Beneficial Policy",
+  "doi": "doi:10.7910/DVN/25582",
+  "url": "https://doi.org/10.7910/DVN/25582",
+  "publisher": "American Journal of Political Science (AJPS) Dataverse",
+  "authors": [
+   "Bechtel, Michael M.",
+   "Hainmueller, Jens"
+  ]
+ },
+ "liberia_order": {
+  "name": "Replication Data for: How to Promote Order and Property Rights under Weak Rule of Law? An Experiment in Changing Dispute Resolution Behavior through Community Education",
+  "doi": "doi:10.7910/DVN/UNO6QU",
+  "url": "https://doi.org/10.7910/DVN/UNO6QU",
+  "publisher": "The Abdul Latif Jameel Poverty Action Lab Dataverse",
+  "authors": [
+   "Blattman, Chris",
+   "Hartman, Alexandra",
+   "Blair, Robert"
+  ]
+ },
+ "edr_gsynth": {
+  "name": "Replication Data for: Generalized Synthetic Control Method: Causal Inference with Interactive Fixed Effects Models",
+  "doi": "doi:10.7910/DVN/8AKACJ",
+  "url": "https://doi.org/10.7910/DVN/8AKACJ",
+  "publisher": "Political Analysis Dataverse",
+  "authors": [
+   "Xu, Yiqing"
+  ]
+ },
+ "reunification": {
+  "name": "Replication data for: Comparative Politics and the Synthetic Control Method",
+  "doi": "doi:10.7910/DVN/24714",
+  "url": "https://doi.org/10.7910/DVN/24714",
+  "publisher": "American Journal of Political Science (AJPS) Dataverse",
+  "authors": [
+   "Hainmueller, Jens"
+  ]
+ },
+ "westtv": {
+  "name": "Replication data for: Opium for the Masses? Conflict-Induced Narcotics Production in Afghanistan",
+  "doi": "doi:10.7910/DVN/26742",
+  "url": "https://doi.org/10.7910/DVN/26742",
+  "publisher": "Review of Economics and Statistics Dataverse",
+  "authors": [
+   "Lind, Jo Thori",
+   "Moene, Karl Ove",
+   "Willumsen, Fredrik"
+  ]
+ },
+ "gotv_cluster": {
+  "name": "Replication data for: Attributing Effects to A Cluster Randomized Get-Out-The-Vote Campaign: The Compendium",
+  "doi": "doi:10.7910/DVN/Q6CID7",
+  "url": "https://doi.org/10.7910/DVN/Q6CID7",
+  "publisher": "Jake Bowers Dataverse",
+  "authors": [
+   "Jake Bowers",
+   "Ben B. Hansen",
+   "Mark Fredrickson"
+  ]
+ },
+ "demolition": {
+  "name": "Replication data for: What the Demolition of Public Housing Teaches Us About the Impact of Racial Threat on Political Behavior",
+  "doi": "doi:10.7910/DVN/26612",
+  "url": "https://doi.org/10.7910/DVN/26612",
+  "publisher": "American Journal of Political Science (AJPS) Dataverse",
+  "authors": [
+   "Enos, Ryan D."
+  ]
+ },
+ "immig_opposition": {
+  "name": "Replication Data for: Personal Economic Shocks and Public Opposition to Unauthorized Immigration",
+  "doi": "doi:10.7910/DVN/ZKQZP2",
+  "url": "https://doi.org/10.7910/DVN/ZKQZP2",
+  "publisher": "British Journal of Political Science Dataverse",
+  "authors": [
+   "Solodoch, Omer",
+   "Hopkins, Daniel",
+   "Margalit, Yotam"
+  ]
+ },
+ "deep_canvass": {
+  "name": "Replication Data for: Durably reducing transphobia: a field experiment on door-to-door canvassing",
+  "doi": "doi:10.7910/DVN/WKR39N",
+  "url": "https://doi.org/10.7910/DVN/WKR39N",
+  "publisher": "Harvard Dataverse",
+  "authors": [
+   "Kalla, Joshua",
+   "David, Broockman"
+  ]
+ },
+ "immigration_info": {
+  "name": "Replication Data for: Immigration is Difficult?! Informing Voters About Immigration Policy Fosters Pro-immigration Views",
+  "doi": "doi:10.7910/DVN/SCX187",
+  "url": "https://doi.org/10.7910/DVN/SCX187",
+  "publisher": "Journal of Experimental Political Science",
+  "authors": [
+   "Landgrave, Michelangelo",
+   "Alexander Kustov"
+  ]
+ },
+ "disasters_vote": {
+  "name": "Replication data for: Make it Rain?  Retrospection and the Attentive Electorate in the Context of Natural Disasters",
+  "doi": "doi:10.7910/DVN/WP0AIB",
+  "url": "https://doi.org/10.7910/DVN/WP0AIB",
+  "publisher": "Andrew Reeves Dataverse",
+  "authors": [
+   "John Gasper",
+   "Andrew Reeves"
+  ]
+ },
+ "golden_dawn": {
+  "name": "Replication Data for: Waking Up the Golden Dawn: Does Exposure to the Refugee Crisis Increase Support for Extreme-right Parties?",
+  "doi": "doi:10.7910/DVN/3IWTGB",
+  "url": "https://doi.org/10.7910/DVN/3IWTGB",
+  "publisher": "Political Analysis Dataverse",
+  "authors": [
+   "Dinas, Elias",
+   "Matakos, Konstantinos",
+   "Xefteris, Dimitrios",
+   "Hangartner, Dominik"
+  ]
+ },
+ "refugee_greek": {
+  "name": "Replication Data for: Does Exposure to the Refugee Crisis Make Natives More Hostile?",
+  "doi": "doi:10.7910/DVN/XGVQDT",
+  "url": "https://doi.org/10.7910/DVN/XGVQDT",
+  "publisher": "Harvard Dataverse",
+  "authors": [
+   "Hangartner, Dominik",
+   "Dinas, Elias",
+   "Marbach, Moritz",
+   "Matakos, Konstantinos",
+   "Xefteris, Dimitiros"
+  ]
+ },
+ "wind": {
+  "name": "Replication Data for: Electoral Backlash against Climate Policy: A Natural Experiment on Retrospective Voting and Local Resistance to Public Policy",
+  "doi": "doi:10.7910/DVN/SDUGCC",
+  "url": "https://doi.org/10.7910/DVN/SDUGCC",
+  "publisher": "American Journal of Political Science (AJPS) Dataverse",
+  "authors": [
+   "Stokes, Leah C"
+  ]
+ },
+ "militarization": {
+  "name": "Militarization Fails to Enhance Police Safety or Reduce Crime, But May Harm Police Reputation",
+  "doi": "doi:10.7910/DVN/VYPUVC",
+  "url": "https://doi.org/10.7910/DVN/VYPUVC",
+  "publisher": "Harvard Dataverse",
+  "authors": [
+   "Mummolo, Jonathan"
+  ]
+ },
+ "bodycam": {
+  "name": "Replication Data for: Body-worn Cameras and Settlements",
+  "doi": "doi:10.7910/DVN/ATZ4EZ",
+  "url": "https://doi.org/10.7910/DVN/ATZ4EZ",
+  "publisher": "Harvard Dataverse",
+  "authors": [
+   "Powell, Zachary"
+  ]
+ },
+ "bail": {
+  "name": "Replication Data for: 'Racial Bias in Bail Decisions'",
+  "doi": "doi:10.7910/DVN/REUOXC",
+  "url": "https://doi.org/10.7910/DVN/REUOXC",
+  "publisher": "The Quarterly Journal of Economics Dataverse",
+  "authors": [
+   "Arnold, David",
+   "Dobbie, Will",
+   "Yang, Crystal S."
+  ]
+ },
+ "summer_jobs": {
+  "name": "Replication data info for: \"Rethinking the Benefits of Youth Employment Programs: The Heterogeneous Effects of Summer Jobs\"",
+  "doi": "doi:10.7910/DVN/6JSH69",
+  "url": "https://doi.org/10.7910/DVN/6JSH69",
+  "publisher": "Review of Economics and Statistics Dataverse",
+  "authors": [
+   "Heller, Sara",
+   "Davis, Jonathan"
+  ]
+ },
+ "cbt": {
+  "name": "Replication data for: Reducing Crime and Violence: Experimental Evidence from Cognitive Behavioral Therapy in Liberia",
+  "doi": "doi:10.3886/E113056V2",
+  "url": "https://doi.org/10.3886/E113056V2",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Blattman, Christopher",
+   "Jamison, Julian C.",
+   "Sheridan, Margaret"
+  ]
+ },
+ "police_crime": {
+  "name": "Replication Data for: De-policing, Police Stops, and Crime",
+  "doi": "doi:10.7910/DVN/LIPZYN",
+  "url": "https://doi.org/10.7910/DVN/LIPZYN",
+  "publisher": "Harvard Dataverse",
+  "authors": [
+   "Powell, Zachary"
+  ]
+ },
+ "nypd_memo": {
+  "name": "\"Modern Police Tactics, Police-Citizen Interactions and the Prospects for Reform",
+  "doi": "doi:10.7910/DVN/T9WESH",
+  "url": "https://doi.org/10.7910/DVN/T9WESH",
+  "publisher": "The Journal of Politics Dataverse",
+  "authors": [
+   "Mummolo, Jonathan"
+  ]
+ },
+ "gun": {
+  "name": "Replication data for Access to Guns in the Heat of the Moment: More Restrictive Gun Laws Mitigate the Effect of Temperature on Violence",
+  "doi": "doi:10.7910/DVN/YAS0F5",
+  "url": "https://doi.org/10.7910/DVN/YAS0F5",
+  "publisher": "Review of Economics and Statistics Dataverse",
+  "authors": [
+   "Colmer, Jonathan",
+   "Doleac, Jennifer"
+  ]
+ },
+ "misdemeanor": {
+  "name": "Replication Data for: \"Misdemeanor Disenfranchisement? The demobilizing effects of brief jail spells on potential voters\"",
+  "doi": "doi:10.7910/DVN/TWVXKZ",
+  "url": "https://doi.org/10.7910/DVN/TWVXKZ",
+  "publisher": "American Political Science Review Dataverse",
+  "authors": [
+   "White, Ariel"
+  ]
+ },
+ "incarceration_vote": {
+  "name": "Does Incarceration Reduce Voting? Evidence about the Political Consequences of Spending Time in Prison",
+  "doi": "doi:10.7910/DVN/6WBQ7U",
+  "url": "https://doi.org/10.7910/DVN/6WBQ7U",
+  "publisher": "The Journal of Politics Dataverse",
+  "authors": [
+   "Alan S. Gerber",
+   "Gregory A. Huber",
+   "Marc Meredith",
+   "Daniel R. Biggers",
+   "David J. Hendry"
+  ]
+ },
+ "savings_poor": {
+  "name": "Replication data for: Why Don't the Poor Save More? Evidence from Health Savings Experiments",
+  "doi": "doi:10.3886/E116115",
+  "url": "https://doi.org/10.3886/E116115",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Dupas, Pascaline",
+   "Robinson, Jonathan"
+  ]
+ },
+ "microcredit": {
+  "name": "Replication data for: The Miracle of Microfinance? Evidence from a Randomized Evaluation",
+  "doi": "doi:10.3886/E113599V1-186867",
+  "url": "https://doi.org/10.3886/E113599V1-186867",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Banerjee, Abhijit",
+   "Duflo, Esther",
+   "Glennerster, Rachel",
+   "Kinnan, Cynthia"
+  ]
+ },
+ "fertilizer": {
+  "name": "Replication data for: Nudging Farmers to Use Fertilizer: Theory and Experimental Evidence from Kenya",
+  "doi": "doi:10.3886/E112458V1-198069",
+  "url": "https://doi.org/10.3886/E112458V1-198069",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Duflo, Esther",
+   "Kremer, Michael",
+   "Robinson, Jonathan"
+  ]
+ },
+ "cct": {
+  "name": "Evaluating the effectiveness of a community-managed conditional cash transfer program in Tanzania",
+  "doi": "doi:10.7910/DVN/L3F3GA",
+  "url": "https://doi.org/10.7910/DVN/L3F3GA",
+  "publisher": "Impact Evaluation Dataverse",
+  "authors": [
+   "Evans, David K.",
+   "Holtemeyer, Brian",
+   "Kosec, Katrina"
+  ]
+ },
+ "ultrapoor": {
+  "name": "Ultra-poor Graduation Endline Survey in Somalia, 2024",
+  "doi": "doi:10.7910/DVN/4QFPA7",
+  "url": "https://doi.org/10.7910/DVN/4QFPA7",
+  "publisher": "IFPRI Dataverse",
+  "authors": [
+   "International Food Policy Research Institute (IFPRI)"
+  ]
+ },
+ "panes": {
+  "name": "Replication data for: Government Transfers and Political Support",
+  "doi": "doi:10.7910/DVN/27559",
+  "url": "https://doi.org/10.7910/DVN/27559",
+  "publisher": "Edward Miguel Dataverse",
+  "authors": [
+   "Manacorda, Marco",
+   "Miguel, Edward"
+  ]
+ },
+ "graduation": {
+  "name": "A Multifaceted Program Causes Lasting Progress for the Very Poor: Evidence From Six Countries",
+  "doi": "doi:10.7910/DVN/NHIXNT",
+  "url": "https://doi.org/10.7910/DVN/NHIXNT",
+  "publisher": "Innovations for Poverty Action Dataverse",
+  "authors": [
+   "Banerjee, Abhijit",
+   "Duflo, Esther",
+   "Goldberg, Nathanael",
+   "Karlan, Dean",
+   "Osei, Robert",
+   "Parienté, William",
+   "Shapiro, Jeremy",
+   "Thuysbaert, Bram",
+   "Udry, Christopher"
+  ]
+ },
+ "seed": {
+  "name": "Tying Odysseus to the Mast: Evidence from a Commitment Savings Product in the Philippines",
+  "doi": "doi:10.7910/DVN/27854",
+  "url": "https://doi.org/10.7910/DVN/27854",
+  "publisher": "Innovations for Poverty Action Dataverse",
+  "authors": [
+   "Ashraf, Nava",
+   "Karlan, Dean",
+   "Yin, Wesley"
+  ]
+ },
+ "givedirectly": {
+  "name": "Replication Data for: The Short-Term Impact Of Unconditional Cash Transfers To The Poor: Experimental Evidence From Kenya",
+  "doi": "doi:10.7910/DVN/M2GAZN",
+  "url": "https://doi.org/10.7910/DVN/M2GAZN",
+  "publisher": "The Quarterly Journal of Economics Dataverse",
+  "authors": [
+   "Haushofer, Johannes",
+   "Shapiro, Jeremy"
+  ]
+ },
+ "microfinance_diffusion": {
+  "name": "The Diffusion of Microfinance",
+  "doi": "doi:10.7910/DVN/U3BIHX",
+  "url": "https://doi.org/10.7910/DVN/U3BIHX",
+  "publisher": "The Abdul Latif Jameel Poverty Action Lab Dataverse",
+  "authors": [
+   "Banerjee, Abhijit",
+   "Chandrasekhar, Arun G.",
+   "Duflo, Esther",
+   "Jackson, Matthew O."
+  ]
+ },
+ "water_norms": {
+  "name": "Replication data for: Using Nonpecuniary Strategies to Influence Behavior: Evidence from a Large-Scale Field Experiment",
+  "doi": "doi:10.7910/DVN1/22633",
+  "url": "https://doi.org/10.7910/DVN1/22633",
+  "publisher": "Review of Economics and Statistics Dataverse",
+  "authors": [
+   "Ferraro, Paul",
+   "Price, Michael"
+  ]
+ },
+ "cookstoves": {
+  "name": "Replication data for: Up in Smoke: The Influence of Household Behavior on the Long-Run Impact of Improved Cooking Stoves",
+  "doi": "doi:10.3886/E114599V1",
+  "url": "https://doi.org/10.3886/E114599V1",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Hanna, Rema",
+   "Duflo, Esther",
+   "Greenstone, Michael"
+  ]
+ },
+ "knowledge_power": {
+  "name": "Replication data for: Knowledge Is (Less) Power: Experimental Evidence from Residential Energy Use",
+  "doi": "doi:10.3886/E112760V1",
+  "url": "https://doi.org/10.3886/E112760V1",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Jessoe, Katrina",
+   "Rapson, David"
+  ]
+ },
+ "ezpass": {
+  "name": "Replication data for: Traffic Congestion and Infant Health: Evidence from E-ZPass",
+  "doi": "doi:10.3886/E113779V1",
+  "url": "https://doi.org/10.3886/E113779V1",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Currie, Janet",
+   "Walker, Reed"
+  ]
+ },
+ "coolers": {
+  "name": "Replication data for: Cash for Coolers: Evaluating a Large-Scale Appliance Replacement Program in Mexico",
+  "doi": "doi:10.3886/E114879V1-178741",
+  "url": "https://doi.org/10.3886/E114879V1-178741",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Davis, Lucas W.",
+   "Fuchs, Alan",
+   "Gertler, Paul"
+  ]
+ },
+ "carbon_uganda": {
+  "name": "Replication Data for: Cash for Carbon: A Randomized Trial of Payments for Ecosystem Services to Reduce Deforestation",
+  "doi": "doi:10.7910/DVN/MGMDYN",
+  "url": "https://doi.org/10.7910/DVN/MGMDYN",
+  "publisher": "Harvard Dataverse",
+  "authors": [
+   "Jayachandran, Seema"
+  ]
+ },
+ "pes": {
+  "name": "Paying Farmers Not to Burn: A Randomized Trial of Payments for Ecosystem Services in India",
+  "doi": "doi:10.7910/DVN/ZO9SDX",
+  "url": "https://doi.org/10.7910/DVN/ZO9SDX",
+  "publisher": "The Abdul Latif Jameel Poverty Action Lab Dataverse",
+  "authors": [
+   "Jayachandran, Seema",
+   "Kala, Namrata",
+   "Pande, Rohini",
+   "Jack, Kelsey"
+  ]
+ },
+ "opower_long": {
+  "name": "The Short-Run and Long-Run Effects of Behavioral Interventions: Experimental Evidence from Energy Conservation",
+  "doi": "doi:10.7910/DVN/OCRH8F",
+  "url": "https://doi.org/10.7910/DVN/OCRH8F",
+  "publisher": "The Abdul Latif Jameel Poverty Action Lab Dataverse",
+  "authors": [
+   "Allcott, Hunt",
+   "Rogers, Todd"
+  ]
+ },
+ "weatherization": {
+  "name": "Replication Data for: 'Do Energy Efficiency Investments Deliver? Evidence from the Weatherization Assistance Program'",
+  "doi": "doi:10.7910/DVN/OJFYSR",
+  "url": "https://doi.org/10.7910/DVN/OJFYSR",
+  "publisher": "The Quarterly Journal of Economics Dataverse",
+  "authors": [
+   "Fowlie, Meredith",
+   "Greenstone, Michael",
+   "Wolfram, Catherine"
+  ]
+ },
+ "india_reg": {
+  "name": "Replication data for: Environmental Regulations, Air and Water Pollution, and Infant Mortality in India",
+  "doi": "doi:10.3886/E112693V1-169645",
+  "url": "https://doi.org/10.3886/E112693V1-169645",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Greenstone, Michael",
+   "Hanna, Rema"
+  ]
+ },
+ "marginal_price": {
+  "name": "Replication data for: Do Consumers Respond to Marginal or Average Price? Evidence from Nonlinear Electricity Pricing",
+  "doi": "doi:10.3886/E112736V1",
+  "url": "https://doi.org/10.3886/E112736V1",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Ito, Koichiro"
+  ]
+ },
+ "pollution_health": {
+  "name": "Replication data for Can Pollution Cause Poverty: The Effects of Pollution on Educational, Health and Economic Outcomes",
+  "doi": "doi:10.7910/DVN/QBNQUL",
+  "url": "https://doi.org/10.7910/DVN/QBNQUL",
+  "publisher": "Persico Can Pollution Cause Poverty? ",
+  "authors": [
+   "Persico, Claudia"
+  ]
+ },
+ "fairtrade": {
+  "name": "Replication data for: Consumer Demand for Fair Trade: Evidence from a Multi-Store Field Experiment",
+  "doi": "doi:10.7910/DVN/26891",
+  "url": "https://doi.org/10.7910/DVN/26891",
+  "publisher": "Review of Economics and Statistics Dataverse",
+  "authors": [
+   "Hainmueller, Jens",
+   "Hiscox, Michael",
+   "Sequeira, Sandra"
+  ]
+ },
+ "reminders": {
+  "name": "Getting to the Top of Mind: How Reminders Increase Savings",
+  "doi": "doi:10.7910/DVN/UJD5OP",
+  "url": "https://doi.org/10.7910/DVN/UJD5OP",
+  "publisher": "Innovations for Poverty Action Dataverse",
+  "authors": [
+   "Karlan, Dean",
+   "McConnell, Margaret",
+   "Mullainathan, Sendhil",
+   "Zinman, Jonathan"
+  ]
+ },
+ "default": {
+  "name": "Code for: \"The Behavioral Foundations of Default Effects: Theory and Evidence from Medicare Part D\"",
+  "doi": "doi:10.3886/E184423",
+  "url": "https://doi.org/10.3886/E184423",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Brot-Goldberg, Zarek",
+   "Layton, Timothy",
+   "Vabson, Boris",
+   "Wang, Adelina Yanyue"
+  ]
+ },
+ "altruism": {
+  "name": "Replication Data for: \"Testing for Altruism and Social Pressure in Charitable Giving\"",
+  "doi": "doi:10.7910/DVN/QNVCAY",
+  "url": "https://doi.org/10.7910/DVN/QNVCAY",
+  "publisher": "The Abdul Latif Jameel Poverty Action Lab Dataverse",
+  "authors": [
+   "DellaVigna, Stefano",
+   "List, John",
+   "Malmendier, Ulrike"
+  ]
+ },
+ "cfl": {
+  "name": "Evaluating Behaviorally Motivated Policy: Experimental Evidence from the Lightbulb Market",
+  "doi": "doi:10.7910/DVN/TMN4KD",
+  "url": "https://doi.org/10.7910/DVN/TMN4KD",
+  "publisher": "The Abdul Latif Jameel Poverty Action Lab Dataverse",
+  "authors": [
+   "Allcott, Hunt",
+   "Taubinsky, Dmitry"
+  ]
+ },
+ "tax_code": {
+  "name": "Teaching the Tax Code: Earnings Responses to an Experiment with EITC Recipients",
+  "doi": "doi:10.7910/DVN/40AKNU",
+  "url": "https://doi.org/10.7910/DVN/40AKNU",
+  "publisher": "The Abdul Latif Jameel Poverty Action Lab Dataverse",
+  "authors": [
+   "Chetty, Raj",
+   "Saez, Emmanuel"
+  ]
+ },
+ "salience": {
+  "name": "Replication data for: Salience and Taxation: Theory and Evidence",
+  "doi": "doi:10.3886/E113312V1",
+  "url": "https://doi.org/10.3886/E113312V1",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Chetty, Raj",
+   "Looney, Adam",
+   "Kroft, Kory"
+  ]
+ },
+ "loan_ad": {
+  "name": "What's Advertising Content Worth? Evidence from a Consumer Credit Marketing Field Experiment",
+  "doi": "doi:10.7910/DVN/II4HDS",
+  "url": "https://doi.org/10.7910/DVN/II4HDS",
+  "publisher": "Innovations for Poverty Action Dataverse",
+  "authors": [
+   "Bertrand, Marianne",
+   "Karlan, Dean",
+   "Mullainathan, Sendhil",
+   "Shafir, Eldar",
+   "Zinman, Jonathan"
+  ]
+ },
+ "charity_match": {
+  "name": "Does Price Matter in Charitable Giving? Evidence from a Large-Scale Natural Field Experiment",
+  "doi": "doi:10.7910/DVN/27853",
+  "url": "https://doi.org/10.7910/DVN/27853",
+  "publisher": "Innovations for Poverty Action Dataverse",
+  "authors": [
+   "Karlan, Dean",
+   "List, John A."
+  ]
+ },
+ "peer_effects": {
+  "name": "Replication data for: Estimating peer effects in networks with peer encouragement designs",
+  "doi": "doi:10.7910/DVN/ELUQVD",
+  "url": "https://doi.org/10.7910/DVN/ELUQVD",
+  "publisher": "Facebook Dataverse",
+  "authors": [
+   "Eckles, Dean",
+   "Kizilcec, René F.",
+   "Bakshy, Eytan"
+  ]
+ },
+ "eitc": {
+  "name": "Who Beneﬁts from the Earned Income Tax Credit? Incidence among Recipients, Coworkers and Firms",
+  "doi": "doi:10.7910/DVN/ZGAHUC",
+  "url": "https://doi.org/10.7910/DVN/ZGAHUC",
+  "publisher": "Andrew Leigh Dataverse",
+  "authors": [
+   "Leigh, Andrew"
+  ]
+ },
+ "housing_vouchers": {
+  "name": "Replication data for: Housing Vouchers and the Price of Rental Housing",
+  "doi": "doi:10.3886/E114569V1",
+  "url": "https://doi.org/10.3886/E114569V1",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Eriksen, Michael D.",
+   "Ross, Amanda"
+  ]
+ },
+ "paid_leave": {
+  "name": "Replication data for: What Is the Case for Paid Maternity Leave?",
+  "doi": "doi:10.7910/DVN/21SOIQ",
+  "url": "https://doi.org/10.7910/DVN/21SOIQ",
+  "publisher": "Review of Economics and Statistics Dataverse",
+  "authors": [
+   "Dahl, Gordon B.",
+   "Loken, Katrine V.",
+   "Mogstad, Magne",
+   "Salvanes, Kari Vea"
+  ]
+ },
+ "quebec_childcare": {
+  "name": "Replication data for: The Long-Run Impacts of a Universal Child Care Program",
+  "doi": "doi:10.3886/E116526V1",
+  "url": "https://doi.org/10.3886/E116526V1",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Baker, Michael",
+   "Gruber, Jonathan",
+   "Milligan, Kevin"
+  ]
+ },
+ "eitc_crime": {
+  "name": "Replication Code for Crime and EITC Refunds",
+  "doi": "doi:10.7910/DVN/E15THD",
+  "url": "https://doi.org/10.7910/DVN/E15THD",
+  "publisher": "National Tax Journal Dataverse",
+  "authors": [
+   "Brau, Brigham",
+   "Hoopes, Jeffrey L.",
+   "Jeong, Junyoung",
+   "Lang, Mark"
+  ]
+ },
+ "food_stamps": {
+  "name": "Replication data for: Inside the War on Poverty: The Impact of Food Stamps on Birth Outcomes",
+  "doi": "doi:10.7910/DVN/Y9R8SF",
+  "url": "https://doi.org/10.7910/DVN/Y9R8SF",
+  "publisher": "Review of Economics and Statistics Dataverse",
+  "authors": [
+   "Douglas Almond",
+   "Hilary Hoynes",
+   "Diane Schanzenbach"
+  ]
+ },
+ "lottery_winners": {
+  "name": "Replication Data for: The Effect of Financial Resources on Fertility: Evidence from Administrative Data on Lottery Winners",
+  "doi": "doi:10.7910/DVN/SE6KFO",
+  "url": "https://doi.org/10.7910/DVN/SE6KFO",
+  "publisher": "Journal of Labor Economics",
+  "authors": [
+   "Tsai, Yung-Yu",
+   "Han, Hsing-Wen",
+   "Lo, Kuang-Ta",
+   "Yang, Tzu-Ting"
+  ]
+ },
+ "eitc_takeup": {
+  "name": "Replication data for: Psychological Frictions and the Incomplete Take-Up of Social Benefits: Evidence from an IRS Field Experiment",
+  "doi": "doi:10.3886/E116140V1",
+  "url": "https://doi.org/10.3886/E116140V1",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Bhargava, Saurabh",
+   "Manoli, Dayanand"
+  ]
+ },
+ "hurricanes": {
+  "name": "Replication data for: The Fiscal Cost of Hurricanes: Disaster Aid versus Social Insurance",
+  "doi": "doi:10.3886/E114620V1-168401",
+  "url": "https://doi.org/10.3886/E114620V1-168401",
+  "publisher": "ICPSR Harvested Dataverse",
+  "authors": [
+   "Deryugina, Tatyana"
+  ]
+ }
+}
