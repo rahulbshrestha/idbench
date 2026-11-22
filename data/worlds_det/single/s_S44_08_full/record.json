@@ -1,0 +1,459 @@
+{
+ "world_id": "s_S44_08_full",
+ "set": "single",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "panel",
+ "domain": "nypd_memo",
+ "replicate": 8,
+ "seed": 2738240589,
+ "mode": "full",
+ "tier": "standard",
+ "n_rows": 0,
+ "story": {
+  "id": "nypd_memo",
+  "topic": "crime",
+  "source": {
+   "name": "\"Modern Police Tactics, Police-Citizen Interactions and the Prospects for Reform",
+   "doi": "doi:10.7910/DVN/T9WESH",
+   "url": "https://doi.org/10.7910/DVN/T9WESH",
+   "publisher": "The Journal of Politics Dataverse",
+   "authors": [
+    "Mummolo, Jonathan"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S44"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "ATT",
+ "estimand_name": "Average Treatment Effect on the Treated (ATT)",
+ "targets": [
+  "S44"
+ ],
+ "question": "What is the average effect of the memo on stop practices on share of stops that found contraband over the precinct-months in which it was in place?",
+ "truth": 3.9168000000000003,
+ "truth_raw": 2.6112,
+ "y_scale": 1.5,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 27382405890,
+   "passed": true,
+   "target": {
+    "S44": {
+     "estimate": 2.593353946832405,
+     "se": 0.033414768375056726,
+     "z": 0.534076817989164
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "design": "its"
+ },
+ "knobs": {
+  "mode": "its",
+  "tau": 2.04,
+  "growth": 0.08,
+  "shock": 0.0,
+  "f_slope": 0.15,
+  "noise": 0.15,
+  "lam_gap": 0.57,
+  "a_gap": 2.43,
+  "drift": 0.0
+ },
+ "equations": [
+  "41 units, periods 1\u201326; every unit is treated from period 21",
+  "a_i ~ N(0,1), b_i ~ Uniform(0.05, 0.25) [hidden]",
+  "Y_it(0) = a_i + b_i\u00b7t + N(0, 0.3\u00b2)",
+  "effect_it = 2.04 \u00b7 (1 + 0.08\u00b7(t \u2212 20))",
+  "Y_it = Y_it(0) + D_it\u00b7effect_it"
+ ],
+ "columns": {
+  "unit": "precinct",
+  "period": "month",
+  "D": "memo",
+  "Y": "hit_rate"
+ },
+ "hidden": {},
+ "diagnostics": {
+  "units": 41,
+  "periods": 26,
+  "treated units": 41
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "violations": [
+    {
+     "id": "S1.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "Treatment was not assigned at random; the treated precincts were chosen.",
+     "scm_term": "treatment follows unit characteristics",
+     "knobs": {
+      "mode": "its"
+     },
+     "shows_in": "description"
+    }
+   ]
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs a multi-level dose assigned at random."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs treatment randomized at two stages."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs clusters with randomly assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "violations": [
+    {
+     "id": "S7.2",
+     "assumption": "No unmeasured confounding given X",
+     "status": "Untestable",
+     "mechanism": "What sets the treated precincts apart (their unrecorded level and their unrecorded sensitivity to common conditions) is not a recorded covariate.",
+     "scm_term": "Y(0) = a_i + delta_t + lam_i\u00b7F_t + e ;  a_i, lam_i unrecorded",
+     "knobs": {
+      "mode": "its"
+     },
+     "shows_in": "description"
+    }
+   ]
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs a recorded exposure to other precincts' treatment."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs a separate target population."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs an experimental sample with a short-term surrogate and a second sample with the long-term outcome."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs a mediator that carries the effect."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs two proxies of the hidden confounder."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs an instrument for a binary treatment."
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs an instrument for a binary treatment."
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs a continuous instrument for a binary treatment."
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs an encouragement with one-sided take-up."
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs a continuous instrument for a continuous dose."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs an instrument for a binary treatment."
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs a score with a cutoff that shifts treatment."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs treated and untreated groups observed before and after one treatment date."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs precincts adopting treatment at different dates, with never-treated precincts."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs an untreated subgroup inside the treated group."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs groups whose treatment uptake changes over time."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs a continuous dose with untreated precincts observed before and after."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs treated and untreated groups observed before and after one treatment date."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs one treated precinct, a donor pool and a long pre-treatment series."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs a long panel with untreated precincts."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs a treated precinct, a donor pool and a long pre-treatment series."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "target",
+   "links": {
+    "ATT": "added"
+   },
+   "numeric": {
+    "estimate": 3.8900309202486074,
+    "se": 0.05012215256258509,
+    "error": -0.026769079751392866,
+    "z": 0.534076817989164,
+    "miss_ratio": 0.13668851997239004
+   }
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs a treatment given at several times."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs an assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs a treatment and a mediator both assigned at random."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs separate instruments for treatment and mediator."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs a mediator and an earlier outcome measurement."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "Every precinct is treated on the same date; there are no untreated precincts. The strategy needs a binary outcome in experimental and observational samples."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S44": 0.534076817989164
+  },
+  "min_decoy_miss_ratio": null,
+  "decoys_run": 0,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [],
+  "decoys_clearly_wrong": [],
+  "n_violated": 2,
+  "n_absent": 35,
+  "also_holds": []
+ },
+ "seconds": 0.3
+}

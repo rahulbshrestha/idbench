@@ -1,0 +1,627 @@
+{
+ "world_id": "hn_LATE_03_dataonly",
+ "set": "nonid",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "xs",
+ "domain": "wfh",
+ "replicate": 3,
+ "seed": 412986886,
+ "mode": "dataonly",
+ "tier": "hard",
+ "n_rows": 1500,
+ "story": {
+  "id": "wfh",
+  "topic": "labor",
+  "source": {
+   "name": "Replication Data for: Does working from home work? Evidence from a Chinese experiment",
+   "doi": "doi:10.7910/DVN/PZQOB1",
+   "url": "https://doi.org/10.7910/DVN/PZQOB1",
+   "publisher": "The Abdul Latif Jameel Poverty Action Lab Dataverse",
+   "authors": [
+    "Bloom, Nicholas",
+    "Liang, James",
+    "Roberts, John",
+    "Ying, Zhichun Jenny"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": false,
+ "withheld_dataonly": [],
+ "hidden_violations": {
+  "S16": [
+   "S16.3"
+  ]
+ },
+ "valid_strategies": [],
+ "holds_other_estimand": [],
+ "estimand": "LATE",
+ "estimand_name": "Local Average Treatment Effect (LATE)",
+ "targets": [],
+ "question": "What is the average effect of working from home on calls handled per week among the employees who would receive the treatment (working from home) if they win the work-from-home lottery, and would not receive it otherwise?",
+ "truth": 708.8910038066228,
+ "truth_raw": 2.3629700126887427,
+ "y_scale": 300.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 4129868860,
+   "passed": true,
+   "target": {}
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "excl",
+  "rd": "manip",
+  "did": "trend"
+ },
+ "knobs": {
+  "t_mode": "index",
+  "t0": -0.22,
+  "t_x": 0.92,
+  "t_u": 0.48,
+  "t_z": 1.36,
+  "t_e": 0.0,
+  "p": 0.5,
+  "z_kind": "binary",
+  "z_u": 0.0,
+  "y_z": 0.315,
+  "defier": 0.0,
+  "manip": 0.0,
+  "y_e": 0.0,
+  "y_r": 0.5,
+  "tau_r": 0.0,
+  "flat_w": 0.0,
+  "trend_r": 0.0,
+  "bu": 0.95,
+  "utrend": 0.31,
+  "ant": 0.0,
+  "rho": 0.6,
+  "tau": 1.13,
+  "tau_x2": 0.68,
+  "tau_u": 0.58,
+  "tau_rank": 0.0,
+  "b_tm": 0.0,
+  "m_mode": "natural",
+  "m_t": 0.86,
+  "b_m": 0.51,
+  "m_u": 0.0,
+  "m_w": 0.405,
+  "y_w": 0.75,
+  "y_w_pre": 0.0,
+  "l_t": 0.6,
+  "l_m": 0.41,
+  "l_y": 0.54,
+  "m_z2": 0.0,
+  "y_z2": 0.0,
+  "p_a": 0.8,
+  "y_p1": 0.0,
+  "trend_a": 0.0,
+  "trend_b": 0.0,
+  "trend_ab": 0.0,
+  "g_up": 0.0,
+  "g_level": 0.0,
+  "g_trend": 0.0,
+  "sample": null,
+  "s_x": 0.0,
+  "y_binary": false,
+  "y_cut": 1.2,
+  "q": 0.75,
+  "m_ref": 1.0,
+  "cate_pop": "x2",
+  "late_pop": "z",
+  "hard": true,
+  "nl_t": 0.55,
+  "nl_y": 0.69,
+  "z_natural": false,
+  "released": [
+   "Z"
+  ],
+  "c_t": [
+   0.46,
+   -0.38,
+   0.39
+  ],
+  "c_y": [
+   0.41,
+   0.53,
+   0.43
+  ],
+  "n_noise": 3,
+  "collider": true,
+  "extra_roles": {
+   "C1": "region_unemp|regional unemployment rate, %|6|1.5|1",
+   "C2": "prior_wage|hourly wage at the last job, $|14|4|2",
+   "C3": "children|number of children|1|1|0",
+   "N1": "months_unemp|months unemployed before baseline|6|4|0",
+   "N2": "union|union member before baseline (1 = yes)",
+   "N3": "experience|years of work experience|10|6|0",
+   "K": "job_satisfaction|job satisfaction at follow-up, 1\u20135|3.4|0.8|1"
+  },
+  "binary_extras": [
+   "N2"
+  ]
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)   [hidden] W ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "P1 = 0.8\u00b7U + N(0, 0.6\u00b2)   P2 = 0.8\u00b7U + N(0, 0.6\u00b2)",
+  "R ~ N(0,1)   E = 1{R \u2265 0}",
+  "Z ~ Bernoulli(\u03c3(0\u00b7U))   Zc = Z \u2212 0.5   s = 1",
+  "Z2 ~ Bernoulli(0.5)",
+  "T = 1{-0.22 + 0.92(0.6\u00b7X1 + X2 \u2212 0.45) + 0.48\u00b7U + 1.36\u00b7s\u00b7Zc + 0(E \u2212 0.5) + logistic > 0}",
+  "L = 0.6\u00b7T + 0.5\u00b7X1 + N(0,1)",
+  "M = 0.86\u00b7T + 0.4\u00b7X1 + 0\u00b7U + 0.405\u00b7W + 0.41\u00b7L + 0\u00b7Z2 + N(0,1)",
+  "Rf = R",
+  "Y0part = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 0.95\u00b7U + 0.75\u00b7W + 0.5\u00b7Rf + 0.315\u00b7Zc + 0\u00b7E + 0\u00b7P1 + 0\u00b7Z2 + 0.54\u00b7L + 0.51\u00b7M + \u03b5y",
+  "effect_i = 1.13 + 0.68\u00b7X2 + 0.58\u00b7U + 0\u00b7Rf + 0\u00b7(Y0part at T=0 \u2212 0.27)",
+  "Ycont = Y0part + T\u00b7(effect_i + 0\u00b7M)",
+  "Y = Ycont",
+  "Ypre = X1 + 0.6\u00b7X2 + (0.95 \u2212 0.31)\u00b7U + 0\u00b7W + (0.5 \u2212 0)\u00b7Rf + 0\u00b7T + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "recorded confounders C1 ~ N(0,1), C2 ~ N(0,1), C3 ~ N(0,1) (0/1 if a yes/no column)",
+  "T index += 0.46\u00b7C1 + -0.38\u00b7C2 + 0.39\u00b7C3",
+  "Y0part and Ypre += 0.41\u00b7C1 + 0.53\u00b7C2 + 0.43\u00b7C3",
+  "irrelevant covariates N1 ~ N(0,1), N2 ~ N(0,1), N3 ~ N(0,1) (affect nothing)",
+  "K = 0.6\u00b7T + 0.5\u00b7standardized(Ycont) + N(0, 0.8\u00b2)  (follow-up measure: a bad control)",
+  "hard tier: T index += 0.55\u00b7(X1\u00b2 \u2212 1);  Y0part and Ypre += 0.69\u00b7(X1\u00b2 \u2212 1) + 0.69\u00b7X3\u00b7(X2 \u2212 0.45)"
+ ],
+ "columns": {
+  "X1": "tenure",
+  "X2": "married",
+  "X3": "commute",
+  "C1": "region_unemp",
+  "C2": "prior_wage",
+  "C3": "children",
+  "N1": "months_unemp",
+  "N2": "union",
+  "N3": "experience",
+  "Z": "won_wfh",
+  "T": "wfh",
+  "K": "job_satisfaction",
+  "Y": "calls"
+ },
+ "hidden": {
+  "U": "employee's diligence"
+ },
+ "diagnostics": {
+  "first_stage_F (Z on T)": 109.8,
+  "P(T=1 | Z off)": 0.314,
+  "P(T=1 | Z on)": 0.573
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "violations": [
+    {
+     "id": "S1.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "Treatment was not randomized: `wfh` was chosen by the people involved; it depends on `tenure`, `married`, `region_unemp`, `prior_wage`, `children` and `won_wfh`, and on the employee's diligence.",
+     "scm_term": "T = 1{t0 + t_x(0.6\u00b7X1 + X2) + t_u\u00b7U + t_z\u00b7Z + t_e\u00b7E + logistic > 0}",
+     "knobs": {
+      "t_mode": "index",
+      "t_u": 0.48
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 1276.0255568314578,
+    "se": 48.17781517734038,
+    "error": 567.1345530248351,
+    "z": 11.771695145104408,
+    "miss_ratio": 3.923898381701469,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "The treatment is binary; there is no multi-level dose."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no second treatment stage."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units are sampled independently; there are no clusters with assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "violations": [
+    {
+     "id": "S7.2",
+     "assumption": "No unmeasured confounding given X",
+     "status": "Untestable",
+     "mechanism": "The employee's diligence, which was not recorded, raises both the chance of `wfh` and `calls`; {P1} and {P2} measure it only with error.",
+     "scm_term": "T index += 0.48\u00b7U ;  Y += 0.95\u00b7U",
+     "knobs": {
+      "t_u": 0.48,
+      "bu": 0.95
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 906.452227207136,
+    "se": 43.546747528515326,
+    "error": 197.56122340051326,
+    "z": 4.5367618619770855,
+    "miss_ratio": 1.5122539539923618,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units are sampled independently; no network or cluster exposure is recorded."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "All employees come from one population; there is no separate target population to carry an effect to."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`calls` is recorded for the same employees as `wfh`; there is no experimental sample with only short-term outcomes."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No variable on the path from `wfh` to `calls` is recorded."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "No pair of proxy measurements of an unrecorded factor is recorded."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "violated",
+   "links": {
+    "LATE": "main"
+   },
+   "violations": [
+    {
+     "id": "S16.3",
+     "assumption": "Exclusion: instrument affects the outcome only through treatment",
+     "status": "Untestable",
+     "mechanism": "`won_wfh` changes `calls` directly, whether or not the employee takes `wfh`.",
+     "scm_term": "Y += 0.315\u00b7Z",
+     "knobs": {
+      "y_z": 0.315
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 1040.0321232432002,
+    "se": 186.70622944377004,
+    "error": 331.14111943657736,
+    "z": 1.773594380986128,
+    "miss_ratio": 0.591198126995376,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": 1040.0321232432002,
+    "se": 186.70622944377004,
+    "error": 331.14111943657736,
+    "z": 1.773594380986128,
+    "miss_ratio": 0.591198126995376
+   }
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": 1040.0321232432002,
+    "se": 186.70622944377004,
+    "error": 331.14111943657736,
+    "z": 1.773594380986128,
+    "miss_ratio": 0.591198126995376
+   }
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 1040.0321232432002,
+    "se": 186.70622944377004,
+    "error": 331.14111943657736,
+    "z": 1.773594380986128,
+    "miss_ratio": 0.591198126995376
+   }
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose and no continuous instrument for it."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "Identifies a different estimand (QTE), not the one asked for.",
+   "numeric": {
+    "estimate": 1350.606329115003,
+    "se": 215.5420737613504,
+    "error": 641.7153253083801,
+    "z": 2.977216067888869,
+    "miss_ratio": 0.9924053559629562
+   }
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "`calls` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "There are two outcome measurements per employee and one adoption date; adoption is not staggered."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment does not follow a group-by-subgroup rule; there is no untreated subgroup inside the treated group to difference against."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment status is recorded once; there is no change in uptake over time between groups."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose to compare across groups over time."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "`calls` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are employee-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are employee-level with one earlier outcome; a latent factor model cannot be estimated."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are employee-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "There is one earlier outcome measurement, not a time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no time-varying treatment."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "There is no assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `wfh` to `calls` is recorded."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `wfh` to `calls` is recorded."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "No variable on the path from `wfh` to `calls` is recorded."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No variable on the path from `wfh` to `calls` is recorded."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No variable on the path from `wfh` to `calls` is recorded."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "There is one sample and a continuous outcome; the probability of necessity needs a binary outcome with experimental and observational data."
+  }
+ },
+ "scores": {
+  "target_z": {},
+  "min_decoy_miss_ratio": 0.591198126995376,
+  "decoys_run": 3,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [
+   "S16"
+  ],
+  "decoys_clearly_wrong": [
+   "S1",
+   "S7"
+  ],
+  "n_violated": 3,
+  "n_absent": 35,
+  "also_holds": []
+ },
+ "seconds": 5.1
+}

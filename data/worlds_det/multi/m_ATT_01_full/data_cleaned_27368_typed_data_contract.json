@@ -1,0 +1,264 @@
+{
+  "variables": {
+    "treatment": [
+      "uses_spring"
+    ],
+    "outcome": [
+      "diarrhea_days"
+    ],
+    "instrument": [
+      "area_protected"
+    ],
+    "unit_id": [
+      "id"
+    ],
+    "instrument_var": [
+      "area_protected"
+    ]
+  },
+  "types": {
+    "id": {
+      "roles": [
+        "unit_id"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 6000
+      }
+    },
+    "hh_size": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 15
+      }
+    },
+    "female_head": {
+      "roles": [],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "ecoli_base": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 449
+      }
+    },
+    "household_size": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 12
+      }
+    },
+    "n_meds": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 13
+      }
+    },
+    "smoker": {
+      "roles": [],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "bmi": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 241
+      }
+    },
+    "sbp": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 94
+      }
+    },
+    "insured_before": {
+      "roles": [],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "distance_km": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 187
+      }
+    },
+    "hygiene_v1": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 97
+      }
+    },
+    "hygiene_v2": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 100
+      }
+    },
+    "area_protected": {
+      "roles": [
+        "instrument",
+        "instrument_var"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "uses_spring": {
+      "roles": [
+        "treatment"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "diarrhea_base": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 191
+      }
+    },
+    "satisfaction": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 101
+      }
+    },
+    "diarrhea_days": {
+      "roles": [
+        "outcome"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 281
+      }
+    }
+  },
+  "design": {
+    "method": "IPW",
+    "time_variable": null,
+    "unit_variable": null
+  },
+  "missingness": {
+    "id": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "hh_size": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "female_head": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "ecoli_base": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "household_size": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "n_meds": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "smoker": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "bmi": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "sbp": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "insured_before": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "distance_km": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "hygiene_v1": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "hygiene_v2": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "area_protected": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "uses_spring": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "diarrhea_base": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "satisfaction": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "diarrhea_days": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "transformations": [],
+  "structural_prerequisites": [
+    "missing-by-role",
+    "binary-treatment-support",
+    "positivity-under-randomization"
+  ],
+  "provenance": {
+    "source": "dataset profile, causal query, variable contract and LLM proposal",
+    "generated_spec": true,
+    "unresolved_role_ambiguities": []
+  }
+}

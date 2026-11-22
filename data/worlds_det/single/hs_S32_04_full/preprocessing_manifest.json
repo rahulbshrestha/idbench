@@ -1,0 +1,38 @@
+{
+  "method":"OLS",
+  "roles":{
+    "treatment":"enrolled",
+    "outcome":"visits",
+    "duration":null,
+    "event":null,
+    "covariates":[
+
+    ],
+    "unit_id":"id",
+    "time_var":null,
+    "running_var":null,
+    "instrument_var":[
+
+    ],
+    "mediator":[
+
+    ],
+    "cluster_id":null
+  },
+  "row_filters":[
+
+  ],
+  "column_ops":[
+
+  ],
+  "method_constructs":[
+
+  ],
+  "assumption_prechecks":[
+    "missing-by-role",
+    "Treatment positivity is not established because enrollment is deterministically assigned by poverty_score.",
+    "No backdoor covariates were supplied for adjustment.",
+    "poverty_score is unsuitable as an instrument because it directly affects visits."
+  ],
+  "notes":"No transformations are required; treatment and outcome are complete binary and numeric columns. Covariate imputation and adjustment are not specified and should not be introduced here."
+}

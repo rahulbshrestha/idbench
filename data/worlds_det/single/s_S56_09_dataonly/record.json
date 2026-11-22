@@ -1,0 +1,671 @@
+{
+ "world_id": "s_S56_09_dataonly",
+ "set": "single",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "xs",
+ "domain": "tax_code",
+ "replicate": 9,
+ "seed": 1129901536,
+ "mode": "dataonly",
+ "tier": "standard",
+ "n_rows": 6000,
+ "story": {
+  "id": "tax_code",
+  "topic": "behavior",
+  "source": {
+   "name": "Teaching the Tax Code: Earnings Responses to an Experiment with EITC Recipients",
+   "doi": "doi:10.7910/DVN/40AKNU",
+   "url": "https://doi.org/10.7910/DVN/40AKNU",
+   "publisher": "The Abdul Latif Jameel Poverty Action Lab Dataverse",
+   "authors": [
+    "Chetty, Raj",
+    "Saez, Emmanuel"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {
+  "m_w": 0.61
+ },
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S56",
+  "S51"
+ ],
+ "holds_other_estimand": [
+  "S1",
+  "S7"
+ ],
+ "estimand": "NIE",
+ "estimand_name": "Natural Indirect Effect (NIE)",
+ "targets": [
+  "S56"
+ ],
+ "question": "What is the average effect on annual earnings of changing knowledge score from its value without the treatment (understanding the credit schedule) to its value with it, for recipients who receive the treatment?",
+ "truth": 2.7846,
+ "truth_raw": 0.46410000000000007,
+ "y_scale": 6.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 11299015360,
+   "passed": true,
+   "target": {
+    "S56": {
+     "estimate": 0.4945011518944767,
+     "se": 0.01868908536124714,
+     "z": 1.6266794927008628
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "none",
+  "rd": "none",
+  "did": "protected"
+ },
+ "knobs": {
+  "t_mode": "random",
+  "t0": -0.23,
+  "t_x": 0.77,
+  "t_u": 0.97,
+  "t_z": 1.17,
+  "t_e": 0.0,
+  "p": 0.5,
+  "z_kind": "binary",
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "defier": 0.0,
+  "manip": 0.0,
+  "y_e": 0.0,
+  "y_r": 0.5,
+  "tau_r": 0.0,
+  "flat_w": 0.0,
+  "trend_r": 0.0,
+  "bu": 1.06,
+  "utrend": 0.0,
+  "ant": 0.0,
+  "rho": 0.6,
+  "tau": 0.85,
+  "tau_x2": 0.63,
+  "tau_u": 0.41,
+  "tau_rank": 0.0,
+  "b_tm": 0.0,
+  "m_mode": "natural",
+  "m_t": 0.91,
+  "b_m": 0.51,
+  "m_u": 0.0,
+  "m_w": 0.0,
+  "y_w": 0.75,
+  "y_w_pre": 0.75,
+  "l_t": 0.0,
+  "l_m": 0.46,
+  "l_y": 0.44,
+  "m_z2": 0.0,
+  "y_z2": 0.0,
+  "p_a": 0.8,
+  "y_p1": 0.0,
+  "trend_a": 0.0,
+  "trend_b": 0.0,
+  "trend_ab": 0.0,
+  "g_up": 0.0,
+  "g_level": 0.0,
+  "g_trend": 0.0,
+  "sample": null,
+  "s_x": 0.0,
+  "y_binary": false,
+  "y_cut": 1.2,
+  "q": 0.75,
+  "m_ref": 1.0,
+  "cate_pop": "x2",
+  "late_pop": "z",
+  "z_natural": false,
+  "released": [
+   "L",
+   "M",
+   "Ypre",
+   "Z",
+   "Z2"
+  ],
+  "c_t": [
+   0.39
+  ],
+  "c_y": [
+   0.42
+  ],
+  "n_noise": 1,
+  "collider": true,
+  "extra_roles": {
+   "C1": "tenure_months|months as a customer|30|18|0",
+   "N1": "email_opens|share of emails opened before baseline, %|25|12|0",
+   "K": "complaints|complaints after baseline|0.5|0.6|0"
+  },
+  "binary_extras": []
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)   [hidden] W ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "P1 = 0.8\u00b7U + N(0, 0.6\u00b2)   P2 = 0.8\u00b7U + N(0, 0.6\u00b2)",
+  "R ~ N(0,1)   E = 1{R \u2265 0}",
+  "Z ~ Bernoulli(\u03c3(0\u00b7U))   Zc = Z \u2212 0.5   s = 1",
+  "Z2 ~ Bernoulli(0.5)",
+  "T ~ Bernoulli(0.5)",
+  "L = 0\u00b7T + 0.5\u00b7X1 + N(0,1)",
+  "M = 0.91\u00b7T + 0.4\u00b7X1 + 0\u00b7U + 0\u00b7W + 0.46\u00b7L + 0\u00b7Z2 + N(0,1)",
+  "Rf = R",
+  "Y0part = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 1.06\u00b7U + 0.75\u00b7W + 0.5\u00b7Rf + 0\u00b7Zc + 0\u00b7E + 0\u00b7P1 + 0\u00b7Z2 + 0.44\u00b7L + 0.51\u00b7M + \u03b5y",
+  "effect_i = 0.85 + 0.63\u00b7X2 + 0.41\u00b7U + 0\u00b7Rf + 0\u00b7(Y0part at T=0 \u2212 0.27)",
+  "Ycont = Y0part + T\u00b7(effect_i + 0\u00b7M)",
+  "Y = Ycont",
+  "Ypre = X1 + 0.6\u00b7X2 + (1.06 \u2212 0)\u00b7U + 0.75\u00b7W + (0.5 \u2212 0)\u00b7Rf + 0\u00b7T + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "recorded confounders C1 ~ N(0,1) (0/1 if a yes/no column)",
+  "T index += 0.39\u00b7C1",
+  "Y0part and Ypre += 0.42\u00b7C1",
+  "irrelevant covariates N1 ~ N(0,1) (affect nothing)",
+  "K = 0.6\u00b7T + 0.5\u00b7standardized(Ycont) + N(0, 0.8\u00b2)  (follow-up measure: a bad control)"
+ ],
+ "columns": {
+  "X1": "age",
+  "X2": "female",
+  "X3": "kids",
+  "C1": "tenure_months",
+  "N1": "email_opens",
+  "Z": "info_session",
+  "Z2": "followup",
+  "T": "understood",
+  "L": "planner_use",
+  "M": "knowledge",
+  "Ypre": "earn_prev",
+  "K": "complaints",
+  "Y": "earnings"
+ },
+ "hidden": {
+  "U": "recipient's work attachment",
+  "W": "recipient's financial literacy"
+ },
+ "diagnostics": {
+  "first_stage_F (Z on T)": 0.0,
+  "P(T=1 | Z off)": 0.497,
+  "P(T=1 | Z on)": 0.499,
+  "effect of T on M (difference in means)": 0.899,
+  "baseline outcome gap, treated minus untreated": -0.131,
+  "first_stage_F (Z2 on M)": 0.4
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "also_holds",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "why": "Treatment is randomized; this identifies the total effect only.",
+   "numeric": {
+    "estimate": 8.601829977903044,
+    "se": 0.3843105610966744,
+    "error": 5.817229977903045,
+    "z": 15.136794475027981,
+    "miss_ratio": 5.045598158342661
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "The treatment is binary; there is no multi-level dose."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no second treatment stage."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units are sampled independently; there are no clusters with assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "also_holds",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "why": "Randomization implies conditional exchangeability, so backdoor adjustment (with any baseline set) holds too.",
+   "numeric": {
+    "estimate": 9.155668374147318,
+    "se": 0.2582699834048312,
+    "error": 6.371068374147318,
+    "z": 24.66824944252558,
+    "miss_ratio": 8.222749814175193
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units are sampled independently; no network or cluster exposure is recorded."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "All recipients come from one population; there is no separate target population to carry an effect to."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`earnings` is recorded for the same recipients as `understood`; there is no experimental sample with only short-term outcomes."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATE, ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 2.8683536459184893,
+    "se": 0.158317526569898,
+    "error": 0.08375364591848888,
+    "z": 0.5290232088202264,
+    "miss_ratio": 0.17634106960674212
+   }
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "No pair of proxy measurements of an unrecorded factor is recorded."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "Identifies a different estimand (LATE), not the one asked for.",
+   "numeric": {
+    "estimate": -167.39186900538382,
+    "se": 236.75222987163312,
+    "error": -170.1764690053838,
+    "z": 0.7187956332983786,
+    "miss_ratio": 0.23959854443279283
+   }
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": -167.39186900538382,
+    "se": 236.75222987163312,
+    "error": -170.1764690053838,
+    "z": 0.7187956332983786,
+    "miss_ratio": 0.23959854443279283
+   }
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": -167.39186900538382,
+    "se": 236.75222987163312,
+    "error": -170.1764690053838,
+    "z": 0.7187956332983786,
+    "miss_ratio": 0.23959854443279283
+   }
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for.",
+   "numeric": {
+    "estimate": -167.39186900538382,
+    "se": 236.75222987163312,
+    "error": -170.1764690053838,
+    "z": 0.7187956332983786,
+    "miss_ratio": 0.23959854443279283
+   }
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose and no continuous instrument for it."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "Identifies a different estimand (QTE), not the one asked for.",
+   "numeric": {
+    "estimate": -3.847064479427657,
+    "se": 15.00119627844185,
+    "error": -6.631664479427658,
+    "z": 0.4420757089191608,
+    "miss_ratio": 0.1473585696397203
+   }
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 9.656844365519193,
+    "se": 0.16935727689757724,
+    "error": 6.872244365519193,
+    "z": 40.578382526044884,
+    "miss_ratio": 13.526127508681627
+   }
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "There are two outcome measurements per recipient and one adoption date; adoption is not staggered."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment does not follow a group-by-subgroup rule; there is no untreated subgroup inside the treated group to difference against."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment status is recorded once; there is no change in uptake over time between groups."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose to compare across groups over time."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": 9.656844365519193,
+    "se": 0.16935727689757724,
+    "error": 6.872244365519193,
+    "z": 40.578382526044884,
+    "miss_ratio": 13.526127508681627
+   }
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are recipient-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are recipient-level with one earlier outcome; a latent factor model cannot be estimated."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are recipient-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "There is one earlier outcome measurement, not a time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no time-varying treatment."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "There is no assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "Identifies a different estimand (CDE), not the one asked for.",
+   "numeric": {
+    "estimate": 2.8355551476283005,
+    "se": 0.41486579665666945,
+    "error": 0.0509551476283,
+    "z": 0.12282320702004983,
+    "miss_ratio": 0.04094106900668327
+   }
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "Identifies a different estimand (CDE), not the one asked for.",
+   "numeric": {
+    "estimate": 6.215639320950893,
+    "se": 0.33960912027928725,
+    "error": 3.4310393209508927,
+    "z": 10.102906889335832,
+    "miss_ratio": 3.367635629778611
+   }
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "also_holds",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "why": "No violation shows in the data, and none was left hidden in the SCM (dataonly mode).",
+   "numeric": {
+    "estimate": 2.9766732335358785,
+    "se": 0.22031733198213613,
+    "error": 0.19207323353587802,
+    "z": 0.8718026485154231,
+    "miss_ratio": 0.2906008828384744
+   }
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "violated",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "violations": [
+    {
+     "id": "S55.1",
+     "assumption": "Instrument affects treatment",
+     "status": "Testable",
+     "mechanism": "`info_session` does not change who gets `understood`: treatment was assigned at random.",
+     "scm_term": "no Z term in the treatment equation",
+     "knobs": {
+      "t_mode": "random",
+      "t_z": 1.17
+     },
+     "shows_in": "data"
+    },
+    {
+     "id": "S55.2",
+     "assumption": "A second instrument affects the mediator",
+     "status": "Testable",
+     "mechanism": "`followup` does not move `knowledge`.",
+     "scm_term": "no Z2 term in the mediator equation",
+     "knobs": {
+      "m_z2": 0.0
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": -75.34173691096282,
+    "se": 985.6725183267906,
+    "error": -78.12633691096282,
+    "z": 0.07926196120754657,
+    "miss_ratio": 0.02642065373584886,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "target",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "numeric": {
+    "estimate": 2.9670069113668602,
+    "se": 0.11213451216748285,
+    "error": 0.18240691136685971,
+    "z": 1.6266794927008628,
+    "miss_ratio": 0.5422264975669542
+   }
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "There is one sample and a continuous outcome; the probability of necessity needs a binary outcome with experimental and observational data."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S56": 1.6266794927008628
+  },
+  "min_decoy_miss_ratio": 0.02642065373584886,
+  "decoys_run": 1,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [
+   "S55"
+  ],
+  "decoys_clearly_wrong": [],
+  "n_violated": 1,
+  "n_absent": 33,
+  "also_holds": [
+   "S1",
+   "S7",
+   "S51"
+  ]
+ },
+ "seconds": 14.5
+}

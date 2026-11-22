@@ -1,0 +1,690 @@
+{
+ "world_id": "s_S56_06_full",
+ "set": "single",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "xs",
+ "domain": "cbt",
+ "replicate": 6,
+ "seed": 3555192945,
+ "mode": "full",
+ "tier": "standard",
+ "n_rows": 6000,
+ "story": {
+  "id": "cbt",
+  "topic": "crime",
+  "source": {
+   "name": "Replication data for: Reducing Crime and Violence: Experimental Evidence from Cognitive Behavioral Therapy in Liberia",
+   "doi": "doi:10.3886/E113056V2",
+   "url": "https://doi.org/10.3886/E113056V2",
+   "publisher": "ICPSR Harvested Dataverse",
+   "authors": [
+    "Blattman, Christopher",
+    "Jamison, Julian C.",
+    "Sheridan, Margaret"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S56"
+ ],
+ "holds_other_estimand": [
+  "S1",
+  "S7"
+ ],
+ "estimand": "NDE",
+ "estimand_name": "Natural Direct Effect (NDE)",
+ "targets": [
+  "S56"
+ ],
+ "question": "What is the average effect of completing the therapy programme on antisocial-behaviour index at 12 months that does not run through self-control index, that is, with self-control index kept at the value it would take without the treatment?",
+ "truth": 14.620132255966256,
+ "truth_raw": 1.4620132255966256,
+ "y_scale": 10.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 35551929450,
+   "passed": true,
+   "target": {
+    "S56": {
+     "estimate": 1.454448145895958,
+     "se": 0.031296915316007465,
+     "z": 0.24171965908724385
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "none",
+  "rd": "none",
+  "did": "protected"
+ },
+ "knobs": {
+  "t_mode": "random",
+  "t0": -0.17,
+  "t_x": 0.67,
+  "t_u": 0.95,
+  "t_z": 1.19,
+  "t_e": 0.0,
+  "p": 0.5,
+  "z_kind": "binary",
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "defier": 0.0,
+  "manip": 0.0,
+  "y_e": 0.0,
+  "y_r": 0.48,
+  "tau_r": 0.0,
+  "flat_w": 0.0,
+  "trend_r": 0.0,
+  "bu": 0.92,
+  "utrend": 0.0,
+  "ant": 0.0,
+  "rho": 0.6,
+  "tau": 1.17,
+  "tau_x2": 0.65,
+  "tau_u": 0.5,
+  "tau_rank": 0.0,
+  "b_tm": 0.0,
+  "m_mode": "natural",
+  "m_t": 0.66,
+  "b_m": 0.5,
+  "m_u": 0.0,
+  "m_w": 0.62,
+  "y_w": 0.6,
+  "y_w_pre": 0.6,
+  "l_t": 0.0,
+  "l_m": 0.58,
+  "l_y": 0.41,
+  "m_z2": 0.0,
+  "y_z2": 0.0,
+  "p_a": 0.8,
+  "y_p1": 0.0,
+  "trend_a": 0.0,
+  "trend_b": 0.0,
+  "trend_ab": 0.0,
+  "g_up": 0.0,
+  "g_level": 0.0,
+  "g_trend": 0.0,
+  "sample": null,
+  "s_x": 0.0,
+  "y_binary": false,
+  "y_cut": 1.2,
+  "q": 0.75,
+  "m_ref": 1.0,
+  "cate_pop": "x2",
+  "late_pop": "z",
+  "z_natural": false,
+  "released": [
+   "L",
+   "M",
+   "Ypre",
+   "Z",
+   "Z2"
+  ],
+  "c_t": [
+   0.38,
+   -0.35
+  ],
+  "c_y": [
+   0.49,
+   0.58
+  ],
+  "n_noise": 2,
+  "collider": true,
+  "extra_roles": {
+   "C1": "age_first_arrest|age at first arrest|19|3|0",
+   "C2": "neighbourhood_crime|area crime rate, per 1000|40|15|0",
+   "N1": "household_income|household income, $1000s|25|10|0",
+   "N2": "school_years|years of schooling|11|2|0",
+   "K": "police_contacts|police contacts after baseline|1|1|0"
+  },
+  "binary_extras": []
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)   [hidden] W ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "P1 = 0.8\u00b7U + N(0, 0.6\u00b2)   P2 = 0.8\u00b7U + N(0, 0.6\u00b2)",
+  "R ~ N(0,1)   E = 1{R \u2265 0}",
+  "Z ~ Bernoulli(\u03c3(0\u00b7U))   Zc = Z \u2212 0.5   s = 1",
+  "Z2 ~ Bernoulli(0.5)",
+  "T ~ Bernoulli(0.5)",
+  "L = 0\u00b7T + 0.5\u00b7X1 + N(0,1)",
+  "M = 0.66\u00b7T + 0.4\u00b7X1 + 0\u00b7U + 0.62\u00b7W + 0.58\u00b7L + 0\u00b7Z2 + N(0,1)",
+  "Rf = R",
+  "Y0part = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 0.92\u00b7U + 0.6\u00b7W + 0.48\u00b7Rf + 0\u00b7Zc + 0\u00b7E + 0\u00b7P1 + 0\u00b7Z2 + 0.41\u00b7L + 0.5\u00b7M + \u03b5y",
+  "effect_i = 1.17 + 0.65\u00b7X2 + 0.5\u00b7U + 0\u00b7Rf + 0\u00b7(Y0part at T=0 \u2212 0.27)",
+  "Ycont = Y0part + T\u00b7(effect_i + 0\u00b7M)",
+  "Y = Ycont",
+  "Ypre = X1 + 0.6\u00b7X2 + (0.92 \u2212 0)\u00b7U + 0.6\u00b7W + (0.48 \u2212 0)\u00b7Rf + 0\u00b7T + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "recorded confounders C1 ~ N(0,1), C2 ~ N(0,1) (0/1 if a yes/no column)",
+  "T index += 0.38\u00b7C1 + -0.35\u00b7C2",
+  "Y0part and Ypre += 0.49\u00b7C1 + 0.58\u00b7C2",
+  "irrelevant covariates N1 ~ N(0,1), N2 ~ N(0,1) (affect nothing)",
+  "K = 0.6\u00b7T + 0.5\u00b7standardized(Ycont) + N(0, 0.8\u00b2)  (follow-up measure: a bad control)"
+ ],
+ "columns": {
+  "X1": "age",
+  "X2": "married",
+  "X3": "drug_use",
+  "C1": "age_first_arrest",
+  "C2": "neighbourhood_crime",
+  "N1": "household_income",
+  "N2": "school_years",
+  "Z": "offered",
+  "Z2": "cash",
+  "T": "completed",
+  "L": "hours_work",
+  "M": "self_control",
+  "Ypre": "antisocial_base",
+  "K": "police_contacts",
+  "Y": "antisocial"
+ },
+ "hidden": {
+  "U": "man's impulsivity",
+  "W": "man's peer network"
+ },
+ "diagnostics": {
+  "first_stage_F (Z on T)": 1.9,
+  "P(T=1 | Z off)": 0.503,
+  "P(T=1 | Z on)": 0.485,
+  "effect of T on M (difference in means)": 0.701,
+  "baseline outcome gap, treated minus untreated": 0.118,
+  "first_stage_F (Z2 on M)": 1.2
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "also_holds",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "why": "Treatment is randomized; this identifies the total effect only.",
+   "numeric": {
+    "estimate": 19.493293670257543,
+    "se": 0.7287480827155147,
+    "error": 4.873161414291287,
+    "z": 6.687031540628627,
+    "miss_ratio": 2.229010513542876
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "The treatment is binary; there is no multi-level dose."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no second treatment stage."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units are sampled independently; there are no clusters with assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "also_holds",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "why": "Randomization implies conditional exchangeability, so backdoor adjustment (with any baseline set) holds too.",
+   "numeric": {
+    "estimate": 18.685975313117275,
+    "se": 0.5604905257477892,
+    "error": 4.065843057151019,
+    "z": 7.25407990032748,
+    "miss_ratio": 2.4180266334424934
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units are sampled independently; no network or cluster exposure is recorded."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "All young men come from one population; there is no separate target population to carry an effect to."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`antisocial` is recorded for the same young men as `completed`; there is no experimental sample with only short-term outcomes."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATE, ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 5.24964158849365,
+    "se": 0.2810133067042738,
+    "error": -9.370490667472605,
+    "z": 33.34536281349019,
+    "miss_ratio": 11.115120937830065
+   }
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "No pair of proxy measurements of an unrecorded factor is recorded."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "Identifies a different estimand (LATE), not the one asked for.",
+   "numeric": {
+    "estimate": 57.71337472278313,
+    "se": 705.9654281841568,
+    "error": 43.093242466816875,
+    "z": 0.0610415761826451,
+    "miss_ratio": 0.0203471920608817
+   }
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": 57.71337472278313,
+    "se": 705.9654281841568,
+    "error": 43.093242466816875,
+    "z": 0.0610415761826451,
+    "miss_ratio": 0.0203471920608817
+   }
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": 57.71337472278313,
+    "se": 705.9654281841568,
+    "error": 43.093242466816875,
+    "z": 0.0610415761826451,
+    "miss_ratio": 0.0203471920608817
+   }
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 57.71337472278313,
+    "se": 705.9654281841568,
+    "error": 43.093242466816875,
+    "z": 0.0610415761826451,
+    "miss_ratio": 0.0203471920608817
+   }
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose and no continuous instrument for it."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "Identifies a different estimand (QTE), not the one asked for.",
+   "numeric": {
+    "estimate": 12.995680440304298,
+    "se": 30.048217428220866,
+    "error": -1.624451815661958,
+    "z": 0.054061503633034004,
+    "miss_ratio": 0.018020501211011335
+   }
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 17.890184439259045,
+    "se": 0.32600653165353155,
+    "error": 3.2700521832927887,
+    "z": 10.030633946831736,
+    "miss_ratio": 3.3435446489439125
+   }
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "There are two outcome measurements per young man and one adoption date; adoption is not staggered."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment does not follow a group-by-subgroup rule; there is no untreated subgroup inside the treated group to difference against."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment status is recorded once; there is no change in uptake over time between groups."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose to compare across groups over time."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": 17.890184439259045,
+    "se": 0.32600653165353155,
+    "error": 3.2700521832927887,
+    "z": 10.030633946831736,
+    "miss_ratio": 3.3435446489439125
+   }
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are young man-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are young man-level with one earlier outcome; a latent factor model cannot be estimated."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are young man-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "There is one earlier outcome measurement, not a time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no time-varying treatment."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "There is no assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "Identifies a different estimand (CDE), not the one asked for.",
+   "numeric": {
+    "estimate": 11.735499207739558,
+    "se": 0.6587315811153538,
+    "error": -2.884633048226699,
+    "z": 4.379072039240148,
+    "miss_ratio": 1.459690679746716
+   }
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "Identifies a different estimand (CDE), not the one asked for.",
+   "numeric": {
+    "estimate": 13.891379843232638,
+    "se": 0.5481258733668131,
+    "error": -0.7287524127336176,
+    "z": 1.329534780500914,
+    "miss_ratio": 0.4431782601669713
+   }
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "violated",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "violations": [
+    {
+     "id": "S51.3",
+     "assumption": "Mediator is unconfounded given treatment and X",
+     "status": "Untestable",
+     "mechanism": "The man's peer network, which was not recorded, moves both `self_control` and `antisocial`.",
+     "scm_term": "M += 0.62\u00b7W ;  Y += 0.6\u00b7W",
+     "knobs": {
+      "m_w": 0.62,
+      "y_w": 0.6
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 13.354505062659534,
+    "se": 0.5345047923071902,
+    "error": -1.265627193306722,
+    "z": 2.3678500389933674,
+    "miss_ratio": 0.7892833463311225,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "violated",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "violations": [
+    {
+     "id": "S55.1",
+     "assumption": "Instrument affects treatment",
+     "status": "Testable",
+     "mechanism": "`offered` does not change who gets `completed`: treatment was assigned at random.",
+     "scm_term": "no Z term in the treatment equation",
+     "knobs": {
+      "t_mode": "random",
+      "t_z": 1.19
+     },
+     "shows_in": "data"
+    },
+    {
+     "id": "S55.2",
+     "assumption": "A second instrument affects the mediator",
+     "status": "Testable",
+     "mechanism": "`cash` does not move `self_control`.",
+     "scm_term": "no Z2 term in the mediator equation",
+     "knobs": {
+      "m_z2": 0.0
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 1.513702708782528,
+    "se": 74.12599725602016,
+    "error": -13.10642954718373,
+    "z": 0.17681285962219265,
+    "miss_ratio": 0.05893761987406421,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "target",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "numeric": {
+    "estimate": 14.544481458959579,
+    "se": 0.3129691531600747,
+    "error": -0.07565079700667665,
+    "z": 0.24171965908724385,
+    "miss_ratio": 0.08057321969574795
+   }
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "There is one sample and a continuous outcome; the probability of necessity needs a binary outcome with experimental and observational data."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S56": 0.24171965908724385
+  },
+  "min_decoy_miss_ratio": 0.05893761987406421,
+  "decoys_run": 2,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [
+   "S51",
+   "S55"
+  ],
+  "decoys_clearly_wrong": [],
+  "n_violated": 2,
+  "n_absent": 33,
+  "also_holds": [
+   "S1",
+   "S7"
+  ]
+ },
+ "seconds": 14.8
+}

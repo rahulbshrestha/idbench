@@ -1,0 +1,26 @@
+Household surveys from a conditional cash transfer programme phased into some rural villages before others. The data contain 1,500 rows.
+
+`hh_size`, `indigenous`, `land_ha`, `siblings`, `commute_min`, `urban` and `books_home` were recorded at baseline, before `transfers`. The data combine two groups (`in_eval`): a trial (`in_eval` = 1), in which `transfers` was assigned by lottery and `school_days` was recorded, and a second population (`in_eval` = 0) for which only baseline measurements are available. The question concerns the second population. `days_prev` is the same outcome as `school_days`, measured once earlier; it was measured before `transfers` began. `homework_hrs` comes from the follow-up survey. `transfers` has the same effect on `school_days` for every child. Without `transfers`, the change from `days_prev` to `school_days` would on average have been the same for children that took `transfers` as for comparable children that did not.
+
+
+
+## Variables
+
+| Column | Meaning |
+|---|---|
+| `hh_size` | household members |
+| `indigenous` | indigenous household (1 = yes) |
+| `land_ha` | land, hectares |
+| `siblings` | number of siblings |
+| `commute_min` | commute to school, minutes |
+| `urban` | lives in an urban area (1 = yes) |
+| `books_home` | books at home, tens |
+| `transfers` | received transfers (1 = yes) |
+| `days_prev` | school days attended the year before |
+| `homework_hrs` | weekly homework hours at follow-up |
+| `school_days` | school days attended per year |
+| `in_eval` | in the evaluation villages (1) or the national survey (0) |
+
+## Question
+
+What is the average effect of the cash transfers on school days attended per year across all children in the second population (the children who were not in the trial)?

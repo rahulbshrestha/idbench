@@ -1,0 +1,113 @@
+{
+  "method":"propensity_score_weighting",
+  "roles":{
+    "treatment":"gift",
+    "outcome":"output",
+    "duration":null,
+    "event":null,
+    "covariates":[
+      "age",
+      "female",
+      "months_unemp",
+      "prior_wage",
+      "union"
+    ],
+    "unit_id":"id",
+    "time_var":null,
+    "running_var":null,
+    "instrument_var":[
+
+    ],
+    "mediator":[
+
+    ],
+    "cluster_id":null
+  },
+  "row_filters":[
+    {
+      "type":"valid_range",
+      "col":"gift",
+      "min":0,
+      "max":1,
+      "why":"Ensure treatment is binary for propensity weighting."
+    }
+  ],
+  "column_ops":[
+
+  ],
+  "method_constructs":[
+    {
+      "type":"propensity_score",
+      "column":"propensity_score",
+      "model":"binary_logistic_regression",
+      "formula":"gift ~ age + female + months_unemp + prior_wage + union"
+    },
+    {
+      "type":"ipw",
+      "column":"ipw_weight",
+      "estimand":"ATT",
+      "treated_weight":"1",
+      "control_weight":"propensity_score \/ (1 - propensity_score)"
+    }
+  ],
+  "weights":{
+    "type":"ipw",
+    "propensity_spec":"binlogit(age,female,months_unemp,prior_wage,union)",
+    "estimand":"ATT"
+  },
+  "assumption_prechecks":[
+    "missing-by-role: verify treatment and outcome completeness before estimation",
+    "propensity-overlap: inspect estimated treatment probabilities across groups",
+    "covariate-balance: assess weighted balance for listed baseline confounders"
+  ],
+  "notes":"Estimated ATT weights use only recorded pre-treatment confounders; job_satisfaction was not used because it is measured at follow-up.",
+  "execution":{
+    "n_rows_before_filter":6000,
+    "n_rows_after_filter":6000,
+    "n_complete_for_propensity":6000,
+    "n_incomplete_for_propensity":0,
+    "treatment_counts":{
+      "0":3094,
+      "1":2906
+    },
+    "propensity_by_treatment":{
+      "0":{
+        "min":0.069231846,
+        "max":0.91891643,
+        "mean":0.4297526272
+      },
+      "1":{
+        "min":0.0877855041,
+        "max":0.9227905791,
+        "mean":0.5424450693
+      }
+    },
+    "weighted_covariate_balance":{
+      "age":{
+        "treated_mean":24.6775636614,
+        "weighted_control_mean":24.7544833339,
+        "standardized_mean_difference":-0.0196067399
+      },
+      "female":{
+        "treated_mean":0.5409497591,
+        "weighted_control_mean":0.5390778259,
+        "standardized_mean_difference":0.0038111006
+      },
+      "months_unemp":{
+        "treated_mean":16.6242257398,
+        "weighted_control_mean":16.6515569094,
+        "standardized_mean_difference":-0.0067489999
+      },
+      "prior_wage":{
+        "treated_mean":16.9350997935,
+        "weighted_control_mean":16.8952169962,
+        "standardized_mean_difference":0.0100487925
+      },
+      "union":{
+        "treated_mean":0.4487267722,
+        "weighted_control_mean":0.4532608174,
+        "standardized_mean_difference":-0.0092697274
+      }
+    }
+  }
+}

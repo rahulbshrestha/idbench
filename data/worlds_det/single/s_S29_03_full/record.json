@@ -1,0 +1,602 @@
+{
+ "world_id": "s_S29_03_full",
+ "set": "single",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "xs",
+ "domain": "insurance19",
+ "replicate": 3,
+ "seed": 1238288568,
+ "mode": "full",
+ "tier": "standard",
+ "n_rows": 6000,
+ "story": {
+  "id": "insurance19",
+  "topic": "health",
+  "source": {
+   "name": "Replication data for: The Effect of Health Insurance Coverage on the Use of Medical Services",
+   "doi": "doi:10.3886/E114775",
+   "url": "https://doi.org/10.3886/E114775",
+   "publisher": "ICPSR Harvested Dataverse",
+   "authors": [
+    "Anderson, Michael",
+    "Dobkin, Carlos",
+    "Gross, Tal"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S29",
+  "S31"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "CATE",
+ "estimand_name": "Conditional Average Treatment Effect (CATE)",
+ "targets": [
+  "S29"
+ ],
+ "question": "What is the average effect of being uninsured on emergency visits per 100 person-years for all young adults exactly at the threshold value 0.0 of the age relative to the 19th birthday (every such young adult, whatever its treatment would have been)?",
+ "truth": 17.996043995799702,
+ "truth_raw": 2.249505499474963,
+ "y_scale": 8.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 12382885680,
+   "passed": true,
+   "target": {
+    "S29": {
+     "estimate": 1.9162382599728953,
+     "se": 0.19842781145369076,
+     "z": 1.6795389570672439
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "none",
+  "rd": "protected",
+  "did": "ant"
+ },
+ "knobs": {
+  "t_mode": "sharp",
+  "t0": -0.16,
+  "t_x": 0.82,
+  "t_u": 1.07,
+  "t_z": 1.64,
+  "t_e": 0.96,
+  "p": 0.5,
+  "z_kind": "binary",
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "defier": 0.0,
+  "manip": 0.0,
+  "y_e": 0.0,
+  "y_r": 0.44,
+  "tau_r": 0.55,
+  "flat_w": 0.0,
+  "trend_r": 0.0,
+  "bu": 1.07,
+  "utrend": 0.0,
+  "ant": 0.6,
+  "rho": 0.6,
+  "tau": 1.2,
+  "tau_x2": 0.53,
+  "tau_u": 0.47,
+  "tau_rank": 0.0,
+  "b_tm": 0.0,
+  "m_mode": "natural",
+  "m_t": 0.71,
+  "b_m": 0.48,
+  "m_u": 0.0,
+  "m_w": 0.69,
+  "y_w": 0.78,
+  "y_w_pre": 0.0,
+  "l_t": 0.61,
+  "l_m": 0.44,
+  "l_y": 0.57,
+  "m_z2": 0.0,
+  "y_z2": 0.0,
+  "p_a": 0.8,
+  "y_p1": 0.0,
+  "trend_a": 0.0,
+  "trend_b": 0.0,
+  "trend_ab": 0.0,
+  "g_up": 0.0,
+  "g_level": 0.0,
+  "g_trend": 0.0,
+  "sample": null,
+  "s_x": 0.0,
+  "y_binary": false,
+  "y_cut": 1.2,
+  "q": 0.75,
+  "m_ref": 1.0,
+  "cate_pop": "cutoff",
+  "late_pop": "z",
+  "z_natural": false,
+  "released": [
+   "R"
+  ],
+  "c_t": [
+   0.42,
+   -0.44
+  ],
+  "c_y": [
+   0.46,
+   0.46
+  ],
+  "n_noise": 2,
+  "collider": true,
+  "extra_roles": {
+   "C1": "bmi|body-mass index|27|4|1",
+   "C2": "household_size|household members|3|1.5|0",
+   "N1": "insured_before|insured in the year before (1 = yes)",
+   "N2": "n_meds|regular medications|2|1.5|0",
+   "K": "satisfaction|satisfaction with care at follow-up, 0\u201310|7|1.5|1"
+  },
+  "binary_extras": [
+   "N1"
+  ]
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)   [hidden] W ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "P1 = 0.8\u00b7U + N(0, 0.6\u00b2)   P2 = 0.8\u00b7U + N(0, 0.6\u00b2)",
+  "R ~ N(0,1)   E = 1{R \u2265 0}",
+  "Z ~ Bernoulli(\u03c3(0\u00b7U))   Zc = Z \u2212 0.5   s = 1",
+  "Z2 ~ Bernoulli(0.5)",
+  "T = E",
+  "L = 0.61\u00b7T + 0.5\u00b7X1 + N(0,1)",
+  "M = 0.71\u00b7T + 0.4\u00b7X1 + 0\u00b7U + 0.69\u00b7W + 0.44\u00b7L + 0\u00b7Z2 + N(0,1)",
+  "Rf = R",
+  "Y0part = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 1.07\u00b7U + 0.78\u00b7W + 0.44\u00b7Rf + 0\u00b7Zc + 0\u00b7E + 0\u00b7P1 + 0\u00b7Z2 + 0.57\u00b7L + 0.48\u00b7M + \u03b5y",
+  "effect_i = 1.2 + 0.53\u00b7X2 + 0.47\u00b7U + 0.55\u00b7Rf + 0\u00b7(Y0part at T=0 \u2212 0.27)",
+  "Ycont = Y0part + T\u00b7(effect_i + 0\u00b7M)",
+  "Y = Ycont",
+  "Ypre = X1 + 0.6\u00b7X2 + (1.07 \u2212 0)\u00b7U + 0\u00b7W + (0.44 \u2212 0)\u00b7Rf + 0.6\u00b7T + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "recorded confounders C1 ~ N(0,1), C2 ~ N(0,1) (0/1 if a yes/no column)",
+  "T index += 0.42\u00b7C1 + -0.44\u00b7C2",
+  "Y0part and Ypre += 0.46\u00b7C1 + 0.46\u00b7C2",
+  "irrelevant covariates N1 ~ N(0,1), N2 ~ N(0,1) (affect nothing)",
+  "K = 0.6\u00b7T + 0.5\u00b7standardized(Ycont) + N(0, 0.8\u00b2)  (follow-up measure: a bad control)"
+ ],
+ "columns": {
+  "X1": "income_k",
+  "X2": "student",
+  "X3": "chronic",
+  "C1": "bmi",
+  "C2": "household_size",
+  "N1": "insured_before",
+  "N2": "n_meds",
+  "R": "age_days",
+  "T": "uninsured",
+  "K": "satisfaction",
+  "Y": "ed_visits"
+ },
+ "hidden": {
+  "U": "person's underlying health risk"
+ },
+ "diagnostics": {
+  "jump in P(T) at the cutoff (|R| < 0.25)": 1.0,
+  "density ratio at the cutoff: n(0 <= R < 0.2) / n(-0.2 <= R < 0)": 0.97
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "violations": [
+    {
+     "id": "S1.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "Treatment was not randomized: `uninsured` was set by the rule `age_days` >= cutoff, not at random.",
+     "scm_term": "T mode = sharp",
+     "knobs": {
+      "t_mode": "sharp",
+      "t_u": 1.07
+     },
+     "shows_in": "data + description"
+    }
+   ],
+   "numeric": {
+    "estimate": 27.56520705328842,
+    "se": 0.5865987007395927,
+    "error": 9.56916305748872,
+    "z": 16.312963266750796,
+    "miss_ratio": 5.437654422250265,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "The treatment is binary; there is no multi-level dose."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no second treatment stage."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units are sampled independently; there are no clusters with assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "violations": [
+    {
+     "id": "S7.1",
+     "assumption": "Overlap: every covariate level has treated and untreated units",
+     "status": "Testable",
+     "mechanism": "Treatment is a deterministic function of recorded variables, so no covariate profile contains both treated and untreated young adults.",
+     "scm_term": "T = 1{R >= 0}",
+     "knobs": {
+      "t_mode": "sharp"
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 17.79080875897413,
+    "se": 0.7541069655772917,
+    "error": -0.20523523682557254,
+    "z": 0.2721566650275651,
+    "miss_ratio": 0.09071888834252169,
+    "flag_close": true,
+    "flag_imprecise": false
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units are sampled independently; no network or cluster exposure is recorded."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "All young adults come from one population; there is no separate target population to carry an effect to."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`ed_visits` is recorded for the same young adults as `uninsured`; there is no experimental sample with only short-term outcomes."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No variable on the path from `uninsured` to `ed_visits` is recorded."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "No pair of proxy measurements of an unrecorded factor is recorded."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "No instrument is recorded: no variable shifts `uninsured` from outside the young adult's own choice."
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `uninsured` from outside the young adult's own choice."
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `uninsured` from outside the young adult's own choice."
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `uninsured` from outside the young adult's own choice."
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose and no continuous instrument for it."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `uninsured` from outside the young adult's own choice."
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "target",
+   "links": {
+    "CATE": "added"
+   },
+   "numeric": {
+    "estimate": 15.329906079783163,
+    "se": 1.587422491629526,
+    "error": -2.66613791601654,
+    "z": 1.6795389570672439,
+    "miss_ratio": 0.5598463190224147
+   }
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Identifies a different estimand (LATE), not the one asked for.",
+   "numeric": {
+    "estimate": 15.623960280407434,
+    "se": 1.872223460176799,
+    "error": -2.372083715392268,
+    "z": 1.2669874968708414,
+    "miss_ratio": 0.4223291656236138
+   }
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "also_holds",
+   "links": {
+    "CATE": "added"
+   },
+   "why": "With no manipulation and no other change at the cutoff, units in a narrow window are as good as randomized.",
+   "numeric": {
+    "estimate": 18.347658553506033,
+    "se": 1.5880926752643036,
+    "error": 0.35161455770633054,
+    "z": 0.22140682542208182,
+    "miss_ratio": 0.07380227514069394
+   }
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATE, ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 15.329906079783163,
+    "se": 1.587422491629526,
+    "error": -2.66613791601654,
+    "z": 1.6795389570672439,
+    "miss_ratio": 0.5598463190224147
+   }
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "`ed_visits` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "There are two outcome measurements per young adult and one adoption date; adoption is not staggered."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment does not follow a group-by-subgroup rule; there is no untreated subgroup inside the treated group to difference against."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment status is recorded once; there is no change in uptake over time between groups."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose to compare across groups over time."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "`ed_visits` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are young adult-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are young adult-level with one earlier outcome; a latent factor model cannot be estimated."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are young adult-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "There is one earlier outcome measurement, not a time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no time-varying treatment."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "There is no assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `uninsured` to `ed_visits` is recorded."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `uninsured` to `ed_visits` is recorded."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "No variable on the path from `uninsured` to `ed_visits` is recorded."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `uninsured` from outside the young adult's own choice."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No variable on the path from `uninsured` to `ed_visits` is recorded."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "There is one sample and a continuous outcome; the probability of necessity needs a binary outcome with experimental and observational data."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S29": 1.6795389570672439
+  },
+  "min_decoy_miss_ratio": 0.09071888834252169,
+  "decoys_run": 2,
+  "decoys_close_to_truth": [
+   "S7"
+  ],
+  "decoys_imprecise": [],
+  "decoys_clearly_wrong": [
+   "S1"
+  ],
+  "n_violated": 2,
+  "n_absent": 34,
+  "also_holds": [
+   "S31"
+  ]
+ },
+ "seconds": 3.1
+}

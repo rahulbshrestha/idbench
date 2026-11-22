@@ -1,0 +1,81 @@
+{
+  "transformation_spec":{
+    "method":"propensity_score_weighting",
+    "roles":{
+      "treatment":"job_loss",
+      "outcome":"oppose",
+      "duration":null,
+      "event":null,
+      "covariates":[
+
+      ],
+      "unit_id":"id",
+      "time_var":null,
+      "running_var":null,
+      "instrument_var":[
+
+      ],
+      "mediator":[
+
+      ],
+      "cluster_id":null
+    },
+    "row_filters":[
+      {
+        "type":"drop_missing_any",
+        "cols":[
+          "job_loss",
+          "oppose"
+        ],
+        "why":"Treatment and outcome are required for ATT estimation."
+      }
+    ],
+    "column_ops":[
+
+    ],
+    "method_constructs":[
+
+    ],
+    "weights":{
+      "type":"ipw",
+      "propensity_spec":"known_randomization_probability",
+      "trim":[
+        0.05,
+        0.95
+      ]
+    },
+    "assumption_prechecks":[
+      "missing-by-role: verify treatment and outcome completeness",
+      "positivity: verify both treatment levels are observed",
+      "randomization: verify job-loss assignment mechanism is lottery-based"
+    ],
+    "notes":"Estimate the ATT using treatment-assignment weights without covariate transformation. Exclude follow-up mood and other post-treatment measurements from weighting."
+  },
+  "execution":{
+    "method":"propensity_score_weighting",
+    "estimand":"ATT",
+    "treatment_column":"job_loss",
+    "outcome_column":"oppose",
+    "covariates_used":[
+
+    ],
+    "propensity_column":"propensity_score",
+    "weight_column":"ipw_weight",
+    "randomization_probability_used":0.4891666667,
+    "trim_bounds":[
+      0.05,
+      0.95
+    ],
+    "trim_rule":"Rows are retained when the constant propensity is within the specified bounds.",
+    "rows_before":6000,
+    "rows_after_missing_filter":6000,
+    "rows_after_trimming":6000,
+    "missing_filter_applied":true,
+    "column_operations_applied":[
+
+    ],
+    "post_treatment_columns_used_for_weighting":[
+
+    ]
+  }
+}

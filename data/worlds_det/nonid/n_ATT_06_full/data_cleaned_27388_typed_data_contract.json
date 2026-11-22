@@ -1,0 +1,212 @@
+{
+  "variables": {
+    "treatment": [
+      "gift"
+    ],
+    "outcome": [
+      "output"
+    ],
+    "covariates": [
+      "age",
+      "female",
+      "months_unemp",
+      "prior_wage",
+      "union"
+    ],
+    "unit_id": [
+      "id"
+    ]
+  },
+  "types": {
+    "id": {
+      "roles": [
+        "unit_id"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 6000
+      }
+    },
+    "age": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 29
+      }
+    },
+    "female": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "experience": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 31
+      }
+    },
+    "months_unemp": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 30
+      }
+    },
+    "prior_wage": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 1661
+      }
+    },
+    "union": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "region_unemp": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 103
+      }
+    },
+    "married": {
+      "roles": [],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "gift": {
+      "roles": [
+        "treatment"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "output_hour1": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 708
+      }
+    },
+    "job_satisfaction": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 59
+      }
+    },
+    "output": {
+      "roles": [
+        "outcome"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 1201
+      }
+    }
+  },
+  "design": {
+    "method": "propensity_score_weighting",
+    "time_variable": null,
+    "unit_variable": null
+  },
+  "missingness": {
+    "id": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "age": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "female": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "experience": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "months_unemp": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "prior_wage": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "union": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "region_unemp": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "married": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "gift": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "output_hour1": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "job_satisfaction": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "output": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "transformations": [],
+  "structural_prerequisites": [
+    "missing-by-role: verify treatment and outcome completeness before estimation",
+    "propensity-overlap: inspect estimated treatment probabilities across groups",
+    "covariate-balance: assess weighted balance for listed baseline confounders"
+  ],
+  "provenance": {
+    "source": "dataset profile, causal query, variable contract and LLM proposal",
+    "generated_spec": true,
+    "unresolved_role_ambiguities": []
+  }
+}

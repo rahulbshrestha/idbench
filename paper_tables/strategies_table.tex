@@ -1,0 +1,250 @@
+\begin{table*}[p]
+\centering
+\caption{Identification strategies in IDBench. For each strategy we list the data it requires, the assumptions that hold by design, and its testable and untestable assumptions. Assumptions marked $^{\dagger}$ are untestable overall, but a test can reveal a violation; passing the test does not prove the assumption.}
+\label{tab:strategies}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{0.10\textwidth}p{0.16\textwidth}p{0.10\textwidth}p{0.14\textwidth}p{0.25\textwidth}p{0.14\textwidth}@{}}
+\toprule
+\textbf{Strategy} & \textbf{Data requirements} & \textbf{Holds by design} & \textbf{Testable assumptions} & \textbf{Untestable assumptions} & \textbf{Notes} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Randomized designs}} \\
+Randomization (S1) & \textbullet~Assignment indicator for each unit.\newline \textbullet~Record of how assignment was randomized, including probabilities.\newline \textbullet~Covariates used to set assignment probabilities, if they vary across people.\newline \textbullet~Outcomes in each arm, with dropout recorded.\newline \textbullet~Treatment actually received, to check compliance. & \textbullet~Each arm has a nonzero treatment probability.\newline \textbullet~Treatment was randomly assigned. & \textbullet~Full compliance, for effects of the treatment received: treatment received equals treatment assigned. & \textbullet~No informative loss to follow-up: missing outcomes are unrelated to potential outcomes, given arm and X $^{\dagger}$.\newline \textbullet~For effects of the treatment received: assignment affects the outcome only through treatment, for example because assignment is blinded.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & Full compliance and the blinding condition are needed only for effects of the treatment received; without them, randomization identifies the ITT (row 6). If assignment probabilities depend on covariates (conditional or stratified randomization), standardize or weight by them. Smoking can't be blinded, so the blinding condition needs a domain argument. \\
+\addlinespace
+Randomized dose (S2) & \textbullet~Randomly assigned dose for each unit.\newline \textbullet~Several dose levels.\newline \textbullet~Outcomes at each dose. & \textbullet~Dose was randomly assigned. & \textbullet~Each dose has a nonzero probability.\newline \textbullet~Full compliance: dose received equals dose assigned. & \textbullet~No informative loss to follow-up: missing outcomes are unrelated to potential outcomes, given arm and X $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\addlinespace
+Sequential randomization (S4) & \textbullet~Treatment and its randomization probabilities at each stage.\newline \textbullet~Time-varying covariates used at each stage.\newline \textbullet~Outcome at the end of follow-up. & \textbullet~Treatment was randomized at each stage. & \textbullet~Treatment probabilities at each stage are nonzero.\newline \textbullet~Full compliance at each stage. & \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\addlinespace
+Two-stage randomization (S6) & \textbullet~Cluster identifier for each unit.\newline \textbullet~Randomly assigned coverage level for each cluster.\newline \textbullet~Individual assignment within clusters. & \textbullet~Randomization held at both levels. & \textbullet~Coverage varies across clusters. & \textbullet~No spillovers between clusters $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received. & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[p]
+\centering
+\addtocounter{table}{-1}
+\caption{Identification strategies in IDBench (continued).}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{0.10\textwidth}p{0.16\textwidth}p{0.10\textwidth}p{0.14\textwidth}p{0.25\textwidth}p{0.14\textwidth}@{}}
+\toprule
+\textbf{Strategy} & \textbf{Data requirements} & \textbf{Holds by design} & \textbf{Testable assumptions} & \textbf{Untestable assumptions} & \textbf{Notes} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Covariate adjustment}} \\
+Backdoor adjustment (S7) & \textbullet~Measured pre-treatment covariates that form a valid adjustment set.\newline \textbullet~Timing information to exclude post-treatment variables.\newline \textbullet~Treated and untreated units across covariate levels. & -- & \textbullet~Overlap: every covariate level has treated and untreated units. & \textbullet~No unmeasured confounding given X $^{\dagger}$.\newline \textbullet~No post-treatment adjustment.\newline \textbullet~Outcome or propensity model is correct, if a model is used $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & Stated here for a binary treatment and the ATE. For the ATT, ATT-type targets need less: no unmeasured confounding for Y(0) only, and overlap only among the treated (every smoker has comparable non-smokers). For a continuous dose (rows 15 and 16), overlap means every dose is possible at every covariate level. For a modified treatment policy (row 18), it means the shifted dose is possible for everyone. \\
+\addlinespace
+Exposure mapping (S11) & \textbullet~Network or group membership showing who can affect whom.\newline \textbullet~Treatment status of each unit's neighbors.\newline \textbullet~Covariates that confound exposure, if it isn't randomized. & -- & \textbullet~Exposure varies across units. & \textbullet~Mapping captures all interference $^{\dagger}$.\newline \textbullet~Random assignment or no unmeasured confounding of exposure $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received. & -- \\
+\addlinespace
+\midrule
+\multicolumn{6}{@{}l}{\textit{Data combination}} \\
+Transportability (S12) & \textbullet~Source sample with treatment, outcome and effect modifiers.\newline \textbullet~Target sample with the same effect modifiers; outcomes not needed.\newline \textbullet~Indicator of which population each unit comes from. & -- & \textbullet~Every covariate profile in the target population also appears in the source. & \textbullet~Effects in the source population are unbiased, through randomization or backdoor adjustment $^{\dagger}$.\newline \textbullet~Given X, the effect is the same in the source and target populations $^{\dagger}$.\newline \textbullet~Treatment and outcome mean the same thing in both populations.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[p]
+\centering
+\addtocounter{table}{-1}
+\caption{Identification strategies in IDBench (continued).}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{0.10\textwidth}p{0.16\textwidth}p{0.10\textwidth}p{0.14\textwidth}p{0.25\textwidth}p{0.14\textwidth}@{}}
+\toprule
+\textbf{Strategy} & \textbf{Data requirements} & \textbf{Holds by design} & \textbf{Testable assumptions} & \textbf{Untestable assumptions} & \textbf{Notes} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Data combination}} \\
+Surrogate index (S13) & \textbullet~Experimental sample with treatment and short-term surrogates.\newline \textbullet~Observational sample with the same surrogates and the long-term outcome. & \textbullet~Treatment was randomly assigned. & \textbullet~The same short-term outcomes are measured in the experimental and observational samples.\newline \textbullet~Surrogate values in the experiment also appear in the observational sample. & \textbullet~Surrogacy: given the surrogates, treatment doesn't affect the long-term outcome $^{\dagger}$.\newline \textbullet~The link between surrogates and the long-term outcome is the same in both samples $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\addlinespace
+\midrule
+\multicolumn{6}{@{}l}{\textit{Front-door and proxy methods}} \\
+Front-door adjustment (S14) & \textbullet~A measured mediator on every causal path from treatment to outcome.\newline \textbullet~Covariates that confound treatment-mediator or mediator-outcome links, if any. & -- & \textbullet~Treatment affects the mediator.\newline \textbullet~Positivity for treatment and mediator. & \textbullet~Mediator fully carries the effect.\newline \textbullet~No unmeasured treatment-mediator confounding.\newline \textbullet~No unmeasured mediator-outcome confounding, given treatment.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\addlinespace
+Proximal inference (S15) & \textbullet~Treatment-side proxies of the unmeasured confounder.\newline \textbullet~Outcome-side proxies of the unmeasured confounder.\newline \textbullet~Other measured covariates. & -- & \textbullet~Proxies are related to treatment and outcome. & \textbullet~Proxy independence conditions hold.\newline \textbullet~Completeness conditions hold.\newline \textbullet~A confounding bridge function exists.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[p]
+\centering
+\addtocounter{table}{-1}
+\caption{Identification strategies in IDBench (continued).}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{0.10\textwidth}p{0.16\textwidth}p{0.10\textwidth}p{0.14\textwidth}p{0.25\textwidth}p{0.14\textwidth}@{}}
+\toprule
+\textbf{Strategy} & \textbf{Data requirements} & \textbf{Holds by design} & \textbf{Testable assumptions} & \textbf{Untestable assumptions} & \textbf{Notes} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Instrumental variables}} \\
+IV (S16) & \textbullet~An instrument for each unit.\newline \textbullet~Treatment actually received, not just assigned.\newline \textbullet~Covariates needed for the instrument to be as good as random. & -- & \textbullet~Instrument affects treatment. & \textbullet~Instrument is as good as random $^{\dagger}$.\newline \textbullet~Exclusion: instrument affects the outcome only through treatment $^{\dagger}$.\newline \textbullet~Monotonicity: no defiers $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\addlinespace
+IV with homogeneity (S18) & \textbullet~Everything IV (S16) needs.\newline \textbullet~Covariates to check whether effects vary. & -- & \textbullet~Instrument affects treatment. & \textbullet~Instrument is as good as random $^{\dagger}$.\newline \textbullet~Exclusion: instrument affects the outcome only through treatment $^{\dagger}$.\newline \textbullet~Monotonicity: no defiers $^{\dagger}$.\newline \textbullet~Effect homogeneity conditions hold.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\addlinespace
+IV with full support (S19) & \textbullet~Everything IV (S16) needs.\newline \textbullet~Instrument values that push treatment probability close to 0 and close to 1. & -- & \textbullet~Instrument affects treatment.\newline \textbullet~Treatment probability reaches 0 and 1 across instrument values. & \textbullet~Instrument is as good as random $^{\dagger}$.\newline \textbullet~Exclusion: instrument affects the outcome only through treatment $^{\dagger}$.\newline \textbullet~Monotonicity: no defiers $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\addlinespace
+IV with no always-takers (S20) & \textbullet~Everything IV (S16) needs.\newline \textbullet~Evidence that no one is treated when the instrument is off, such as access only by offer. & -- & \textbullet~Instrument affects treatment.\newline \textbullet~No treated units when the instrument is off. & \textbullet~Instrument is as good as random $^{\dagger}$.\newline \textbullet~Exclusion: instrument affects the outcome only through treatment $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[p]
+\centering
+\addtocounter{table}{-1}
+\caption{Identification strategies in IDBench (continued).}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{0.10\textwidth}p{0.16\textwidth}p{0.10\textwidth}p{0.14\textwidth}p{0.25\textwidth}p{0.14\textwidth}@{}}
+\toprule
+\textbf{Strategy} & \textbf{Data requirements} & \textbf{Holds by design} & \textbf{Testable assumptions} & \textbf{Untestable assumptions} & \textbf{Notes} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Instrumental variables}} \\
+Nonparametric IV (S23) & \textbullet~An instrument with enough variation, ideally continuous.\newline \textbullet~Treatment measured as a continuous dose.\newline \textbullet~A large sample. & -- & \textbullet~Instrument affects treatment. & \textbullet~Instrument is as good as random $^{\dagger}$.\newline \textbullet~Exclusion: instrument affects the outcome only through treatment $^{\dagger}$.\newline \textbullet~Completeness: the instrument varies enough to pin down the whole dose-response curve.\newline \textbullet~Unmeasured confounding enters the outcome additively.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\addlinespace
+IV quantile regression (S24) & \textbullet~An instrument.\newline \textbullet~Outcome measured on a continuous scale.\newline \textbullet~Covariates to check rank similarity. & -- & \textbullet~Instrument affects treatment. & \textbullet~Instrument is as good as random $^{\dagger}$.\newline \textbullet~Exclusion: instrument affects the outcome only through treatment $^{\dagger}$.\newline \textbullet~Rank similarity: a unit's rank in the outcome distribution is similar under treatment and control $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\addlinespace
+\midrule
+\multicolumn{6}{@{}l}{\textit{Discontinuity designs}} \\
+Sharp RDD (S29) & \textbullet~Running variable for each unit.\newline \textbullet~The exact cutoff.\newline \textbullet~Many units close to the cutoff. & -- & \textbullet~Treatment jumps from 0 to 1 at the cutoff. & \textbullet~Potential outcomes are continuous at the cutoff $^{\dagger}$.\newline \textbullet~No precise manipulation of the score $^{\dagger}$.\newline \textbullet~No other treatment changes at the same cutoff $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[p]
+\centering
+\addtocounter{table}{-1}
+\caption{Identification strategies in IDBench (continued).}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{0.10\textwidth}p{0.16\textwidth}p{0.10\textwidth}p{0.14\textwidth}p{0.25\textwidth}p{0.14\textwidth}@{}}
+\toprule
+\textbf{Strategy} & \textbf{Data requirements} & \textbf{Holds by design} & \textbf{Testable assumptions} & \textbf{Untestable assumptions} & \textbf{Notes} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Discontinuity designs}} \\
+Fuzzy RDD (S30) & \textbullet~Running variable and the exact cutoff.\newline \textbullet~Treatment actually received, as well as eligibility.\newline \textbullet~Many units close to the cutoff. & -- & \textbullet~Treatment probability jumps at the cutoff. & \textbullet~Potential outcomes are continuous at the cutoff $^{\dagger}$.\newline \textbullet~No precise manipulation of the score $^{\dagger}$.\newline \textbullet~Crossing the cutoff affects outcomes only through treatment.\newline \textbullet~Monotonicity at the cutoff $^{\dagger}$.\newline \textbullet~No other treatment changes at the same cutoff $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & For the local quantile treatment effect, gives effects only for compliers at the cutoff (local). \\
+\addlinespace
+Local randomization RDD (S31) & \textbullet~Running variable and the exact cutoff.\newline \textbullet~Pre-treatment covariates to choose and check the window.\newline \textbullet~Enough units inside a small window. & -- & \textbullet~Treatment or its probability jumps at the cutoff. & \textbullet~Within a small window around the cutoff, treatment is as good as randomly assigned $^{\dagger}$.\newline \textbullet~Within the window, outcomes don't depend on the score, or the dependence is modeled correctly $^{\dagger}$.\newline \textbullet~No precise manipulation of the score $^{\dagger}$.\newline \textbullet~No other treatment changes at the same cutoff $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\addlinespace
+RDD with strong assumptions (S32) & \textbullet~Everything sharp or fuzzy RDD (S29, S30) needs.\newline \textbullet~Covariates, several cutoffs, or pre-treatment outcomes to support extrapolation. & -- & \textbullet~Treatment or its probability jumps at the cutoff. & \textbullet~Potential outcomes are continuous at the cutoff $^{\dagger}$.\newline \textbullet~No precise manipulation of the score $^{\dagger}$.\newline \textbullet~Constant effects, conditional independence, or a correct extrapolation model.\newline \textbullet~No other treatment changes at the same cutoff $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[p]
+\centering
+\addtocounter{table}{-1}
+\caption{Identification strategies in IDBench (continued).}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{0.10\textwidth}p{0.16\textwidth}p{0.10\textwidth}p{0.14\textwidth}p{0.25\textwidth}p{0.14\textwidth}@{}}
+\toprule
+\textbf{Strategy} & \textbf{Data requirements} & \textbf{Holds by design} & \textbf{Testable assumptions} & \textbf{Untestable assumptions} & \textbf{Notes} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Panel and time-series designs}} \\
+DiD (S34) & \textbullet~Treated and comparison groups.\newline \textbullet~Outcomes before and after treatment for both groups.\newline \textbullet~Treatment timing. & -- & \textbullet~Observed group composition is stable over time. & \textbullet~Parallel trends without treatment $^{\dagger}$.\newline \textbullet~No anticipation $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\addlinespace
+Staggered DiD (S35) & \textbullet~Panel with unit and time identifiers.\newline \textbullet~Treatment start date for each unit.\newline \textbullet~Never-treated or not-yet-treated units.\newline \textbullet~Several pre-treatment periods. & -- & \textbullet~Observed group composition is stable over time.\newline \textbullet~Treatment is irreversible: once treated, a unit stays treated.\newline \textbullet~Overlap: each adoption cohort has comparison units with similar covariates. & \textbullet~Parallel trends without treatment $^{\dagger}$.\newline \textbullet~No anticipation $^{\dagger}$.\newline \textbullet~Comparison groups are valid $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\addlinespace
+Triple differences (S36) & \textbullet~Outcomes before and after treatment.\newline \textbullet~Treated and comparison areas.\newline \textbullet~A subgroup in each area that the policy doesn't affect. & -- & \textbullet~Observed group composition is stable over time. & \textbullet~Without treatment, the gap in trends between affected and unaffected subgroups would be the same in treated and comparison areas $^{\dagger}$.\newline \textbullet~No anticipation $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\addlinespace
+Fuzzy DiD (S37) & \textbullet~Groups and periods.\newline \textbullet~Treatment uptake for each unit, not just group policy.\newline \textbullet~Uptake that changes over time. & -- & \textbullet~Treatment uptake changes more over time in one group than the other.\newline \textbullet~Option B, alternative estimators: the control group's treatment rate stays the same over time. & \textbullet~Outcome trends would be parallel across groups if uptake hadn't changed $^{\dagger}$.\newline \textbullet~The change in uptake moves everyone in the same direction $^{\dagger}$.\newline \textbullet~No anticipation $^{\dagger}$.\newline \textbullet~Option A, ratio estimator: effects are stable over time and the same in both groups $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & Needs Option A or Option B, not both (de Chaisemartin and D'Haultf\oe{}uille, 2018). \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[p]
+\centering
+\addtocounter{table}{-1}
+\caption{Identification strategies in IDBench (continued).}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{0.10\textwidth}p{0.16\textwidth}p{0.10\textwidth}p{0.14\textwidth}p{0.25\textwidth}p{0.14\textwidth}@{}}
+\toprule
+\textbf{Strategy} & \textbf{Data requirements} & \textbf{Holds by design} & \textbf{Testable assumptions} & \textbf{Untestable assumptions} & \textbf{Notes} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Panel and time-series designs}} \\
+Continuous DiD (S38) & \textbullet~Outcomes before and after treatment.\newline \textbullet~Dose for each treated unit.\newline \textbullet~Untreated units with dose 0. & -- & \textbullet~Some units stay untreated and doses vary among treated units.\newline \textbullet~Observed group composition is stable over time. & \textbullet~Without treatment, outcome trends would be parallel across dose groups $^{\dagger}$.\newline \textbullet~Strong parallel trends: no selection into doses based on dose-specific effects, needed to compare doses.\newline \textbullet~No anticipation $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & Under parallel trends: ATT(d|d), effects at each group's own dose among the treated. Under strong parallel trends: ATT(d) among the treated. Not the population dose-response curve (local). \\
+\addlinespace
+DiD with strong assumptions (S39) & \textbullet~Everything DiD (S34) needs.\newline \textbullet~Covariates or other data to support extending effects to the untreated. & -- & \textbullet~Observed group composition is stable over time. & \textbullet~Parallel trends without treatment $^{\dagger}$.\newline \textbullet~No anticipation $^{\dagger}$.\newline \textbullet~An assumption extends effects from the treated to the untreated.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\addlinespace
+Synthetic control (S41) & \textbullet~One or a few treated units.\newline \textbullet~A pool of untreated donor units.\newline \textbullet~A long series of pre-treatment outcomes for all units. & -- & \textbullet~Donors reproduce the treated unit's pre-treatment outcomes.\newline \textbullet~Treated unit lies within the donor range. & \textbullet~Pre-treatment relationship continues after treatment $^{\dagger}$.\newline \textbullet~No concurrent shock to the treated unit.\newline \textbullet~No spillovers to donor units.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received. & Spillovers to donor units are the relevant form of interference. \\
+\addlinespace
+Factor models (S42) & \textbullet~Panel with many units and many pre-treatment periods.\newline \textbullet~Untreated units observed over the whole period. & -- & \textbullet~Enough pre-treatment periods and control units to estimate the latent factors. & \textbullet~Untreated outcomes follow a low-rank latent factor model $^{\dagger}$.\newline \textbullet~Treatment depends on the latent factors and loadings, not on idiosyncratic shocks.\newline \textbullet~No anticipation $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[p]
+\centering
+\addtocounter{table}{-1}
+\caption{Identification strategies in IDBench (continued).}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{0.10\textwidth}p{0.16\textwidth}p{0.10\textwidth}p{0.14\textwidth}p{0.25\textwidth}p{0.14\textwidth}@{}}
+\toprule
+\textbf{Strategy} & \textbf{Data requirements} & \textbf{Holds by design} & \textbf{Testable assumptions} & \textbf{Untestable assumptions} & \textbf{Notes} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Panel and time-series designs}} \\
+Synthetic DiD (S43) & \textbullet~Panel with several pre-treatment periods.\newline \textbullet~Many control units. & -- & \textbullet~Weighted units match pre-treatment trends. & \textbullet~Weighted parallel trends continue $^{\dagger}$.\newline \textbullet~No concurrent shock to the treated unit.\newline \textbullet~No spillovers to donor units.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received. & Spillovers to donor units are the relevant form of interference. \\
+\addlinespace
+Interrupted time series (S44) & \textbullet~A long outcome series before and after treatment.\newline \textbullet~The exact intervention date.\newline \textbullet~Ideally a control series not affected by the intervention. & -- & \textbullet~Pre-treatment trend model fits the data. & \textbullet~Trend would have continued without treatment $^{\dagger}$.\newline \textbullet~No concurrent event at the interruption.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\addlinespace
+\midrule
+\multicolumn{6}{@{}l}{\textit{Time-varying treatments}} \\
+Sequential exchangeability with g-methods (S45) & \textbullet~Treatment and time-varying covariates at each time point.\newline \textbullet~Clear time ordering of covariates, treatment and outcome. & -- & \textbullet~Positivity at each time. & \textbullet~No unmeasured confounding at each time $^{\dagger}$.\newline \textbullet~G-method models are correct $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\addlinespace
+Randomization plus sequential exchangeability for adherence (S48) & \textbullet~Random assignment.\newline \textbullet~Adherence measured over time.\newline \textbullet~Time-varying covariates that predict adherence and outcome. & \textbullet~Treatment was randomly assigned. & \textbullet~Positivity for adherence. & \textbullet~No unmeasured confounding of adherence $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[p]
+\centering
+\addtocounter{table}{-1}
+\caption{Identification strategies in IDBench (continued).}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{0.10\textwidth}p{0.16\textwidth}p{0.10\textwidth}p{0.14\textwidth}p{0.25\textwidth}p{0.14\textwidth}@{}}
+\toprule
+\textbf{Strategy} & \textbf{Data requirements} & \textbf{Holds by design} & \textbf{Testable assumptions} & \textbf{Untestable assumptions} & \textbf{Notes} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Mediation}} \\
+Randomized treatment and mediator (S49) & \textbullet~Random assignment of treatment.\newline \textbullet~Random or experimental setting of the mediator. & \textbullet~Treatment and mediator were randomly assigned. & \textbullet~Each treatment and mediator combination occurs. & \textbullet~No informative loss to follow-up: missing outcomes are unrelated to potential outcomes, given arm and X $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\addlinespace
+No unmeasured treatment or mediator confounding (S50) & \textbullet~Mediator measured after treatment and before the outcome.\newline \textbullet~Confounders of treatment and outcome.\newline \textbullet~Confounders of mediator and outcome. & -- & \textbullet~Positivity for treatment and mediator. & \textbullet~Treatment is unconfounded given X $^{\dagger}$.\newline \textbullet~Mediator is unconfounded given treatment and X $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & Renamed from 'Sequential ignorability', which in Imai et al. (2010) also includes the cross-world assumption. Allows treatment-affected mediator-outcome confounders if they're measured and handled with g-methods. \\
+\addlinespace
+Imai et al. sequential ignorability (S51) & \textbullet~Everything S50 needs. & -- & \textbullet~Positivity for treatment and mediator. & \textbullet~Treatment is unconfounded given X $^{\dagger}$.\newline \textbullet~Mediator is unconfounded given treatment and X $^{\dagger}$.\newline \textbullet~Cross-world independence: Y(t, m) $\perp\!\!\!\perp$ M(t$'$) | X.\newline \textbullet~No mediator-outcome confounder is affected by treatment $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & Matches Imai et al.'s (2010) sequential ignorability, which includes the cross-world part. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[p]
+\centering
+\addtocounter{table}{-1}
+\caption{Identification strategies in IDBench (continued).}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{0.10\textwidth}p{0.16\textwidth}p{0.10\textwidth}p{0.14\textwidth}p{0.25\textwidth}p{0.14\textwidth}@{}}
+\toprule
+\textbf{Strategy} & \textbf{Data requirements} & \textbf{Holds by design} & \textbf{Testable assumptions} & \textbf{Untestable assumptions} & \textbf{Notes} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Mediation}} \\
+IV mediation (S55) & \textbullet~An instrument for treatment.\newline \textbullet~A separate instrument for the mediator.\newline \textbullet~Mediator measured for each unit. & -- & \textbullet~Instrument affects treatment.\newline \textbullet~A second instrument affects the mediator. & \textbullet~Instrument is as good as random $^{\dagger}$.\newline \textbullet~Exclusion: instrument affects the outcome only through treatment $^{\dagger}$.\newline \textbullet~The mediator's instrument is as good as random and affects the outcome only through the mediator $^{\dagger}$.\newline \textbullet~Monotonicity: no defiers $^{\dagger}$.\newline \textbullet~The mediator responds to its instrument in the same direction for everyone $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & Identifies effects only for compliers (local). \\
+\addlinespace
+DiD mediation (S56) & \textbullet~Random treatment assignment.\newline \textbullet~Mediator measured for each unit.\newline \textbullet~Outcomes before and after treatment. & \textbullet~Treatment was randomly assigned. & \textbullet~Treatment affects the mediator. & \textbullet~Treatment moves the mediator in the same direction for everyone $^{\dagger}$.\newline \textbullet~Without treatment, outcome trends would be parallel across groups defined by how the mediator responds $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & Identifies effects for specific subgroups (local); which ones wasn't confirmed. \\
+\addlinespace
+\midrule
+\multicolumn{6}{@{}l}{\textit{Probabilities of causation and SCMs}} \\
+Experimental and observational data plus monotonicity (S59) & \textbullet~Experimental data with outcomes by arm.\newline \textbullet~Observational data on treatment and outcome from the same population. & -- & \textbullet~Testable implication of monotonicity: P(Y(1)=1) $\geq$ P(Y(0)=1). & \textbullet~Experimental and observational data describe the same population $^{\dagger}$.\newline \textbullet~Monotonicity: treatment never prevents the outcome $^{\dagger}$.\newline \textbullet~Consistency: the observed outcome equals the potential outcome under the treatment received.\newline \textbullet~No interference between units $^{\dagger}$. & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}

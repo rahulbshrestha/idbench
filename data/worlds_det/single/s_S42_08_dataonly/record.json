@@ -1,0 +1,567 @@
+{
+ "world_id": "s_S42_08_dataonly",
+ "set": "single",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "panel",
+ "domain": "india_reg",
+ "replicate": 8,
+ "seed": 2254267281,
+ "mode": "dataonly",
+ "tier": "standard",
+ "n_rows": 0,
+ "story": {
+  "id": "india_reg",
+  "topic": "environment",
+  "source": {
+   "name": "Replication data for: Environmental Regulations, Air and Water Pollution, and Infant Mortality in India",
+   "doi": "doi:10.3886/E112693V1-169645",
+   "url": "https://doi.org/10.3886/E112693V1-169645",
+   "publisher": "ICPSR Harvested Dataverse",
+   "authors": [
+    "Greenstone, Michael",
+    "Hanna, Rema"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {
+  "shock": 1.11
+ },
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S42"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "ATT",
+ "estimand_name": "Average Treatment Effect on the Treated (ATT)",
+ "targets": [
+  "S42"
+ ],
+ "question": "What is the average effect of the pollution rule on particulate matter over the city-years in which it was in place?",
+ "truth": 4.3968,
+ "truth_raw": 2.9312,
+ "y_scale": 1.5,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 22542672810,
+   "passed": true,
+   "target": {
+    "S42": {
+     "estimate": 2.863934824966689,
+     "se": 0.10819534269803942,
+     "z": 0.6217012059478394
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "design": "factor"
+ },
+ "knobs": {
+  "mode": "factor",
+  "tau": 2.29,
+  "growth": 0.08,
+  "shock": 0.0,
+  "f_slope": 0.13,
+  "noise": 0.15,
+  "lam_gap": 0.5,
+  "a_gap": 2.18,
+  "drift": 0.0
+ },
+ "equations": [
+  "1 treated unit and 40 donors, periods 1\u201326; treatment starts in period 21",
+  "donors: a_i ~ N(0,1), lam_i ~ Uniform(0.5, 1.5) [hidden]",
+  "treated unit: a_1 = 65th percentile of donors' a;  lam_1 = max(donors' lam) + 0.5",
+  "F_t = 0.13\u00b7t + random walk (sd 0.15);  delta_t = random walk (sd 0.2) + 0\u00b71{t > 20}",
+  "Y_it(0) = a_i + delta_t + lam_i\u00b7F_t + N(0, 0.15\u00b2)",
+  "effect_1t = 2.29 \u00b7 (1 + 0.08\u00b7(t \u2212 20))",
+  "Y_it = Y_it(0) + D_it\u00b7effect_it"
+ ],
+ "columns": {
+  "unit": "city",
+  "period": "year",
+  "D": "rule",
+  "Y": "pm"
+ },
+ "hidden": {},
+ "diagnostics": {
+  "units": 41,
+  "periods": 26,
+  "treated units": 1,
+  "synthetic control pre-period RMSE": 0.414,
+  "treated pre-period mean vs donor range": [
+   3.66,
+   -0.18,
+   4.78
+  ],
+  "treated pre-period growth vs donor range": [
+   4.9,
+   1.94,
+   4.05
+  ]
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "violations": [
+    {
+     "id": "S1.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "Treatment was not assigned at random; the treated citys were chosen.",
+     "scm_term": "treatment follows unit characteristics",
+     "knobs": {
+      "mode": "factor"
+     },
+     "shows_in": "description"
+    }
+   ]
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs a multi-level dose assigned at random."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs treatment randomized at two stages."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs clusters with randomly assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "violations": [
+    {
+     "id": "S7.2",
+     "assumption": "No unmeasured confounding given X",
+     "status": "Untestable",
+     "mechanism": "What sets the treated citys apart (their unrecorded level and their unrecorded sensitivity to common conditions) is not a recorded covariate.",
+     "scm_term": "Y(0) = a_i + delta_t + lam_i\u00b7F_t + e ;  a_i, lam_i unrecorded",
+     "knobs": {
+      "mode": "factor"
+     },
+     "shows_in": "description"
+    }
+   ]
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs a recorded exposure to other cities' treatment."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs a separate target population."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs an experimental sample with a short-term surrogate and a second sample with the long-term outcome."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs a mediator that carries the effect."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs two proxies of the hidden confounder."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs an instrument for a binary treatment."
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs an instrument for a binary treatment."
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs a continuous instrument for a binary treatment."
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs an encouragement with one-sided take-up."
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs a continuous instrument for a continuous dose."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs an instrument for a binary treatment."
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs a score with a cutoff that shifts treatment."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "violated",
+   "links": {
+    "ATT": "main"
+   },
+   "violations": [
+    {
+     "id": "S34.2",
+     "assumption": "Parallel trends without treatment",
+     "status": "Untestable",
+     "mechanism": "The treated city responds more strongly than the average donor to a common factor that trends over time, so it would have pulled away from the donor average without treatment.",
+     "scm_term": "lam_treated \u2260 mean(lam_donors) ;  F_t trends",
+     "knobs": {},
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 6.788216405825706,
+    "se": 0.7159982425712389,
+    "error": 2.391416405825706,
+    "z": 3.339975245243384,
+    "miss_ratio": 1.1133250817477947,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs cities adopting treatment at different dates, with never-treated cities."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs an untreated subgroup inside the treated group."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs groups whose treatment uptake changes over time."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs a continuous dose with untreated cities observed before and after."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs treated and untreated groups observed before and after one treatment date."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "violated",
+   "links": {
+    "ATT": "main"
+   },
+   "violations": [
+    {
+     "id": "S41.2",
+     "assumption": "Treated unit lies within the donor range",
+     "status": "Testable",
+     "mechanism": "The treated city's sensitivity to the common factor is larger than any donor's; no weighted average of donors grows as fast.",
+     "scm_term": "lam_treated = max(lam_donors) + 0.5",
+     "knobs": {
+      "lam_gap": 0.5
+     },
+     "shows_in": "data"
+    },
+    {
+     "id": "S41.1",
+     "assumption": "Donors reproduce the treated unit's pre-treatment outcomes",
+     "status": "Testable",
+     "mechanism": "The treated city's sensitivity to the common factor is larger than any donor's; no weighted average of donors grows as fast.",
+     "scm_term": "lam_treated = max(lam_donors) + 0.5",
+     "knobs": {},
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 5.571313851092485,
+    "se": 0.2800799327164351,
+    "error": 1.1745138510924855,
+    "z": 4.193495191537387,
+    "miss_ratio": 1.3978317305124623,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "target",
+   "links": {
+    "ATT": "main"
+   },
+   "numeric": {
+    "estimate": 4.295902237450034,
+    "se": 0.16229301404705912,
+    "error": -0.1008977625499663,
+    "z": 0.6217012059478394,
+    "miss_ratio": 0.20723373531594647
+   }
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "violated",
+   "links": {
+    "ATT": "main"
+   },
+   "violations": [
+    {
+     "id": "S43.1",
+     "assumption": "Weighted units match pre-treatment trends",
+     "status": "Testable",
+     "mechanism": "The treated city's sensitivity to the common factor is larger than any donor's; no weighted average of donors grows as fast.",
+     "scm_term": "lam_treated = max(lam_donors) + 0.5",
+     "knobs": {},
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 5.696717120324849,
+    "se": 0.17509576021241008,
+    "error": 1.2999171203248492,
+    "z": 7.4240353892516255,
+    "miss_ratio": 2.474678463083875,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "violated",
+   "links": {
+    "ATT": "added"
+   },
+   "violations": [
+    {
+     "id": "S44.2",
+     "assumption": "Trend would have continued without treatment",
+     "status": "Untestable",
+     "mechanism": "Common conditions move irregularly from period to period, so a city's own past trend does not predict its path.",
+     "scm_term": "delta_t and F_t are random walks",
+     "knobs": {},
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 3.9430983084852964,
+    "se": 0.14500650756463873,
+    "error": -0.45370169151470363,
+    "z": 3.128836761429204,
+    "miss_ratio": 1.042945587143068,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs a treatment given at several times."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs an assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs a treatment and a mediator both assigned at random."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs separate instruments for treatment and mediator."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs a mediator and an earlier outcome measurement."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "One aggregate city is treated and the rest never are; each city is one time series. The strategy needs a binary outcome in experimental and observational samples."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S42": 0.6217012059478394
+  },
+  "min_decoy_miss_ratio": 1.042945587143068,
+  "decoys_run": 4,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [],
+  "decoys_clearly_wrong": [
+   "S34",
+   "S41",
+   "S43",
+   "S44"
+  ],
+  "n_violated": 6,
+  "n_absent": 31,
+  "also_holds": []
+ },
+ "seconds": 0.1
+}

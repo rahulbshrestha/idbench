@@ -1,0 +1,519 @@
+{
+ "world_id": "s_S38_06_full",
+ "set": "single",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "dose",
+ "domain": "wind",
+ "replicate": 6,
+ "seed": 3162010338,
+ "mode": "full",
+ "tier": "standard",
+ "n_rows": 8000,
+ "story": {
+  "id": "wind",
+  "topic": "opinion",
+  "source": {
+   "name": "Replication Data for: Electoral Backlash against Climate Policy: A Natural Experiment on Retrospective Voting and Local Resistance to Public Policy",
+   "doi": "doi:10.7910/DVN/SDUGCC",
+   "url": "https://doi.org/10.7910/DVN/SDUGCC",
+   "publisher": "American Journal of Political Science (AJPS) Dataverse",
+   "authors": [
+    "Stokes, Leah C"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S38"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "DOSE_RESPONSE",
+ "estimand_name": "Dose-Response Curve",
+ "targets": [
+  "S38"
+ ],
+ "question": "Comparing two points on the dose-response curve of the turbines within 3 km: what is the average governing party's share if the turbines within 3 km were set to 6.0 for every precinct, minus the average if it were set to 2.0?",
+ "truth": 12.0,
+ "truth_raw": 1.5,
+ "y_scale": 8.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 31620103380,
+   "passed": true,
+   "target": {
+    "S38": {
+     "estimate": 1.4928874306993904,
+     "se": 0.014880819807859585,
+     "z": 0.47796891518388746
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "excl",
+  "did": "protected"
+ },
+ "knobs": {
+  "d_mode": "did",
+  "d_x": 0.43,
+  "d_u": 0.93,
+  "d_z": 1.9,
+  "z_u": 0.0,
+  "y_z": 0.92,
+  "b1": 1.39,
+  "b2": -0.16,
+  "bu": 0.88,
+  "tau_u": 0.0,
+  "utrend": 0.0,
+  "ant": 0.0,
+  "rho": 0.6,
+  "g_u": 0.78,
+  "d_lo": 1.0,
+  "d_hi": 3.0
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "Z = Uniform(\u22121, 1) + 0\u00b7U",
+  "G = 1{0.4 + 0.78\u00b7U + logistic > 0};  D = max(2 + 0.43\u00b7X1 + 0.93\u00b7U + 1.9\u00b7Z + N(0, 0.7\u00b2), 0.5) if G = 1, else 0",
+  "Y = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 0.88\u00b7U + 1.39\u00b7D + -0.16\u00b7D\u00b2 + 0\u00b7U\u00b7D + 0.92\u00b7Z + \u03b5y",
+  "Ypre = X1 + 0.6\u00b7X2 + (0.88 \u2212 0)\u00b7U + 0\u00b7D + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "estimand: E[Y(D = 3)] \u2212 E[Y(D = 1)]"
+ ],
+ "columns": {
+  "X1": "rural_share",
+  "X2": "farm",
+  "X3": "income_k",
+  "Z": "wind_speed",
+  "D": "turbines",
+  "Ypre": "inc_prev",
+  "Y": "inc_share"
+ },
+ "hidden": {
+  "U": "precinct's attachment to the landscape"
+ },
+ "diagnostics": {
+  "first_stage_F (Z on D)": 1183.8,
+  "share of units with zero dose": 0.412,
+  "distinct dose values": 67
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "absent",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs a binary treatment assigned at random."
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "violated",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "violations": [
+    {
+     "id": "S2.2",
+     "assumption": "Dose was randomly assigned",
+     "status": "By design",
+     "mechanism": "The dose was not randomized: `turbines` was chosen by the people involved; it depends on `rural_share`, `wind_speed` and the precinct's attachment to the landscape, which was not recorded.",
+     "scm_term": "D = 2 + d_x\u00b7X1 + d_u\u00b7U + d_z\u00b7Z + noise",
+     "knobs": {
+      "d_mode": "did",
+      "d_u": 0.93
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 19.31180566628965,
+    "se": 0.18019052226248117,
+    "error": 7.311805666289651,
+    "z": 40.57819231823214,
+    "miss_ratio": 12.186342777149417,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs treatment randomized at two stages."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs clusters with randomly assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "violations": [
+    {
+     "id": "S7.2",
+     "assumption": "No unmeasured confounding given X",
+     "status": "Untestable",
+     "mechanism": "The precinct's attachment to the landscape, which was not recorded, raises both `turbines` and `inc_share`.",
+     "scm_term": "D += 0.93\u00b7U ;  Y += 0.88\u00b7U",
+     "knobs": {
+      "d_u": 0.93,
+      "bu": 0.88
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 17.094209636806475,
+    "se": 0.16138239712144342,
+    "error": 5.094209636806475,
+    "z": 31.5660798678866,
+    "miss_ratio": 8.490349394677457,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs a recorded exposure to other precincts' treatment."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs a separate target population."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs an experimental sample with a short-term surrogate and a second sample with the long-term outcome."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs a mediator that carries the effect."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs two proxies of the hidden confounder."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs an instrument for a binary treatment."
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs an instrument for a binary treatment."
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs a continuous instrument for a binary treatment."
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs an encouragement with one-sided take-up."
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "violated",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "violations": [
+    {
+     "id": "S23.3",
+     "assumption": "Exclusion: instrument affects the outcome only through treatment",
+     "status": "Untestable",
+     "mechanism": "`wind_speed` changes `inc_share` directly, at any dose.",
+     "scm_term": "Y += 0.92\u00b7Z",
+     "knobs": {
+      "y_z": 0.92
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 28.380969596116167,
+    "se": 0.7980976472116512,
+    "error": 16.380969596116167,
+    "z": 20.525019279717313,
+    "miss_ratio": 6.841673093239104,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs an instrument for a binary treatment."
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs a score with a cutoff that shifts treatment."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs treated and untreated groups observed before and after one treatment date."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs precincts adopting treatment at different dates, with never-treated precincts."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs an untreated subgroup inside the treated group."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs groups whose treatment uptake changes over time."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "target",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "numeric": {
+    "estimate": 11.943099445595124,
+    "se": 0.11904655846287668,
+    "error": -0.0569005544048764,
+    "z": 0.47796891518388746,
+    "miss_ratio": 0.09483425734146066
+   }
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs treated and untreated groups observed before and after one treatment date."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs one treated precinct, a donor pool and a long pre-treatment series."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs a long panel with untreated precincts."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs a treated precinct, a donor pool and a long pre-treatment series."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs a long pre-treatment time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs a treatment given at several times."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs an assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs a treatment and a mediator both assigned at random."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs separate instruments for treatment and mediator."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs a mediator and an earlier outcome measurement."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per precinct. The strategy needs a binary outcome in experimental and observational samples."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S38": 0.47796891518388746
+  },
+  "min_decoy_miss_ratio": 6.841673093239104,
+  "decoys_run": 3,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [],
+  "decoys_clearly_wrong": [
+   "S2",
+   "S7",
+   "S23"
+  ],
+  "n_violated": 3,
+  "n_absent": 34,
+  "also_holds": []
+ },
+ "seconds": 4.9
+}

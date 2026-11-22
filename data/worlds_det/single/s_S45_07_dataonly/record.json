@@ -1,0 +1,498 @@
+{
+ "world_id": "s_S45_07_dataonly",
+ "set": "single",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "seq",
+ "domain": "jobsearch",
+ "replicate": 7,
+ "seed": 2335524537,
+ "mode": "dataonly",
+ "tier": "standard",
+ "n_rows": 8000,
+ "story": {
+  "id": "jobsearch",
+  "topic": "labor",
+  "source": {
+   "name": "Replication data for: Optimal Use of Labor Market Policies: The Role of Job Search Assistance",
+   "doi": "doi:10.7910/DVN/23476",
+   "url": "https://doi.org/10.7910/DVN/23476",
+   "publisher": "Review of Economics and Statistics Dataverse",
+   "authors": [
+    "Wunsch, Conny"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S45"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "DTR",
+ "estimand_name": "Dynamic Treatment Regime Effect (DTR effect)",
+ "targets": [
+  "S45"
+ ],
+ "question": "What would be the average quarterly earnings if every job seeker had \"received job-search assistance\" and then had \"entered training\" only when search hours per week after 3 months was below 19.0, compared with no job seeker ever having either?",
+ "truth": 34.83020517999999,
+ "truth_raw": 1.7415102589999998,
+ "y_scale": 20.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 23355245370,
+   "passed": true,
+   "target": {
+    "S45": {
+     "estimate": 1.8139287978187675,
+     "se": 0.052609716999469966,
+     "z": 1.3765240139858061
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "design": "obs"
+ },
+ "knobs": {
+  "mode": "obs",
+  "a1_u": 0.0,
+  "a2_u": 0.0,
+  "c_u": 0.0,
+  "a1_x": 0.75,
+  "a2_l": 0.76,
+  "c_l": 0.87,
+  "l_a": 0.54,
+  "l_u": 0.65,
+  "bu": 0.81,
+  "th1": 0.86,
+  "th2": 0.83,
+  "th2l": 0.52,
+  "g_l": 0.59,
+  "c": 0.3
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)",
+  "A1 = 1{0.75\u00b7X1 + 0\u00b7U + logistic > 0}",
+  "L1 = 0.5\u00b7X1 + 0.54\u00b7A1 + 0.65\u00b7U + N(0,1)",
+  "rule = 1{L1 < c},  c = 0.3",
+  "A2 = 1{0.2 \u2212 0.76\u00b7(L1 \u2212 c) + 0.5\u00b7A1 + 0.3\u00b7X1 + 0\u00b7U + logistic > 0}",
+  "Y = X1 + 0.5\u00b7X2 + 0.81\u00b7U + 0.86\u00b7A1 + 0.83\u00b7A2 \u2212 0.52\u00b7A2\u00b7(L1 \u2212 c) + 0.59\u00b7L1 + \u03b5y",
+  "estimand: E[Y(A1 = 1, A2 = rule)] \u2212 E[Y(A1 = 0, A2 = 0)]"
+ ],
+ "columns": {
+  "X1": "age",
+  "X2": "female",
+  "A1": "assistance",
+  "L1": "search_hours",
+  "A2": "training",
+  "Y": "earnings"
+ },
+ "hidden": {
+  "U": "seeker's employability"
+ },
+ "diagnostics": {
+  "P(A1=1)": 0.489,
+  "P(A2=1 | A1=1, L1 below threshold)": 0.788,
+  "P(A2=1 | A1=1, L1 above threshold)": 0.487,
+  "P(A2=1 | A1=0)": 0.601
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "absent",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs a binary treatment assigned at random."
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs a multi-level dose assigned at random."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "violated",
+   "links": {
+    "DTR": "main"
+   },
+   "violations": [
+    {
+     "id": "S4.2",
+     "assumption": "Treatment was randomized at each stage",
+     "status": "By design",
+     "mechanism": "Neither stage was randomized: `assistance` depends on `age`, and `training` was given more often when `search_hours` was low.",
+     "scm_term": "A1 = 1{a1_x\u00b7X1 + \u2026 > 0};  A2 = 1{\u2026 \u2212 a2_l\u00b7L1 + \u2026 > 0}",
+     "knobs": {
+      "mode": "obs",
+      "a2_l": 0.76
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 38.89446235326631,
+    "se": 1.2683084389186963,
+    "error": 4.064257173266319,
+    "z": 3.204470654418514,
+    "miss_ratio": 1.0681568848061713,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs clusters with randomly assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "violations": [
+    {
+     "id": "S7.3",
+     "assumption": "No post-treatment adjustment",
+     "status": "Untestable",
+     "mechanism": "`search_hours` is changed by `assistance` and also drives `training`. A single adjustment set must either adjust for it (blocking part of the stage-1 effect) or leave it out (leaving stage 2 confounded); and the rule itself depends on `search_hours`.",
+     "scm_term": "L1 = 0.54\u00b7A1 + 0.65\u00b7U + \u2026 ;  A2 depends on L1",
+     "knobs": {
+      "l_a": 0.54,
+      "l_u": 0.65
+     },
+     "shows_in": "description"
+    }
+   ]
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs a recorded exposure to other job seekers' treatment."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs a separate target population."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs an experimental sample with a short-term surrogate and a second sample with the long-term outcome."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs a mediator that carries the effect."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs two proxies of the hidden confounder."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs an instrument for a binary treatment."
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs an instrument for a binary treatment."
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs a continuous instrument for a binary treatment."
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs an encouragement with one-sided take-up."
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs a continuous instrument for a continuous dose."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs an instrument for a binary treatment."
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs a score with a cutoff that shifts treatment."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs treated and untreated groups observed before and after one treatment date."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs job seekers adopting treatment at different dates, with never-treated job seekers."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs an untreated subgroup inside the treated group."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs groups whose treatment uptake changes over time."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs a continuous dose with untreated job seekers observed before and after."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs treated and untreated groups observed before and after one treatment date."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs one treated job seeker, a donor pool and a long pre-treatment series."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs a long panel with untreated job seekers."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs a treated job seeker, a donor pool and a long pre-treatment series."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs a long pre-treatment time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "target",
+   "links": {
+    "DTR": "main"
+   },
+   "numeric": {
+    "estimate": 36.27857595637535,
+    "se": 1.0521943399893994,
+    "error": 1.448370776375354,
+    "z": 1.3765240139858061,
+    "miss_ratio": 0.45884133799526877
+   }
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "violated",
+   "links": {
+    "DTR": "added"
+   },
+   "violations": [
+    {
+     "id": "S48.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "No strategy was assigned at random; both stages were chosen by the people involved.",
+     "scm_term": "no randomized arm",
+     "knobs": {
+      "mode": "obs"
+     },
+     "shows_in": "description"
+    }
+   ]
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs a treatment and a mediator both assigned at random."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs separate instruments for treatment and mediator."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs a mediator and an earlier outcome measurement."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "Treatment is given in two stages, and the second stage responds to an intermediate measurement that the first stage changes. The strategy needs a binary outcome in experimental and observational samples."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S45": 1.3765240139858061
+  },
+  "min_decoy_miss_ratio": 1.0681568848061713,
+  "decoys_run": 1,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [],
+  "decoys_clearly_wrong": [
+   "S4"
+  ],
+  "n_violated": 3,
+  "n_absent": 34,
+  "also_holds": []
+ },
+ "seconds": 4.1
+}

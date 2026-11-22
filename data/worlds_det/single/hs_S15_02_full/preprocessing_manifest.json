@@ -1,0 +1,116 @@
+{
+  "dataset_path":"\/Users\/rshrestha\/projects\/idbench\/data\/worlds_det\/single\/hs_S15_02_full\/data.csv",
+  "cleaned_path":"\/Users\/rshrestha\/projects\/idbench\/data\/worlds_det\/single\/hs_S15_02_full\/data_cleaned_27381.csv",
+  "transformation_spec":{
+    "method":"S-learner",
+    "roles":{
+      "treatment":"job_loss",
+      "outcome":"oppose",
+      "duration":null,
+      "event":null,
+      "covariates":[
+        "age",
+        "school_years",
+        "income_band",
+        "foreign_born_share",
+        "rural"
+      ],
+      "unit_id":"id",
+      "time_var":null,
+      "running_var":null,
+      "instrument_var":[
+
+      ],
+      "mediator":[
+
+      ],
+      "cluster_id":null
+    },
+    "row_filters":[
+      {
+        "type":"keep_values",
+        "col":"female",
+        "values":[
+          1
+        ],
+        "why":"Restricts estimation to women, the population specified by the causal query."
+      }
+    ],
+    "column_ops":[
+
+    ],
+    "method_constructs":[
+
+    ],
+    "assumption_prechecks":[
+      "missing-by-role",
+      "treatment is binary",
+      "baseline covariates precede treatment",
+      "outcome is post-treatment"
+    ],
+    "notes":"The specification estimates treatment effects among women using baseline confounders in an S-learner. No outcome or covariate transformations are required, and no post-treatment variables are included."
+  },
+  "executed_operations":{
+    "row_filters":[
+      {
+        "type":"keep_values",
+        "col":"female",
+        "values":[
+          1
+        ],
+        "rows_before":1500,
+        "rows_after":653
+      }
+    ],
+    "column_ops":[
+
+    ],
+    "method_constructs":[
+
+    ]
+  },
+  "rows_before":1500,
+  "rows_after":653,
+  "columns_before":[
+    "id",
+    "age",
+    "female",
+    "school_years",
+    "religious",
+    "foreign_born_share",
+    "income_band",
+    "news_trust",
+    "ideology",
+    "rural",
+    "contact_score",
+    "insecurity_w1",
+    "insecurity_w2",
+    "job_loss",
+    "followup_mood",
+    "oppose"
+  ],
+  "columns_after":[
+    "id",
+    "age",
+    "female",
+    "school_years",
+    "religious",
+    "foreign_born_share",
+    "income_band",
+    "news_trust",
+    "ideology",
+    "rural",
+    "contact_score",
+    "insecurity_w1",
+    "insecurity_w2",
+    "job_loss",
+    "followup_mood",
+    "oppose"
+  ],
+  "new_columns":[
+
+  ],
+  "dropped_columns":[
+
+  ]
+}

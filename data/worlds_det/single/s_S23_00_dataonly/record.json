@@ -1,0 +1,513 @@
+{
+ "world_id": "s_S23_00_dataonly",
+ "set": "single",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "dose",
+ "domain": "jobcorps",
+ "replicate": 0,
+ "seed": 3212474726,
+ "mode": "dataonly",
+ "tier": "standard",
+ "n_rows": 8000,
+ "story": {
+  "id": "jobcorps",
+  "topic": "labor",
+  "source": {
+   "name": "Replication data for: Estimating the Effects of Length of Exposure to Instruction in a Training Program: The Case of Job Corps",
+   "doi": "doi:10.7910/DVN/CQG5G3",
+   "url": "https://doi.org/10.7910/DVN/CQG5G3",
+   "publisher": "Review of Economics and Statistics Dataverse",
+   "authors": [
+    "Flores, Carlos A.",
+    "Flores-Lagunes, Alfonso",
+    "Gonzalez, Arturo",
+    "Neumann, Todd C."
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {
+  "d_u": 0.81,
+  "ant": 0.28
+ },
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S23",
+  "S7"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "DOSE_RESPONSE",
+ "estimand_name": "Dose-Response Curve",
+ "targets": [
+  "S23"
+ ],
+ "question": "Comparing two points on the dose-response curve of the weeks of instruction: what is the average weekly earnings if the weeks of instruction were set to 4.5 for every trainee, minus the average if it were set to 1.5?",
+ "truth": 71.99999999999999,
+ "truth_raw": 1.1999999999999997,
+ "y_scale": 60.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 32124747260,
+   "passed": true,
+   "target": {
+    "S23": {
+     "estimate": 1.179546750445783,
+     "se": 0.030489591727835323,
+     "z": 0.6708272690822549
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "protected",
+  "did": "ant"
+ },
+ "knobs": {
+  "d_mode": "index",
+  "d_x": 0.44,
+  "d_u": 0.0,
+  "d_z": 1.78,
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "b1": 1.24,
+  "b2": -0.16,
+  "bu": 0.99,
+  "tau_u": 0.0,
+  "utrend": 0.0,
+  "ant": 0.0,
+  "rho": 0.6,
+  "g_u": 0.81,
+  "d_lo": 1.0,
+  "d_hi": 3.0
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "Z = Uniform(\u22121, 1) + 0\u00b7U",
+  "D = 2 + 0.44\u00b7X1 + 0\u00b7U + 1.78\u00b7Z + N(0, 0.7\u00b2)",
+  "Y = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 0.99\u00b7U + 1.24\u00b7D + -0.16\u00b7D\u00b2 + 0\u00b7U\u00b7D + 0\u00b7Z + \u03b5y",
+  "Ypre = X1 + 0.6\u00b7X2 + (0.99 \u2212 0)\u00b7U + 0\u00b7D + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "estimand: E[Y(D = 3)] \u2212 E[Y(D = 1)]"
+ ],
+ "columns": {
+  "X1": "age",
+  "X2": "female",
+  "X3": "school_years",
+  "Z": "closeness_centre",
+  "D": "weeks",
+  "Ypre": "earn_before",
+  "Y": "earnings"
+ },
+ "hidden": {
+  "U": "trainee's motivation"
+ },
+ "diagnostics": {
+  "first_stage_F (Z on D)": 12088.5,
+  "share of units with zero dose": 0.001,
+  "distinct dose values": 684
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "absent",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs a binary treatment assigned at random."
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "violated",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "violations": [
+    {
+     "id": "S2.2",
+     "assumption": "Dose was randomly assigned",
+     "status": "By design",
+     "mechanism": "The dose was not randomized: `weeks` was chosen by the people involved; it depends on `age`, `closeness_centre`.",
+     "scm_term": "D = 2 + d_x\u00b7X1 + d_u\u00b7U + d_z\u00b7Z + noise",
+     "knobs": {
+      "d_mode": "index",
+      "d_u": 0.0
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 101.24485829334354,
+    "se": 1.8125637366350784,
+    "error": 29.24485829334356,
+    "z": 16.134526859527146,
+    "miss_ratio": 5.378175619842382,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs treatment randomized at two stages."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs clusters with randomly assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "also_holds",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "why": "No violation shows in the data, and none was left hidden in the SCM (dataonly mode).",
+   "numeric": {
+    "estimate": 71.95510721885903,
+    "se": 2.621919256771032,
+    "error": -0.04489278114095718,
+    "z": 0.017122106649555605,
+    "miss_ratio": 0.005707368883185201
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs a recorded exposure to other trainees' treatment."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs a separate target population."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs an experimental sample with a short-term surrogate and a second sample with the long-term outcome."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs a mediator that carries the effect."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs two proxies of the hidden confounder."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs an instrument for a binary treatment."
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs an instrument for a binary treatment."
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs a continuous instrument for a binary treatment."
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs an encouragement with one-sided take-up."
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "target",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "numeric": {
+    "estimate": 70.77280502674698,
+    "se": 1.8293755036701194,
+    "error": -1.2271949732530008,
+    "z": 0.6708272690822549,
+    "miss_ratio": 0.223609089694085
+   }
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs an instrument for a binary treatment."
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs a score with a cutoff that shifts treatment."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs treated and untreated groups observed before and after one treatment date."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs trainees adopting treatment at different dates, with never-treated trainees."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs an untreated subgroup inside the treated group."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs groups whose treatment uptake changes over time."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "violated",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "violations": [
+    {
+     "id": "S38.1",
+     "assumption": "Some units stay untreated and doses vary among treated units",
+     "status": "Testable",
+     "mechanism": "Every trainee received a positive dose; no group stayed untreated.",
+     "scm_term": "D > 0 for all units",
+     "knobs": {
+      "d_mode": "index"
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 72.00669835023011,
+    "se": 1.782300944897865,
+    "error": 0.006698350230123218,
+    "z": 0.003758259933205089,
+    "miss_ratio": 0.0012527533110683632,
+    "flag_close": true,
+    "flag_imprecise": false
+   }
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs treated and untreated groups observed before and after one treatment date."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs one treated trainee, a donor pool and a long pre-treatment series."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs a long panel with untreated trainees."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs a treated trainee, a donor pool and a long pre-treatment series."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs a long pre-treatment time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs a treatment given at several times."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs an assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs a treatment and a mediator both assigned at random."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs separate instruments for treatment and mediator."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs a mediator and an earlier outcome measurement."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per trainee. The strategy needs a binary outcome in experimental and observational samples."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S23": 0.6708272690822549
+  },
+  "min_decoy_miss_ratio": 0.0012527533110683632,
+  "decoys_run": 2,
+  "decoys_close_to_truth": [
+   "S38"
+  ],
+  "decoys_imprecise": [],
+  "decoys_clearly_wrong": [
+   "S2"
+  ],
+  "n_violated": 2,
+  "n_absent": 34,
+  "also_holds": [
+   "S7"
+  ]
+ },
+ "seconds": 2.1
+}

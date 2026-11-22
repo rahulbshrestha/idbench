@@ -1,0 +1,95 @@
+{
+  "transformation_spec_executed":{
+    "method":"DiD",
+    "roles":{
+      "treatment":"subsidy",
+      "outcome":"mom_emp",
+      "duration":null,
+      "event":null,
+      "covariates":[
+
+      ],
+      "unit_id":"province",
+      "time_var":"year",
+      "running_var":null,
+      "instrument_var":[
+
+      ],
+      "mediator":[
+
+      ],
+      "cluster_id":"province"
+    },
+    "row_filters":[
+
+    ],
+    "column_ops":[
+
+    ],
+    "method_constructs":[
+      {
+        "method":"DiD",
+        "requested_make":[
+          "treated = 1 for provinces with any subsidy == 1, otherwise 0",
+          "post = 1 when year >= 21, otherwise 0",
+          "event_time = year - 21"
+        ],
+        "executed_columns":[
+          "treated",
+          "post",
+          "event_time"
+        ],
+        "source_columns":[
+          "province",
+          "year",
+          "subsidy"
+        ],
+        "why":"Construct canonical DiD group, post-period, and event-time indicators without altering source columns."
+      }
+    ],
+    "fe":{
+      "unit_fe":true,
+      "time_fe":true
+    },
+    "assumption_prechecks":[
+      "missing-by-role: no missing treatment, outcome, unit, or time values",
+      "panel-completeness: verify province-year coverage before estimation",
+      "pre-period-exists: years before treatment start are available",
+      "parallel-trends: assess pre-treatment outcome trends across treated and comparison provinces"
+    ],
+    "notes":"Estimate the ATT using province and year fixed effects, clustering inference by province. Preserve all original columns and perform covariate imputation only downstream if needed."
+  },
+  "input_path":"\/Users\/rshrestha\/projects\/idbench\/data\/worlds_det\/single\/s_S41_09_dataonly\/data.csv",
+  "output_path":"\/Users\/rshrestha\/projects\/idbench\/data\/worlds_det\/single\/s_S41_09_dataonly\/data_cleaned_27373.csv",
+  "rows_input":1066,
+  "rows_output":1066,
+  "columns_input":[
+    "province",
+    "year",
+    "subsidy",
+    "mom_emp"
+  ],
+  "columns_output":[
+    "province",
+    "year",
+    "subsidy",
+    "mom_emp",
+    "treated",
+    "post",
+    "event_time"
+  ],
+  "derived_columns":[
+    {
+      "name":"treated",
+      "description":"Indicator equal to 1 for provinces with any subsidy equal to 1, otherwise 0."
+    },
+    {
+      "name":"post",
+      "description":"Indicator equal to 1 when year is at least 21, otherwise 0."
+    },
+    {
+      "name":"event_time",
+      "description":"Event time calculated as year minus 21."
+    }
+  ]
+}

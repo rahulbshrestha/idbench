@@ -1,0 +1,498 @@
+{
+ "world_id": "s_S2_09_dataonly",
+ "set": "single",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "dose",
+ "domain": "lottery_winners",
+ "replicate": 9,
+ "seed": 2131164589,
+ "mode": "dataonly",
+ "tier": "standard",
+ "n_rows": 8000,
+ "story": {
+  "id": "lottery_winners",
+  "topic": "social",
+  "source": {
+   "name": "Replication Data for: The Effect of Financial Resources on Fertility: Evidence from Administrative Data on Lottery Winners",
+   "doi": "doi:10.7910/DVN/SE6KFO",
+   "url": "https://doi.org/10.7910/DVN/SE6KFO",
+   "publisher": "Journal of Labor Economics",
+   "authors": [
+    "Tsai, Yung-Yu",
+    "Han, Hsing-Wen",
+    "Lo, Kuang-Ta",
+    "Yang, Tzu-Ting"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {
+  "ant": 0.34
+ },
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S2",
+  "S7",
+  "S38"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "DOSE_RESPONSE",
+ "estimand_name": "Dose-Response Curve",
+ "targets": [
+  "S2"
+ ],
+ "question": "Comparing two points on the dose-response curve of the prize: what is the average annual earnings if the prize were set to 6.0 for every winner, minus the average if it were set to 2.0?",
+ "truth": 13.800000000000004,
+ "truth_raw": 0.9200000000000003,
+ "y_scale": 15.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 21311645890,
+   "passed": true,
+   "target": {
+    "S2": {
+     "estimate": 0.8168706200412648,
+     "se": 0.05398479576069314,
+     "z": 1.91034120821524
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "none",
+  "did": "ant"
+ },
+ "knobs": {
+  "d_mode": "random",
+  "d_x": 0.47,
+  "d_u": 0.93,
+  "d_z": 1.51,
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "b1": 1.1,
+  "b2": -0.16,
+  "bu": 0.92,
+  "tau_u": 0.0,
+  "utrend": 0.0,
+  "ant": 0.0,
+  "rho": 0.6,
+  "g_u": 0.77,
+  "d_lo": 1.0,
+  "d_hi": 3.0
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "Z = Uniform(\u22121, 1) + 0\u00b7U",
+  "D ~ Uniform{0, 1, 2, 3, 4}  (assigned at random)",
+  "Y = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 0.92\u00b7U + 1.1\u00b7D + -0.16\u00b7D\u00b2 + 0\u00b7U\u00b7D + 0\u00b7Z + \u03b5y",
+  "Ypre = X1 + 0.6\u00b7X2 + (0.92 \u2212 0)\u00b7U + 0\u00b7D + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "estimand: E[Y(D = 3)] \u2212 E[Y(D = 1)]"
+ ],
+ "columns": {
+  "X1": "age",
+  "X2": "female",
+  "X3": "income_k",
+  "Z": "tickets",
+  "D": "prize",
+  "Ypre": "earn_prev",
+  "Y": "earnings"
+ },
+ "hidden": {
+  "U": "winner's attachment to work"
+ },
+ "diagnostics": {
+  "first_stage_F (Z on D)": 1.6,
+  "share of units with zero dose": 0.196,
+  "distinct dose values": 5
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "absent",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs a binary treatment assigned at random."
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "target",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "numeric": {
+    "estimate": 12.253059300618972,
+    "se": 0.8097719364103971,
+    "error": -1.5469406993810324,
+    "z": 1.91034120821524,
+    "miss_ratio": 0.6367804027384133
+   }
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs treatment randomized at two stages."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs clusters with randomly assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "also_holds",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "why": "Randomization implies conditional exchangeability, so backdoor adjustment holds too.",
+   "numeric": {
+    "estimate": 13.487827753676422,
+    "se": 0.33509551233164514,
+    "error": -0.31217224632358154,
+    "z": 0.9315918442220844,
+    "miss_ratio": 0.3105306147406948
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs a recorded exposure to other winners' treatment."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs a separate target population."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs an experimental sample with a short-term surrogate and a second sample with the long-term outcome."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs a mediator that carries the effect."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs two proxies of the hidden confounder."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs an instrument for a binary treatment."
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs an instrument for a binary treatment."
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs a continuous instrument for a binary treatment."
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs an encouragement with one-sided take-up."
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "violated",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "violations": [
+    {
+     "id": "S23.1",
+     "assumption": "Instrument affects treatment",
+     "status": "Testable",
+     "mechanism": "`tickets` does not change `prize`: the dose was assigned at random.",
+     "scm_term": "no Z term in the dose equation",
+     "knobs": {
+      "d_z": 1.51,
+      "d_mode": "random"
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": -4.236673426760156,
+    "se": 47.619524358004185,
+    "error": -18.03667342676016,
+    "z": 0.37876634993579994,
+    "miss_ratio": 0.1262554499786,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs an instrument for a binary treatment."
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs a score with a cutoff that shifts treatment."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs treated and untreated groups observed before and after one treatment date."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs winners adopting treatment at different dates, with never-treated winners."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs an untreated subgroup inside the treated group."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs groups whose treatment uptake changes over time."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "also_holds",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "why": "No violation shows in the data, and none was left hidden in the SCM (dataonly mode).",
+   "numeric": {
+    "estimate": 13.444742556137241,
+    "se": 0.20751286083500534,
+    "error": -0.3552574438627637,
+    "z": 1.711977958538343,
+    "miss_ratio": 0.5148658606706719
+   }
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs treated and untreated groups observed before and after one treatment date."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs one treated winner, a donor pool and a long pre-treatment series."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs a long panel with untreated winners."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs a treated winner, a donor pool and a long pre-treatment series."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs a long pre-treatment time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs a treatment given at several times."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs an assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs a treatment and a mediator both assigned at random."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs separate instruments for treatment and mediator."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs a mediator and an earlier outcome measurement."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per winner. The strategy needs a binary outcome in experimental and observational samples."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S2": 1.91034120821524
+  },
+  "min_decoy_miss_ratio": 0.1262554499786,
+  "decoys_run": 1,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [
+   "S23"
+  ],
+  "decoys_clearly_wrong": [],
+  "n_violated": 1,
+  "n_absent": 34,
+  "also_holds": [
+   "S7",
+   "S38"
+  ]
+ },
+ "seconds": 1.5
+}

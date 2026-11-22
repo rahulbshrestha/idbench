@@ -1,0 +1,263 @@
+{
+  "variables": {
+    "treatment": [
+      "voc_training"
+    ],
+    "outcome": [
+      "earnings"
+    ],
+    "covariates": [
+      "age",
+      "female",
+      "parent_school",
+      "prior_wage",
+      "married",
+      "experience",
+      "region_unemp",
+      "children",
+      "months_unemp",
+      "union"
+    ],
+    "unit_id": [
+      "id"
+    ]
+  },
+  "types": {
+    "id": {
+      "roles": [
+        "unit_id"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 1500
+      }
+    },
+    "age": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 21
+      }
+    },
+    "female": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "parent_school": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 18
+      }
+    },
+    "prior_wage": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 948
+      }
+    },
+    "married": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "experience": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 38
+      }
+    },
+    "region_unemp": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 87
+      }
+    },
+    "children": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 7
+      }
+    },
+    "months_unemp": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 26
+      }
+    },
+    "union": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "math_primary": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 66
+      }
+    },
+    "lang_primary": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 63
+      }
+    },
+    "voc_training": {
+      "roles": [
+        "treatment"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "job_satisfaction": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 51
+      }
+    },
+    "earnings": {
+      "roles": [
+        "outcome"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 426
+      }
+    }
+  },
+  "design": {
+    "method": "OLS",
+    "time_variable": null,
+    "unit_variable": null
+  },
+  "missingness": {
+    "id": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "age": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "female": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "parent_school": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "prior_wage": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "married": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "experience": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "region_unemp": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "children": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "months_unemp": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "union": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "math_primary": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "lang_primary": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "voc_training": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "job_satisfaction": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "earnings": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "transformations": [],
+  "structural_prerequisites": [
+    "missing-by-role: verify treatment and outcome completeness before estimation",
+    "confounder-availability: adjust for all specified baseline confounders",
+    "post-treatment-exclusion: exclude follow-up job satisfaction from adjustment"
+  ],
+  "provenance": {
+    "source": "dataset profile, causal query, variable contract and LLM proposal",
+    "generated_spec": true,
+    "unresolved_role_ambiguities": []
+  }
+}

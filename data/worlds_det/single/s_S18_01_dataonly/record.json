@@ -1,0 +1,676 @@
+{
+ "world_id": "s_S18_01_dataonly",
+ "set": "single",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "xs",
+ "domain": "deep_canvass",
+ "replicate": 1,
+ "seed": 1490859041,
+ "mode": "dataonly",
+ "tier": "standard",
+ "n_rows": 6000,
+ "story": {
+  "id": "deep_canvass",
+  "topic": "opinion",
+  "source": {
+   "name": "Replication Data for: Durably reducing transphobia: a field experiment on door-to-door canvassing",
+   "doi": "doi:10.7910/DVN/WKR39N",
+   "url": "https://doi.org/10.7910/DVN/WKR39N",
+   "publisher": "Harvard Dataverse",
+   "authors": [
+    "Kalla, Joshua",
+    "David, Broockman"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {
+  "t_u": 1.03,
+  "tau": 0.83,
+  "l_t": 0.54,
+  "m_w": 0.69,
+  "ant": 0.62
+ },
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S18",
+  "S7",
+  "S14",
+  "S39"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "ATE",
+ "estimand_name": "Average Treatment Effect (ATE)",
+ "targets": [
+  "S18"
+ ],
+ "question": "What is the average effect of having the full canvassing conversation on feeling thermometer at 3 months across all voters?",
+ "truth": 8.512000000000002,
+ "truth_raw": 0.42560000000000014,
+ "y_scale": 20.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 14908590410,
+   "passed": true,
+   "target": {
+    "S18": {
+     "estimate": 0.9102943147768237,
+     "se": 0.2553325343870276,
+     "z": 1.8982865459759009
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "protected",
+  "rd": "nojump",
+  "did": "ant"
+ },
+ "knobs": {
+  "t_mode": "index",
+  "t0": -0.22,
+  "t_x": 0.77,
+  "t_u": 0.0,
+  "t_z": 1.19,
+  "t_e": 0.0,
+  "p": 0.5,
+  "z_kind": "binary",
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "defier": 0.0,
+  "manip": 0.0,
+  "y_e": 0.0,
+  "y_r": 0.59,
+  "tau_r": 0.0,
+  "flat_w": 0.0,
+  "trend_r": 0.0,
+  "bu": 0.86,
+  "utrend": 0.0,
+  "ant": 0.0,
+  "rho": 0.6,
+  "tau": 0.0,
+  "tau_x2": 0.0,
+  "tau_u": 0.0,
+  "tau_rank": 0.0,
+  "b_tm": 0.0,
+  "m_mode": "natural",
+  "m_t": 0.76,
+  "b_m": 0.56,
+  "m_u": 0.0,
+  "m_w": 0.0,
+  "y_w": 0.6,
+  "y_w_pre": 0.0,
+  "l_t": 0.0,
+  "l_m": 0.44,
+  "l_y": 0.55,
+  "m_z2": 0.0,
+  "y_z2": 0.0,
+  "p_a": 0.8,
+  "y_p1": 0.0,
+  "trend_a": 0.0,
+  "trend_b": 0.0,
+  "trend_ab": 0.0,
+  "g_up": 0.0,
+  "g_level": 0.0,
+  "g_trend": 0.0,
+  "sample": null,
+  "s_x": 0.0,
+  "y_binary": false,
+  "y_cut": 1.2,
+  "q": 0.75,
+  "m_ref": 1.0,
+  "cate_pop": "x2",
+  "late_pop": "z",
+  "z_natural": false,
+  "released": [
+   "L",
+   "M",
+   "Ypre",
+   "Z"
+  ],
+  "c_t": [
+   0.4,
+   -0.32
+  ],
+  "c_y": [
+   0.45,
+   0.54
+  ],
+  "n_noise": 1,
+  "collider": true,
+  "extra_roles": {
+   "C1": "rural|lives in a rural area (1 = yes)",
+   "C2": "contact_score|contact with outgroups, 1\u20135|2.5|1|1",
+   "N1": "ideology|self-placed ideology, 1\u20137|4|1.6|0",
+   "K": "followup_mood|mood at follow-up, 1\u20135|3|0.8|1"
+  },
+  "binary_extras": [
+   "C1"
+  ]
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)   [hidden] W ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "P1 = 0.8\u00b7U + N(0, 0.6\u00b2)   P2 = 0.8\u00b7U + N(0, 0.6\u00b2)",
+  "R ~ N(0,1)   E = 1{R \u2265 0}",
+  "Z ~ Bernoulli(\u03c3(0\u00b7U))   Zc = Z \u2212 0.5   s = 1",
+  "Z2 ~ Bernoulli(0.5)",
+  "T = 1{-0.22 + 0.77(0.6\u00b7X1 + X2 \u2212 0.45) + 0\u00b7U + 1.19\u00b7s\u00b7Zc + 0(E \u2212 0.5) + logistic > 0}",
+  "L = 0\u00b7T + 0.5\u00b7X1 + N(0,1)",
+  "M = 0.76\u00b7T + 0.4\u00b7X1 + 0\u00b7U + 0\u00b7W + 0.44\u00b7L + 0\u00b7Z2 + N(0,1)",
+  "Rf = R",
+  "Y0part = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 0.86\u00b7U + 0.6\u00b7W + 0.59\u00b7Rf + 0\u00b7Zc + 0\u00b7E + 0\u00b7P1 + 0\u00b7Z2 + 0.55\u00b7L + 0.56\u00b7M + \u03b5y",
+  "effect_i = 0 + 0\u00b7X2 + 0\u00b7U + 0\u00b7Rf + 0\u00b7(Y0part at T=0 \u2212 0.27)",
+  "Ycont = Y0part + T\u00b7(effect_i + 0\u00b7M)",
+  "Y = Ycont",
+  "Ypre = X1 + 0.6\u00b7X2 + (0.86 \u2212 0)\u00b7U + 0\u00b7W + (0.59 \u2212 0)\u00b7Rf + 0\u00b7T + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "recorded confounders C1 ~ N(0,1), C2 ~ N(0,1) (0/1 if a yes/no column)",
+  "T index += 0.4\u00b7C1 + -0.32\u00b7C2",
+  "Y0part and Ypre += 0.45\u00b7C1 + 0.54\u00b7C2",
+  "irrelevant covariates N1 ~ N(0,1) (affect nothing)",
+  "K = 0.6\u00b7T + 0.5\u00b7standardized(Ycont) + N(0, 0.8\u00b2)  (follow-up measure: a bad control)"
+ ],
+ "columns": {
+  "X1": "age",
+  "X2": "woman",
+  "X3": "religiosity",
+  "C1": "rural",
+  "C2": "contact_score",
+  "N1": "ideology",
+  "Z": "assigned",
+  "T": "conversation",
+  "L": "recall",
+  "M": "perspective",
+  "Ypre": "therm_base",
+  "K": "followup_mood",
+  "Y": "therm"
+ },
+ "hidden": {
+  "U": "voter's openness",
+  "W": "voter's prior contact with transgender people"
+ },
+ "diagnostics": {
+  "first_stage_F (Z on T)": 496.4,
+  "P(T=1 | Z off)": 0.35,
+  "P(T=1 | Z on)": 0.626,
+  "effect of T on M (difference in means)": 0.984,
+  "baseline outcome gap, treated minus untreated": 0.407
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "violations": [
+    {
+     "id": "S1.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "Treatment was not randomized: `conversation` was chosen by the people involved; it depends on `age`, `woman`, `rural`, `contact_score` and `assigned`.",
+     "scm_term": "T = 1{t0 + t_x(0.6\u00b7X1 + X2) + t_u\u00b7U + t_z\u00b7Z + t_e\u00b7E + logistic > 0}",
+     "knobs": {
+      "t_mode": "index",
+      "t_u": 0.0
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 21.180943605515367,
+    "se": 1.2920040242349815,
+    "error": 12.668943605515363,
+    "z": 9.805653363205947,
+    "miss_ratio": 3.2685511210686493,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "The treatment is binary; there is no multi-level dose."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no second treatment stage."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units are sampled independently; there are no clusters with assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "also_holds",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "why": "No violation shows in the data, and none was left hidden in the SCM (dataonly mode).",
+   "numeric": {
+    "estimate": 7.588507573585366,
+    "se": 0.8555792249855021,
+    "error": -0.9234924264146371,
+    "z": 1.0793768705993134,
+    "miss_ratio": 0.3597922901997711
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units are sampled independently; no network or cluster exposure is recorded."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "All voters come from one population; there is no separate target population to carry an effect to."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`therm` is recorded for the same voters as `conversation`; there is no experimental sample with only short-term outcomes."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "also_holds",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "why": "No violation shows in the data, and none was left hidden in the SCM (dataonly mode).",
+   "numeric": {
+    "estimate": 7.713740915422037,
+    "se": 0.4211341527211422,
+    "error": -0.7982590845779658,
+    "z": 1.8954983332984163,
+    "miss_ratio": 0.6318327777661387
+   }
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "No pair of proxy measurements of an unrecorded factor is recorded."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "Identifies a different estimand (LATE), not the one asked for.",
+   "numeric": {
+    "estimate": 18.205886295536473,
+    "se": 5.106650687740552,
+    "error": 9.69388629553647,
+    "z": 1.8982865459759009,
+    "miss_ratio": 0.632762181991967
+   }
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "target",
+   "links": {
+    "ATE": "added"
+   },
+   "numeric": {
+    "estimate": 18.205886295536473,
+    "se": 5.106650687740552,
+    "error": 9.69388629553647,
+    "z": 1.8982865459759009,
+    "miss_ratio": 0.632762181991967
+   }
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "violated",
+   "links": {
+    "ATE": "added"
+   },
+   "violations": [
+    {
+     "id": "S19.2",
+     "assumption": "Treatment probability reaches 0 and 1 across instrument values",
+     "status": "Testable",
+     "mechanism": "At every value of `assigned` some voters take `conversation` and some do not; the treatment probability never reaches 0 or 1.",
+     "scm_term": "0 < P(T=1 | Z=z) < 1 for all z",
+     "knobs": {
+      "z_kind": "binary",
+      "t_z": 1.19
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 18.205886295536473,
+    "se": 5.106650687740552,
+    "error": 9.69388629553647,
+    "z": 1.8982865459759009,
+    "miss_ratio": 0.632762181991967,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 18.205886295536473,
+    "se": 5.106650687740552,
+    "error": 9.69388629553647,
+    "z": 1.8982865459759009,
+    "miss_ratio": 0.632762181991967
+   }
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose and no continuous instrument for it."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "Identifies a different estimand (QTE), not the one asked for.",
+   "numeric": {
+    "estimate": 28.825434954518563,
+    "se": 6.745062875982104,
+    "error": 20.313434954518563,
+    "z": 3.0116005333102036,
+    "miss_ratio": 1.0038668444367345
+   }
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 7.500585324541573,
+    "se": 0.6266155115647986,
+    "error": -1.0114146754584297,
+    "z": 1.6140913475517098,
+    "miss_ratio": 0.5380304491839033
+   }
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "There are two outcome measurements per voter and one adoption date; adoption is not staggered."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment does not follow a group-by-subgroup rule; there is no untreated subgroup inside the treated group to difference against."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment status is recorded once; there is no change in uptake over time between groups."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose to compare across groups over time."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "also_holds",
+   "links": {
+    "ATE": "added"
+   },
+   "why": "No violation shows in the data, and none was left hidden in the SCM (dataonly mode).",
+   "numeric": {
+    "estimate": 7.500585324541573,
+    "se": 0.6266155115647986,
+    "error": -1.0114146754584297,
+    "z": 1.6140913475517098,
+    "miss_ratio": 0.5380304491839033
+   }
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are voter-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are voter-level with one earlier outcome; a latent factor model cannot be estimated."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are voter-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "There is one earlier outcome measurement, not a time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no time-varying treatment."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "There is no assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "Identifies a different estimand (CDE), not the one asked for.",
+   "numeric": {
+    "estimate": -2.521106099628741,
+    "se": 1.3339715042076294,
+    "error": -11.033106099628744,
+    "z": 8.270870903035023,
+    "miss_ratio": 2.756956967678341
+   }
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "Identifies a different estimand (CDE), not the one asked for.",
+   "numeric": {
+    "estimate": -0.4418129036229175,
+    "se": 1.0307909684555918,
+    "error": -8.953812903622921,
+    "z": 8.686351721763913,
+    "miss_ratio": 2.895450573921304
+   }
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "Identifies a different estimand (NDE, NIE), not the one asked for.",
+   "numeric": {
+    "estimate": -0.031920955017902396,
+    "se": 0.9385716821850403,
+    "error": -8.543920955017905,
+    "z": 9.10310966886114,
+    "miss_ratio": 3.0343698896203803
+   }
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No separate instrument for a mediator is recorded."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "Identifies a different estimand (NDE, NIE), not the one asked for.",
+   "numeric": {
+    "estimate": -0.3236218696378476,
+    "se": 0.6086666300213355,
+    "error": -8.835621869637851,
+    "z": 14.516356629125761,
+    "miss_ratio": 4.83878554304192
+   }
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "There is one sample and a continuous outcome; the probability of necessity needs a binary outcome with experimental and observational data."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S18": 1.8982865459759009
+  },
+  "min_decoy_miss_ratio": 0.632762181991967,
+  "decoys_run": 2,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [
+   "S19"
+  ],
+  "decoys_clearly_wrong": [
+   "S1"
+  ],
+  "n_violated": 2,
+  "n_absent": 32,
+  "also_holds": [
+   "S7",
+   "S14",
+   "S39"
+  ]
+ },
+ "seconds": 12.6
+}

@@ -1,0 +1,687 @@
+{
+ "world_id": "hs_S56_03_full",
+ "set": "single",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "xs",
+ "domain": "knowledge_power",
+ "replicate": 3,
+ "seed": 3340627077,
+ "mode": "full",
+ "tier": "hard",
+ "n_rows": 1500,
+ "story": {
+  "id": "knowledge_power",
+  "topic": "environment",
+  "source": {
+   "name": "Replication data for: Knowledge Is (Less) Power: Experimental Evidence from Residential Energy Use",
+   "doi": "doi:10.3886/E112760V1",
+   "url": "https://doi.org/10.3886/E112760V1",
+   "publisher": "ICPSR Harvested Dataverse",
+   "authors": [
+    "Jessoe, Katrina",
+    "Rapson, David"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S56"
+ ],
+ "holds_other_estimand": [
+  "S1",
+  "S7"
+ ],
+ "estimand": "NIE",
+ "estimand_name": "Natural Indirect Effect (NIE)",
+ "targets": [
+  "S56"
+ ],
+ "question": "What is the average effect on monthly kWh of changing energy-awareness score from its value without the treatment (installing the in-home display) to its value with it, for households who receive the treatment?",
+ "truth": 74.825,
+ "truth_raw": 0.2993,
+ "y_scale": 250.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 33406270770,
+   "passed": true,
+   "target": {
+    "S56": {
+     "estimate": 0.2577863069456185,
+     "se": 0.02711336163118688,
+     "z": 1.531115677173383
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "none",
+  "rd": "none",
+  "did": "protected"
+ },
+ "knobs": {
+  "t_mode": "random",
+  "t0": -0.22,
+  "t_x": 0.93,
+  "t_u": 0.365,
+  "t_z": 1.43,
+  "t_e": 0.0,
+  "p": 0.5,
+  "z_kind": "binary",
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "defier": 0.0,
+  "manip": 0.0,
+  "y_e": 0.0,
+  "y_r": 0.47,
+  "tau_r": 0.0,
+  "flat_w": 0.0,
+  "trend_r": 0.0,
+  "bu": 1.09,
+  "utrend": 0.0,
+  "ant": 0.0,
+  "rho": 0.6,
+  "tau": 0.9,
+  "tau_x2": 0.64,
+  "tau_u": 0.54,
+  "tau_rank": 0.0,
+  "b_tm": 0.0,
+  "m_mode": "natural",
+  "m_t": 0.73,
+  "b_m": 0.41,
+  "m_u": 0.0,
+  "m_w": 0.415,
+  "y_w": 0.62,
+  "y_w_pre": 0.62,
+  "l_t": 0.0,
+  "l_m": 0.52,
+  "l_y": 0.42,
+  "m_z2": 0.0,
+  "y_z2": 0.0,
+  "p_a": 0.8,
+  "y_p1": 0.0,
+  "trend_a": 0.0,
+  "trend_b": 0.0,
+  "trend_ab": 0.0,
+  "g_up": 0.0,
+  "g_level": 0.0,
+  "g_trend": 0.0,
+  "sample": null,
+  "s_x": 0.0,
+  "y_binary": false,
+  "y_cut": 1.2,
+  "q": 0.75,
+  "m_ref": 1.0,
+  "cate_pop": "x2",
+  "late_pop": "z",
+  "hard": true,
+  "nl_t": 0.49,
+  "nl_y": 0.75,
+  "z_natural": false,
+  "released": [
+   "L",
+   "M",
+   "Ypre",
+   "Z",
+   "Z2"
+  ],
+  "c_t": [
+   0.48
+  ],
+  "c_y": [
+   0.58
+  ],
+  "n_noise": 1,
+  "collider": true,
+  "extra_roles": {
+   "C1": "heating_degree|heating degree days, hundreds|40|8|0",
+   "N1": "income_k|household income, $1000s|55|20|0",
+   "K": "survey_concern|environmental concern at follow-up, 1\u20135|3.2|0.9|1"
+  },
+  "binary_extras": []
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)   [hidden] W ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "P1 = 0.8\u00b7U + N(0, 0.6\u00b2)   P2 = 0.8\u00b7U + N(0, 0.6\u00b2)",
+  "R ~ N(0,1)   E = 1{R \u2265 0}",
+  "Z ~ Bernoulli(\u03c3(0\u00b7U))   Zc = Z \u2212 0.5   s = 1",
+  "Z2 ~ Bernoulli(0.5)",
+  "T ~ Bernoulli(0.5)",
+  "L = 0\u00b7T + 0.5\u00b7X1 + N(0,1)",
+  "M = 0.73\u00b7T + 0.4\u00b7X1 + 0\u00b7U + 0.415\u00b7W + 0.52\u00b7L + 0\u00b7Z2 + N(0,1)",
+  "Rf = R",
+  "Y0part = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 1.09\u00b7U + 0.62\u00b7W + 0.47\u00b7Rf + 0\u00b7Zc + 0\u00b7E + 0\u00b7P1 + 0\u00b7Z2 + 0.42\u00b7L + 0.41\u00b7M + \u03b5y",
+  "effect_i = 0.9 + 0.64\u00b7X2 + 0.54\u00b7U + 0\u00b7Rf + 0\u00b7(Y0part at T=0 \u2212 0.27)",
+  "Ycont = Y0part + T\u00b7(effect_i + 0\u00b7M)",
+  "Y = Ycont",
+  "Ypre = X1 + 0.6\u00b7X2 + (1.09 \u2212 0)\u00b7U + 0.62\u00b7W + (0.47 \u2212 0)\u00b7Rf + 0\u00b7T + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "recorded confounders C1 ~ N(0,1) (0/1 if a yes/no column)",
+  "T index += 0.48\u00b7C1",
+  "Y0part and Ypre += 0.58\u00b7C1",
+  "irrelevant covariates N1 ~ N(0,1) (affect nothing)",
+  "K = 0.6\u00b7T + 0.5\u00b7standardized(Ycont) + N(0, 0.8\u00b2)  (follow-up measure: a bad control)",
+  "hard tier: T index += 0.49\u00b7(X1\u00b2 \u2212 1);  Y0part and Ypre += 0.75\u00b7(X1\u00b2 \u2212 1) + 0.75\u00b7X3\u00b7(X2 \u2212 0.45)"
+ ],
+ "columns": {
+  "X1": "hh_size",
+  "X2": "owner",
+  "X3": "sqft_k",
+  "C1": "heating_degree",
+  "N1": "income_k",
+  "Z": "display_offer",
+  "Z2": "price_alert",
+  "T": "installed",
+  "L": "alerts_read",
+  "M": "awareness",
+  "Ypre": "kwh_prev",
+  "K": "survey_concern",
+  "Y": "kwh"
+ },
+ "hidden": {
+  "U": "household's energy habits",
+  "W": "household's interest in technology"
+ },
+ "diagnostics": {
+  "first_stage_F (Z on T)": 1.3,
+  "P(T=1 | Z off)": 0.531,
+  "P(T=1 | Z on)": 0.501,
+  "effect of T on M (difference in means)": 0.69,
+  "baseline outcome gap, treated minus untreated": 0.023,
+  "first_stage_F (Z2 on M)": 0.5
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "also_holds",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "why": "Treatment is randomized; this identifies the total effect only.",
+   "numeric": {
+    "estimate": 383.0041794504564,
+    "se": 39.76157205036718,
+    "error": 308.1791794504564,
+    "z": 7.7506789485102985,
+    "miss_ratio": 2.583559649503433
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "The treatment is binary; there is no multi-level dose."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no second treatment stage."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units are sampled independently; there are no clusters with assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "also_holds",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "why": "Randomization implies conditional exchangeability, so backdoor adjustment (with any baseline set) holds too.",
+   "numeric": {
+    "estimate": 368.2130037909039,
+    "se": 26.286596880240108,
+    "error": 293.3880037909039,
+    "z": 11.161125387495348,
+    "miss_ratio": 3.720375129165116
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units are sampled independently; no network or cluster exposure is recorded."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "All households come from one population; there is no separate target population to carry an effect to."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`kwh` is recorded for the same households as `installed`; there is no experimental sample with only short-term outcomes."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATE, ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 103.05473839212769,
+    "se": 11.41793104994658,
+    "error": 28.229738392127683,
+    "z": 2.4724039993445013,
+    "miss_ratio": 0.8241346664481671
+   }
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "No pair of proxy measurements of an unrecorded factor is recorded."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "Identifies a different estimand (LATE), not the one asked for.",
+   "numeric": {
+    "estimate": -219.2660667471128,
+    "se": 6353.493538928033,
+    "error": -294.09106674711285,
+    "z": 0.04628808779692757,
+    "miss_ratio": 0.015429362598975857
+   }
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": -219.2660667471128,
+    "se": 6353.493538928033,
+    "error": -294.09106674711285,
+    "z": 0.04628808779692757,
+    "miss_ratio": 0.015429362598975857
+   }
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": -219.2660667471128,
+    "se": 6353.493538928033,
+    "error": -294.09106674711285,
+    "z": 0.04628808779692757,
+    "miss_ratio": 0.015429362598975857
+   }
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for.",
+   "numeric": {
+    "estimate": -219.2660667471128,
+    "se": 6353.493538928033,
+    "error": -294.09106674711285,
+    "z": 0.04628808779692757,
+    "miss_ratio": 0.015429362598975857
+   }
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose and no continuous instrument for it."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "Identifies a different estimand (QTE), not the one asked for.",
+   "numeric": {
+    "estimate": 1152.5983554305458,
+    "se": 982.4510253600284,
+    "error": 1077.7733554305457,
+    "z": 1.0970250196803302,
+    "miss_ratio": 0.36567500656011004
+   }
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 365.6174350670643,
+    "se": 15.56965905765923,
+    "error": 290.79243506706433,
+    "z": 18.676865947428304,
+    "miss_ratio": 6.225621982476102
+   }
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "There are two outcome measurements per household and one adoption date; adoption is not staggered."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment does not follow a group-by-subgroup rule; there is no untreated subgroup inside the treated group to difference against."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment status is recorded once; there is no change in uptake over time between groups."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose to compare across groups over time."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": 365.6174350670643,
+    "se": 15.56965905765923,
+    "error": 290.79243506706433,
+    "z": 18.676865947428304,
+    "miss_ratio": 6.225621982476102
+   }
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are household-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are household-level with one earlier outcome; a latent factor model cannot be estimated."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are household-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "There is one earlier outcome measurement, not a time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no time-varying treatment."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "There is no assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "Identifies a different estimand (CDE), not the one asked for.",
+   "numeric": {
+    "estimate": 182.96539920511202,
+    "se": 38.13341572583684,
+    "error": 108.140399205112,
+    "z": 2.83584350226048,
+    "miss_ratio": 0.94528116742016
+   }
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "Identifies a different estimand (CDE), not the one asked for.",
+   "numeric": {
+    "estimate": 259.70499449219926,
+    "se": 27.330329370610098,
+    "error": 184.87999449219924,
+    "z": 6.764645679353265,
+    "miss_ratio": 2.254881893117755
+   }
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "violated",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "violations": [
+    {
+     "id": "S51.3",
+     "assumption": "Mediator is unconfounded given treatment and X",
+     "status": "Untestable",
+     "mechanism": "The household's interest in technology, which was not recorded, moves both `awareness` and `kwh`.",
+     "scm_term": "M += 0.415\u00b7W ;  Y += 0.62\u00b7W",
+     "knobs": {
+      "m_w": 0.415,
+      "y_w": 0.62
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 98.06858601605697,
+    "se": 13.590616616902514,
+    "error": 23.243586016056973,
+    "z": 1.7102672138620376,
+    "miss_ratio": 0.5700890712873459,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "violated",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "violations": [
+    {
+     "id": "S55.1",
+     "assumption": "Instrument affects treatment",
+     "status": "Testable",
+     "mechanism": "`display_offer` does not change who gets `installed`: treatment was assigned at random.",
+     "scm_term": "no Z term in the treatment equation",
+     "knobs": {
+      "t_mode": "random",
+      "t_z": 1.43
+     },
+     "shows_in": "data"
+    },
+    {
+     "id": "S55.2",
+     "assumption": "A second instrument affects the mediator",
+     "status": "Testable",
+     "mechanism": "`price_alert` does not move `awareness`.",
+     "scm_term": "no Z2 term in the mediator equation",
+     "knobs": {
+      "m_z2": 0.0
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 861.5783584977689,
+    "se": 15928.893221625667,
+    "error": 786.753358497769,
+    "z": 0.04939158970754119,
+    "miss_ratio": 0.016463863235847066,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "target",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "numeric": {
+    "estimate": 64.44657673640462,
+    "se": 6.77834040779672,
+    "error": -10.37842326359538,
+    "z": 1.531115677173383,
+    "miss_ratio": 0.5103718923911277
+   }
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "There is one sample and a continuous outcome; the probability of necessity needs a binary outcome with experimental and observational data."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S56": 1.531115677173383
+  },
+  "min_decoy_miss_ratio": 0.016463863235847066,
+  "decoys_run": 2,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [
+   "S51",
+   "S55"
+  ],
+  "decoys_clearly_wrong": [],
+  "n_violated": 2,
+  "n_absent": 33,
+  "also_holds": [
+   "S1",
+   "S7"
+  ]
+ },
+ "seconds": 8.9
+}

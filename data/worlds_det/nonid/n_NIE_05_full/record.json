@@ -1,0 +1,693 @@
+{
+ "world_id": "n_NIE_05_full",
+ "set": "nonid",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "xs",
+ "domain": "altruism",
+ "replicate": 5,
+ "seed": 1471190728,
+ "mode": "full",
+ "tier": "standard",
+ "n_rows": 6000,
+ "story": {
+  "id": "altruism",
+  "topic": "behavior",
+  "source": {
+   "name": "Replication Data for: \"Testing for Altruism and Social Pressure in Charitable Giving\"",
+   "doi": "doi:10.7910/DVN/QNVCAY",
+   "url": "https://doi.org/10.7910/DVN/QNVCAY",
+   "publisher": "The Abdul Latif Jameel Poverty Action Lab Dataverse",
+   "authors": [
+    "DellaVigna, Stefano",
+    "List, John",
+    "Malmendier, Ulrike"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": false,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [],
+ "holds_other_estimand": [],
+ "estimand": "NIE",
+ "estimand_name": "Natural Indirect Effect (NIE)",
+ "targets": [],
+ "question": "What is the average effect on dollars given of changing minutes at the door from its value without the treatment (a flyer announcing the visit) to its value with it, for households who receive the treatment?",
+ "truth": 1.830528,
+ "truth_raw": 0.457632,
+ "y_scale": 4.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 14711907280,
+   "passed": true,
+   "target": {}
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "weak",
+  "rd": "manip",
+  "did": "trend"
+ },
+ "knobs": {
+  "t_mode": "index",
+  "t0": -0.16,
+  "t_x": 0.75,
+  "t_u": 1.04,
+  "t_z": 0.0,
+  "t_e": 0.0,
+  "p": 0.5,
+  "z_kind": "binary",
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "defier": 0.0,
+  "manip": 0.0,
+  "y_e": 0.0,
+  "y_r": 0.41,
+  "tau_r": 0.0,
+  "flat_w": 0.0,
+  "trend_r": 0.0,
+  "bu": 0.85,
+  "utrend": 0.49,
+  "ant": 0.0,
+  "rho": 0.6,
+  "tau": 0.98,
+  "tau_x2": 0.54,
+  "tau_u": 0.55,
+  "tau_rank": 0.0,
+  "b_tm": 0.0,
+  "m_mode": "natural",
+  "m_t": 0.86,
+  "b_m": 0.42,
+  "m_u": 0.0,
+  "m_w": 0.61,
+  "y_w": 0.75,
+  "y_w_pre": 0.0,
+  "l_t": 0.56,
+  "l_m": 0.41,
+  "l_y": 0.55,
+  "m_z2": 0.0,
+  "y_z2": 0.0,
+  "p_a": 0.8,
+  "y_p1": 0.0,
+  "trend_a": 0.0,
+  "trend_b": 0.0,
+  "trend_ab": 0.0,
+  "g_up": 0.0,
+  "g_level": 0.0,
+  "g_trend": 0.0,
+  "sample": null,
+  "s_x": 0.0,
+  "y_binary": false,
+  "y_cut": 1.2,
+  "q": 0.75,
+  "m_ref": 1.0,
+  "cate_pop": "x2",
+  "late_pop": "z",
+  "z_natural": false,
+  "released": [
+   "L",
+   "M",
+   "Ypre"
+  ],
+  "c_t": [
+   0.37,
+   -0.39,
+   0.39,
+   -0.36
+  ],
+  "c_y": [
+   0.6,
+   0.43,
+   0.58,
+   0.54
+  ],
+  "n_noise": 3,
+  "collider": true,
+  "extra_roles": {
+   "C1": "credit_score|credit score|680|60|0",
+   "C2": "age_band|age band, 1\u20136|3|1.4|0",
+   "C3": "tenure_months|months as a customer|30|18|0",
+   "C4": "urban|lives in a city (1 = yes)",
+   "N1": "email_opens|share of emails opened before baseline, %|25|12|0",
+   "N2": "app_user|uses the mobile app (1 = yes)",
+   "N3": "past_purchases|purchases in the prior year|12|6|0",
+   "K": "complaints|complaints after baseline|0.5|0.6|0"
+  },
+  "binary_extras": [
+   "C4",
+   "N2"
+  ]
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)   [hidden] W ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "P1 = 0.8\u00b7U + N(0, 0.6\u00b2)   P2 = 0.8\u00b7U + N(0, 0.6\u00b2)",
+  "R ~ N(0,1)   E = 1{R \u2265 0}",
+  "Z ~ Bernoulli(\u03c3(0\u00b7U))   Zc = Z \u2212 0.5   s = 1",
+  "Z2 ~ Bernoulli(0.5)",
+  "T = 1{-0.16 + 0.75(0.6\u00b7X1 + X2 \u2212 0.45) + 1.04\u00b7U + 0\u00b7s\u00b7Zc + 0(E \u2212 0.5) + logistic > 0}",
+  "L = 0.56\u00b7T + 0.5\u00b7X1 + N(0,1)",
+  "M = 0.86\u00b7T + 0.4\u00b7X1 + 0\u00b7U + 0.61\u00b7W + 0.41\u00b7L + 0\u00b7Z2 + N(0,1)",
+  "Rf = R",
+  "Y0part = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 0.85\u00b7U + 0.75\u00b7W + 0.41\u00b7Rf + 0\u00b7Zc + 0\u00b7E + 0\u00b7P1 + 0\u00b7Z2 + 0.55\u00b7L + 0.42\u00b7M + \u03b5y",
+  "effect_i = 0.98 + 0.54\u00b7X2 + 0.55\u00b7U + 0\u00b7Rf + 0\u00b7(Y0part at T=0 \u2212 0.27)",
+  "Ycont = Y0part + T\u00b7(effect_i + 0\u00b7M)",
+  "Y = Ycont",
+  "Ypre = X1 + 0.6\u00b7X2 + (0.85 \u2212 0.49)\u00b7U + 0\u00b7W + (0.41 \u2212 0)\u00b7Rf + 0\u00b7T + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "recorded confounders C1 ~ N(0,1), C2 ~ N(0,1), C3 ~ N(0,1), C4 ~ N(0,1) (0/1 if a yes/no column)",
+  "T index += 0.37\u00b7C1 + -0.39\u00b7C2 + 0.39\u00b7C3 + -0.36\u00b7C4",
+  "Y0part and Ypre += 0.6\u00b7C1 + 0.43\u00b7C2 + 0.58\u00b7C3 + 0.54\u00b7C4",
+  "irrelevant covariates N1 ~ N(0,1), N2 ~ N(0,1), N3 ~ N(0,1) (affect nothing)",
+  "K = 0.6\u00b7T + 0.5\u00b7standardized(Ycont) + N(0, 0.8\u00b2)  (follow-up measure: a bad control)"
+ ],
+ "columns": {
+  "X1": "income_k",
+  "X2": "owner",
+  "X3": "past_gifts",
+  "C1": "credit_score",
+  "C2": "age_band",
+  "C3": "tenure_months",
+  "C4": "urban",
+  "N1": "email_opens",
+  "N2": "app_user",
+  "N3": "past_purchases",
+  "T": "flyer",
+  "L": "talked",
+  "M": "opened",
+  "Ypre": "giving_prev",
+  "K": "complaints",
+  "Y": "giving"
+ },
+ "hidden": {
+  "U": "household's altruism",
+  "W": "household's sense of social pressure"
+ },
+ "diagnostics": {
+  "effect of T on M (difference in means)": 1.345,
+  "baseline outcome gap, treated minus untreated": 0.948
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "violations": [
+    {
+     "id": "S1.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "Treatment was not randomized: `flyer` was chosen by the people involved; it depends on `income_k`, `owner`, `credit_score`, `age_band`, `tenure_months` and `urban`, and on the household's altruism.",
+     "scm_term": "T = 1{t0 + t_x(0.6\u00b7X1 + X2) + t_u\u00b7U + t_z\u00b7Z + t_e\u00b7E + logistic > 0}",
+     "knobs": {
+      "t_mode": "index",
+      "t_u": 1.04
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 15.027547069506179,
+    "se": 0.2970637973241607,
+    "error": 13.19701906950618,
+    "z": 44.42486492255192,
+    "miss_ratio": 14.808288307517307,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "The treatment is binary; there is no multi-level dose."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no second treatment stage."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units are sampled independently; there are no clusters with assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "violations": [
+    {
+     "id": "S7.2",
+     "assumption": "No unmeasured confounding given X",
+     "status": "Untestable",
+     "mechanism": "The household's altruism, which was not recorded, raises both the chance of `flyer` and `giving`; {P1} and {P2} measure it only with error.",
+     "scm_term": "T index += 1.04\u00b7U ;  Y += 0.85\u00b7U",
+     "knobs": {
+      "t_u": 1.04,
+      "bu": 0.85
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 12.13615492401605,
+    "se": 0.22638024656056774,
+    "error": 10.305626924016051,
+    "z": 45.52352548683524,
+    "miss_ratio": 15.174508495611748,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units are sampled independently; no network or cluster exposure is recorded."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "All households come from one population; there is no separate target population to carry an effect to."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`giving` is recorded for the same households as `flyer`; there is no experimental sample with only short-term outcomes."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATE, ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 3.8690050015037674,
+    "se": 0.13139598078196674,
+    "error": 2.038477001503767,
+    "z": 15.51399814037185,
+    "miss_ratio": 5.171332713457283
+   }
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "No pair of proxy measurements of an unrecorded factor is recorded."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "No instrument is recorded: no variable shifts `flyer` from outside the household's own choice."
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `flyer` from outside the household's own choice."
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `flyer` from outside the household's own choice."
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `flyer` from outside the household's own choice."
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose and no continuous instrument for it."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `flyer` from outside the household's own choice."
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 10.66272034760724,
+    "se": 0.22673196193666462,
+    "error": 8.83219234760724,
+    "z": 38.95433300257168,
+    "miss_ratio": 12.984777667523892
+   }
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "There are two outcome measurements per household and one adoption date; adoption is not staggered."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment does not follow a group-by-subgroup rule; there is no untreated subgroup inside the treated group to difference against."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment status is recorded once; there is no change in uptake over time between groups."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose to compare across groups over time."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": 10.66272034760724,
+    "se": 0.22673196193666462,
+    "error": 8.83219234760724,
+    "z": 38.95433300257168,
+    "miss_ratio": 12.984777667523892
+   }
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are household-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are household-level with one earlier outcome; a latent factor model cannot be estimated."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are household-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "There is one earlier outcome measurement, not a time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no time-varying treatment."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "There is no assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "Identifies a different estimand (CDE), not the one asked for.",
+   "numeric": {
+    "estimate": 8.828482491838823,
+    "se": 0.262904602725663,
+    "error": 6.997954491838823,
+    "z": 26.617847003390363,
+    "miss_ratio": 8.872615667796786
+   }
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "Identifies a different estimand (CDE), not the one asked for.",
+   "numeric": {
+    "estimate": 8.632013877690774,
+    "se": 0.21642518604543798,
+    "error": 6.801485877690774,
+    "z": 31.426498930040506,
+    "miss_ratio": 10.475499643346836
+   }
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "violated",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "violations": [
+    {
+     "id": "S51.2",
+     "assumption": "Treatment is unconfounded given X",
+     "status": "Untestable",
+     "mechanism": "The household's altruism, which was not recorded, raises both the chance of `flyer` and `giving`; {P1} and {P2} measure it only with error.",
+     "scm_term": "T index += 1.04\u00b7U ;  Y += 0.85\u00b7U",
+     "knobs": {
+      "t_u": 1.04,
+      "bu": 0.85
+     },
+     "shows_in": "description"
+    },
+    {
+     "id": "S51.3",
+     "assumption": "Mediator is unconfounded given treatment and X",
+     "status": "Untestable",
+     "mechanism": "The household's sense of social pressure, which was not recorded, moves both `opened` and `giving`.",
+     "scm_term": "M += 0.61\u00b7W ;  Y += 0.75\u00b7W",
+     "knobs": {
+      "m_w": 0.61,
+      "y_w": 0.75
+     },
+     "shows_in": "description"
+    },
+    {
+     "id": "S51.5",
+     "assumption": "No mediator-outcome confounder is affected by treatment",
+     "status": "Untestable",
+     "mechanism": "`talked` is changed by `flyer` and then affects both `opened` and `giving`: a mediator-outcome confounder that treatment itself moves.",
+     "scm_term": "L = 0.56\u00b7T + \u2026 ;  M += 0.41\u00b7L ;  Y += 0.55\u00b7L",
+     "knobs": {
+      "l_t": 0.56,
+      "l_m": 0.41,
+      "l_y": 0.55
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 2.7418365514534755,
+    "se": 0.14660622413435045,
+    "error": 0.9113085514534756,
+    "z": 6.216029072669857,
+    "miss_ratio": 2.072009690889952,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `flyer` from outside the household's own choice."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "violated",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "violations": [
+    {
+     "id": "S56.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "Treatment was not randomized: `flyer` was chosen by the people involved; it depends on `income_k`, `owner`, `credit_score`, `age_band`, `tenure_months` and `urban`, and on the household's altruism.",
+     "scm_term": "",
+     "knobs": {
+      "t_mode": "index"
+     },
+     "shows_in": "description"
+    },
+    {
+     "id": "S56.4",
+     "assumption": "Without treatment, outcome trends would be parallel across groups defined by how the mediator responds",
+     "status": "Untestable",
+     "mechanism": "The household's sense of social pressure, which was not recorded, drives how `opened` responds and matters for `giving` but not equally for `giving_prev`: outcome trends differ across mediator groups.",
+     "scm_term": "Y += 0.75\u00b7W ;  Ypre += 0.0\u00b7W",
+     "knobs": {
+      "y_w": 0.75,
+      "y_w_pre": 0.0
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 3.8806028794473137,
+    "se": 0.12505052514801113,
+    "error": 2.0500748794473136,
+    "z": 16.3939725724528,
+    "miss_ratio": 5.464657524150933,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "There is one sample and a continuous outcome; the probability of necessity needs a binary outcome with experimental and observational data."
+  }
+ },
+ "scores": {
+  "target_z": {},
+  "min_decoy_miss_ratio": 2.072009690889952,
+  "decoys_run": 4,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [],
+  "decoys_clearly_wrong": [
+   "S1",
+   "S7",
+   "S51",
+   "S56"
+  ],
+  "n_violated": 4,
+  "n_absent": 34,
+  "also_holds": []
+ },
+ "seconds": 9.8
+}

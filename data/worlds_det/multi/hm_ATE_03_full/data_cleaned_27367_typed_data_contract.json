@@ -1,0 +1,222 @@
+{
+  "variables": {
+    "treatment": [
+      "uses_spring"
+    ],
+    "outcome": [
+      "diarrhea_days"
+    ],
+    "instrument": [
+      "area_protected"
+    ],
+    "covariates": [
+      "hh_size",
+      "female_head",
+      "ecoli_base",
+      "insured_before",
+      "diarrhea_base"
+    ],
+    "unit_id": [
+      "id"
+    ],
+    "instrument_var": [
+      "area_protected"
+    ]
+  },
+  "types": {
+    "id": {
+      "roles": [
+        "unit_id"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 1500
+      }
+    },
+    "hh_size": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 14
+      }
+    },
+    "female_head": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "ecoli_base": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 356
+      }
+    },
+    "insured_before": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "sbp": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 80
+      }
+    },
+    "hygiene_v1": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 86
+      }
+    },
+    "hygiene_v2": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 89
+      }
+    },
+    "area_protected": {
+      "roles": [
+        "instrument",
+        "instrument_var"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "uses_spring": {
+      "roles": [
+        "treatment"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "diarrhea_base": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 193
+      }
+    },
+    "satisfaction": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 88
+      }
+    },
+    "diarrhea_days": {
+      "roles": [
+        "outcome"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 240
+      }
+    }
+  },
+  "design": {
+    "method": "OLS",
+    "time_variable": null,
+    "unit_variable": null
+  },
+  "missingness": {
+    "id": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "hh_size": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "female_head": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "ecoli_base": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "insured_before": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "sbp": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "hygiene_v1": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "hygiene_v2": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "area_protected": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "uses_spring": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "diarrhea_base": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "satisfaction": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "diarrhea_days": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "transformations": [],
+  "structural_prerequisites": [
+    "missing-by-role: treatment and outcome have no missing values",
+    "backdoor-covariate availability: all specified baseline confounders are observed",
+    "instrument relevance: assess area_protected association with uses_spring",
+    "instrument exclusion: verify area_protected affects outcome only through uses_spring"
+  ],
+  "provenance": {
+    "source": "dataset profile, causal query, variable contract and LLM proposal",
+    "generated_spec": true,
+    "unresolved_role_ambiguities": []
+  }
+}

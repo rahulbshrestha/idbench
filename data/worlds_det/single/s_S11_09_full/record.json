@@ -1,0 +1,504 @@
+{
+ "world_id": "s_S11_09_full",
+ "set": "single",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "cluster",
+ "domain": "worms",
+ "replicate": 9,
+ "seed": 722432921,
+ "mode": "full",
+ "tier": "standard",
+ "n_rows": 300,
+ "story": {
+  "id": "worms",
+  "topic": "health",
+  "source": {
+   "name": "Replication Data for: Worms at Work: Long-run Impacts of a Child Health Investment",
+   "doi": "doi:10.7910/DVN/ZNSY5O",
+   "url": "https://doi.org/10.7910/DVN/ZNSY5O",
+   "publisher": "Kenya Life Panel Survey Dataverse",
+   "authors": [
+    "Baird, Sarah",
+    "Hicks, Joan Hamory",
+    "Kremer, Michael",
+    "Miguel, Edward"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S11"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "SPILLOVER",
+ "estimand_name": "Spillover Effect (Indirect Effect under Interference)",
+ "targets": [
+  "S11"
+ ],
+ "question": "For a pupil that does not itself get the treatment (deworming), what is the average change in school attendance if the share of the other members of its school receiving it rises from 0.2 to 0.7?",
+ "truth": 6.6,
+ "truth_raw": 0.6599999999999999,
+ "y_scale": 10.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 7224329210,
+   "passed": true,
+   "target": {
+    "S11": {
+     "estimate": 0.7034858085563134,
+     "se": 0.18415903658421504,
+     "z": 0.23613182042482941
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "design": "network"
+ },
+ "knobs": {
+  "mode": "network",
+  "sp": 1.32,
+  "sp_t": 0.47,
+  "tau": 1.08,
+  "v_y": 0.68,
+  "v_t": 1.13,
+  "lo": 0.2,
+  "hi": 0.7
+ },
+ "equations": [
+  "300 clusters of 20 units",
+  "V ~ N(0,1) per cluster   c ~ N(0, 0.5\u00b2) per cluster [hidden]   X1 ~ N(0,1)",
+  "T ~ Bernoulli(clip(\u03c3(\u22120.2 + 1.13\u00b7V), 0.08, 0.92))",
+  "EXPO = share of the other 19 members with T = 1",
+  "Y = X1 + 0.68\u00b7V + c + 1.08\u00b7T + (1.32 if T = 0 else 0.47)\u00b7EXPO + N(0,1)",
+  "estimand: E[Y(T = 0, EXPO = 0.7)] \u2212 E[Y(T = 0, EXPO = 0.2)] = 1.32\u00b7(0.7 \u2212 0.2)"
+ ],
+ "columns": {
+  "cluster": "school_id",
+  "V": "school_size",
+  "X1": "age",
+  "T": "dewormed",
+  "EXPO": "share_treated_others",
+  "Y": "attendance"
+ },
+ "hidden": {},
+ "diagnostics": {
+  "cluster coverage: min / median / max": [
+   0.0,
+   0.45,
+   1.0
+  ],
+  "corr(cluster coverage, V)": 0.899,
+  "slope of Y on EXPO among untreated units": 3.663
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "violations": [
+    {
+     "id": "S1.7",
+     "assumption": "No interference between units",
+     "status": "Untestable",
+     "mechanism": "An untreated pupil's `attendance` rises with the share of the other members of its school who are treated, so one pupil's treatment changes other pupils' outcomes.",
+     "scm_term": "Y += 1.32\u00b7EXPO for untreated units, 0.47\u00b7EXPO for treated units",
+     "knobs": {
+      "sp": 1.32,
+      "sp_t": 0.47
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 13.654367466462611,
+    "se": 0.641969867058225,
+    "error": 7.054367466462612,
+    "z": 10.988627081187909,
+    "miss_ratio": 3.662875693729303,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "Identifies a different estimand (DOSE_RESPONSE), not the one asked for."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Identifies a different estimand (DTR), not the one asked for."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "violated",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "violations": [
+    {
+     "id": "S6.2",
+     "assumption": "Randomization held at both levels",
+     "status": "By design",
+     "mechanism": "Coverage was not randomized across clusters: clusters with higher `school_size` treated more of their members, and `school_size` also raises `attendance`.",
+     "scm_term": "P(T=1) = \u03c3(\u22120.2 + 1.13\u00b7V) ;  Y += 0.68\u00b7V",
+     "knobs": {
+      "v_t": 1.13,
+      "v_y": 0.68
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 19.280423777213482,
+    "se": 1.085804950584119,
+    "error": 12.680423777213484,
+    "z": 11.67836246315872,
+    "miss_ratio": 3.8927874877195734,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "violations": [
+    {
+     "id": "S7.6",
+     "assumption": "No interference between units",
+     "status": "Untestable",
+     "mechanism": "An untreated pupil's `attendance` rises with the share of the other members of its school who are treated, so one pupil's treatment changes other pupils' outcomes.",
+     "scm_term": "Y += 1.32\u00b7EXPO for untreated units, 0.47\u00b7EXPO for treated units",
+     "knobs": {
+      "sp": 1.32,
+      "sp_t": 0.47
+     },
+     "shows_in": "description"
+    }
+   ]
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "target",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "numeric": {
+    "estimate": 7.034858085563133,
+    "se": 1.8415903658421504,
+    "error": 0.43485808556313454,
+    "z": 0.23613182042482941,
+    "miss_ratio": 0.07871060680827648
+   }
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE, ATT, CATE), not the one asked for."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATE, ATT), not the one asked for."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATE, ATT), not the one asked for."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE, ATT, CATE), not the one asked for."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "Identifies a different estimand (LATE), not the one asked for."
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for."
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for."
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for."
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "Identifies a different estimand (DOSE_RESPONSE), not the one asked for."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "Identifies a different estimand (QTE), not the one asked for."
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "Identifies a different estimand (CATE), not the one asked for."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Identifies a different estimand (LATE), not the one asked for."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "Identifies a different estimand (CATE), not the one asked for."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATE, ATT), not the one asked for."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Identifies a different estimand (LATE), not the one asked for."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "Identifies a different estimand (DOSE_RESPONSE), not the one asked for."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Identifies a different estimand (DTR), not the one asked for."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "Identifies a different estimand (DTR), not the one asked for."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "Identifies a different estimand (CDE), not the one asked for."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "Identifies a different estimand (CDE), not the one asked for."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "Identifies a different estimand (NDE, NIE), not the one asked for."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "Identifies a different estimand (CDE, NDE, NIE), not the one asked for."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "Identifies a different estimand (NDE, NIE), not the one asked for."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "Identifies a different estimand (PN), not the one asked for."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S11": 0.23613182042482941
+  },
+  "min_decoy_miss_ratio": 3.662875693729303,
+  "decoys_run": 2,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [],
+  "decoys_clearly_wrong": [
+   "S1",
+   "S6"
+  ],
+  "n_violated": 3,
+  "n_absent": 34,
+  "also_holds": []
+ },
+ "seconds": 9.6
+}

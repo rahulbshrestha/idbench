@@ -1,0 +1,78 @@
+[
+  {
+    "dataset_path":"\/Users\/rshrestha\/projects\/idbench\/data\/worlds_det\/multi\/hm_ATE_03_full\/data.csv",
+    "cleaned_path":"\/Users\/rshrestha\/projects\/idbench\/data\/worlds_det\/multi\/hm_ATE_03_full\/data_cleaned_27367.csv",
+    "transformation_spec":{
+      "method":"OLS",
+      "roles":{
+        "treatment":"uses_spring",
+        "outcome":"diarrhea_days",
+        "duration":null,
+        "event":null,
+        "covariates":[
+          "hh_size",
+          "female_head",
+          "ecoli_base",
+          "insured_before",
+          "diarrhea_base"
+        ],
+        "unit_id":"id",
+        "time_var":null,
+        "running_var":null,
+        "instrument_var":[
+          "area_protected"
+        ],
+        "mediator":[
+
+        ],
+        "cluster_id":null
+      },
+      "row_filters":[
+
+      ],
+      "column_ops":[
+
+      ],
+      "method_constructs":[
+
+      ],
+      "assumption_prechecks":[
+        "missing-by-role: treatment and outcome have no missing values",
+        "backdoor-covariate availability: all specified baseline confounders are observed",
+        "instrument relevance: assess area_protected association with uses_spring",
+        "instrument exclusion: verify area_protected affects outcome only through uses_spring"
+      ],
+      "notes":"Estimate the ATE using binary uses_spring and diarrhea_days, adjusting for baseline confounders. Preserve all columns and defer covariate handling to downstream estimation."
+    },
+    "execution":{
+      "rows_before":1500,
+      "rows_after":1500,
+      "columns_before":13,
+      "columns_after":13,
+      "row_filters_applied":0,
+      "column_operations_applied":0,
+      "method_constructs_applied":0,
+      "columns_dropped":[
+
+      ],
+      "columns_added":[
+
+      ],
+      "columns_preserved":[
+        "id",
+        "hh_size",
+        "female_head",
+        "ecoli_base",
+        "insured_before",
+        "sbp",
+        "hygiene_v1",
+        "hygiene_v2",
+        "area_protected",
+        "uses_spring",
+        "diarrhea_base",
+        "satisfaction",
+        "diarrhea_days"
+      ]
+    }
+  }
+]

@@ -1,0 +1,515 @@
+{
+ "world_id": "m_DOSE_RESPONSE_05_full",
+ "set": "multi",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "dose",
+ "domain": "golden_dawn",
+ "replicate": 5,
+ "seed": 3526410757,
+ "mode": "full",
+ "tier": "standard",
+ "n_rows": 8000,
+ "story": {
+  "id": "golden_dawn",
+  "topic": "opinion",
+  "source": {
+   "name": "Replication Data for: Waking Up the Golden Dawn: Does Exposure to the Refugee Crisis Increase Support for Extreme-right Parties?",
+   "doi": "doi:10.7910/DVN/3IWTGB",
+   "url": "https://doi.org/10.7910/DVN/3IWTGB",
+   "publisher": "Political Analysis Dataverse",
+   "authors": [
+    "Dinas, Elias",
+    "Matakos, Konstantinos",
+    "Xefteris, Dimitrios",
+    "Hangartner, Dominik"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S7",
+  "S38"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "DOSE_RESPONSE",
+ "estimand_name": "Dose-Response Curve",
+ "targets": [
+  "S7",
+  "S38"
+ ],
+ "question": "Comparing two points on the dose-response curve of the refugee arrivals per capita: what is the average far-right vote share if the refugee arrivals per capita were set to 4.50 for every municipality, minus the average if it were set to 1.50?",
+ "truth": 2.5199999999999996,
+ "truth_raw": 1.2599999999999998,
+ "y_scale": 2.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 35264107570,
+   "passed": true,
+   "target": {
+    "S7": {
+     "estimate": 1.2675798164258907,
+     "se": 0.04392611080459943,
+     "z": 0.17255833232331655
+    },
+    "S38": {
+     "estimate": 1.2534880528624828,
+     "se": 0.026846944639560017,
+     "z": 0.24255822124061777
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "weak",
+  "did": "protected"
+ },
+ "knobs": {
+  "d_mode": "did",
+  "d_x": 0.46,
+  "d_u": 0.0,
+  "d_z": 0.0,
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "b1": 1.15,
+  "b2": -0.13,
+  "bu": 0.92,
+  "tau_u": 0.0,
+  "utrend": 0.0,
+  "ant": 0.0,
+  "rho": 0.6,
+  "g_u": 0.0,
+  "d_lo": 1.0,
+  "d_hi": 3.0
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "Z = Uniform(\u22121, 1) + 0\u00b7U",
+  "G = 1{0.4 + 0\u00b7U + logistic > 0};  D = max(2 + 0.46\u00b7X1 + 0\u00b7U + 0\u00b7Z + N(0, 0.7\u00b2), 0.5) if G = 1, else 0",
+  "Y = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 0.92\u00b7U + 1.15\u00b7D + -0.13\u00b7D\u00b2 + 0\u00b7U\u00b7D + 0\u00b7Z + \u03b5y",
+  "Ypre = X1 + 0.6\u00b7X2 + (0.92 \u2212 0)\u00b7U + 0\u00b7D + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "estimand: E[Y(D = 3)] \u2212 E[Y(D = 1)]"
+ ],
+ "columns": {
+  "X1": "pop_k",
+  "X2": "tourism",
+  "X3": "unemp",
+  "Z": "closeness_turkey",
+  "D": "arrivals",
+  "Ypre": "far_right_prev",
+  "Y": "far_right"
+ },
+ "hidden": {
+  "U": "municipality's nationalist sentiment"
+ },
+ "diagnostics": {
+  "first_stage_F (Z on D)": 3.0,
+  "share of units with zero dose": 0.393,
+  "distinct dose values": 45
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "absent",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs a binary treatment assigned at random."
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "violated",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "violations": [
+    {
+     "id": "S2.2",
+     "assumption": "Dose was randomly assigned",
+     "status": "By design",
+     "mechanism": "The dose was not randomized: `arrivals` was chosen by the people involved; it depends on `pop_k`, `closeness_turkey`.",
+     "scm_term": "D = 2 + d_x\u00b7X1 + d_u\u00b7U + d_z\u00b7Z + noise",
+     "knobs": {
+      "d_mode": "did",
+      "d_u": 0.0
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 4.416696685280345,
+    "se": 0.10841645711680971,
+    "error": 1.8966966852803457,
+    "z": 17.494545899399874,
+    "miss_ratio": 5.831515299799959,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs treatment randomized at two stages."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs clusters with randomly assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "target",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "numeric": {
+    "estimate": 2.5351596328517814,
+    "se": 0.08785222160919887,
+    "error": 0.01515963285178179,
+    "z": 0.17255833232331655,
+    "miss_ratio": 0.05751944410777218
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs a recorded exposure to other municipalities' treatment."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs a separate target population."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs an experimental sample with a short-term surrogate and a second sample with the long-term outcome."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs a mediator that carries the effect."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs two proxies of the hidden confounder."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs an instrument for a binary treatment."
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs an instrument for a binary treatment."
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs a continuous instrument for a binary treatment."
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs an encouragement with one-sided take-up."
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "violated",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "violations": [
+    {
+     "id": "S23.1",
+     "assumption": "Instrument affects treatment",
+     "status": "Testable",
+     "mechanism": "`closeness_turkey` does not change `arrivals`.",
+     "scm_term": "no Z term in the dose equation",
+     "knobs": {
+      "d_z": 0.0,
+      "d_mode": "did"
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": -1.9814227512357243,
+    "se": 11.174400330823932,
+    "error": -4.501422751235724,
+    "z": 0.4028334960238369,
+    "miss_ratio": 0.1342778320079456,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs an instrument for a binary treatment."
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs a score with a cutoff that shifts treatment."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs treated and untreated groups observed before and after one treatment date."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs municipalities adopting treatment at different dates, with never-treated municipalities."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs an untreated subgroup inside the treated group."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs groups whose treatment uptake changes over time."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "target",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "numeric": {
+    "estimate": 2.5069761057249655,
+    "se": 0.053693889279120034,
+    "error": -0.013023894275034031,
+    "z": 0.24255822124061777,
+    "miss_ratio": 0.08085274041353925
+   }
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs treated and untreated groups observed before and after one treatment date."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs one treated municipality, a donor pool and a long pre-treatment series."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs a long panel with untreated municipalities."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs a treated municipality, a donor pool and a long pre-treatment series."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs a long pre-treatment time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs a treatment given at several times."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs an assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs a treatment and a mediator both assigned at random."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs separate instruments for treatment and mediator."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs a mediator and an earlier outcome measurement."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per municipality. The strategy needs a binary outcome in experimental and observational samples."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S7": 0.17255833232331655,
+   "S38": 0.24255822124061777
+  },
+  "min_decoy_miss_ratio": 0.1342778320079456,
+  "decoys_run": 2,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [
+   "S23"
+  ],
+  "decoys_clearly_wrong": [
+   "S2"
+  ],
+  "n_violated": 2,
+  "n_absent": 34,
+  "also_holds": []
+ },
+ "seconds": 1.6
+}

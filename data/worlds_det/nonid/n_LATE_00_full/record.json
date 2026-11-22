@@ -1,0 +1,617 @@
+{
+ "world_id": "n_LATE_00_full",
+ "set": "nonid",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "xs",
+ "domain": "qob",
+ "replicate": 0,
+ "seed": 1177012192,
+ "mode": "full",
+ "tier": "standard",
+ "n_rows": 6000,
+ "story": {
+  "id": "qob",
+  "topic": "education",
+  "source": {
+   "name": "Replication data for: Does Compulsory School Attendance Affect Schooling and Earnings?",
+   "doi": "doi:10.7910/DVN/ENLGZX",
+   "url": "https://doi.org/10.7910/DVN/ENLGZX",
+   "publisher": "Joshua Angrist Dataverse",
+   "authors": [
+    "Joshua D. Angrist",
+    "Alan B. Krueger"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": false,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [],
+ "holds_other_estimand": [],
+ "estimand": "LATE",
+ "estimand_name": "Local Average Treatment Effect (LATE)",
+ "targets": [],
+ "question": "What is the average effect of completing an extra year of school on weekly log wage among the men who would receive the treatment (completing an extra year of school) if they are born in the first quarter of the year, and would not receive it otherwise?",
+ "truth": 132.61071774465995,
+ "truth_raw": 2.210178629077666,
+ "y_scale": 60.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 11770121920,
+   "passed": true,
+   "target": {}
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "excl",
+  "rd": "nojump",
+  "did": "trend"
+ },
+ "knobs": {
+  "t_mode": "index",
+  "t0": -0.17,
+  "t_x": 0.88,
+  "t_u": 0.99,
+  "t_z": 1.53,
+  "t_e": 0.0,
+  "p": 0.5,
+  "z_kind": "binary",
+  "z_u": 0.0,
+  "y_z": 0.54,
+  "defier": 0.0,
+  "manip": 0.0,
+  "y_e": 0.0,
+  "y_r": 0.51,
+  "tau_r": 0.0,
+  "flat_w": 0.0,
+  "trend_r": 0.0,
+  "bu": 0.96,
+  "utrend": 0.65,
+  "ant": 0.0,
+  "rho": 0.6,
+  "tau": 1.17,
+  "tau_x2": 0.65,
+  "tau_u": 0.54,
+  "tau_rank": 0.0,
+  "b_tm": 0.0,
+  "m_mode": "natural",
+  "m_t": 0.73,
+  "b_m": 0.47,
+  "m_u": 0.0,
+  "m_w": 0.82,
+  "y_w": 0.81,
+  "y_w_pre": 0.0,
+  "l_t": 0.52,
+  "l_m": 0.46,
+  "l_y": 0.51,
+  "m_z2": 0.0,
+  "y_z2": 0.0,
+  "p_a": 0.8,
+  "y_p1": 0.0,
+  "trend_a": 0.0,
+  "trend_b": 0.0,
+  "trend_ab": 0.0,
+  "g_up": 0.0,
+  "g_level": 0.0,
+  "g_trend": 0.0,
+  "sample": null,
+  "s_x": 0.0,
+  "y_binary": false,
+  "y_cut": 1.2,
+  "q": 0.75,
+  "m_ref": 1.0,
+  "cate_pop": "x2",
+  "late_pop": "z",
+  "z_natural": true,
+  "released": [
+   "Z"
+  ],
+  "c_t": [
+   0.4,
+   -0.43,
+   0.38
+  ],
+  "c_y": [
+   0.57,
+   0.41,
+   0.43
+  ],
+  "n_noise": 3,
+  "collider": true,
+  "extra_roles": {
+   "C1": "urban|lives in an urban area (1 = yes)",
+   "C2": "special_ed|special-education status (1 = yes)",
+   "C3": "parent_income|parents' income, $1000s|40|15|0",
+   "N1": "commute_min|commute to school, minutes|20|10|0",
+   "N2": "books_home|books at home, tens|5|3|0",
+   "N3": "attendance_prev|attendance rate the year before, %|91|5|1",
+   "K": "homework_hrs|weekly homework hours at follow-up|5|2|1"
+  },
+  "binary_extras": [
+   "C1",
+   "C2"
+  ]
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)   [hidden] W ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "P1 = 0.8\u00b7U + N(0, 0.6\u00b2)   P2 = 0.8\u00b7U + N(0, 0.6\u00b2)",
+  "R ~ N(0,1)   E = 1{R \u2265 0}",
+  "Z ~ Bernoulli(\u03c3(0\u00b7U))   Zc = Z \u2212 0.5   s = 1",
+  "Z2 ~ Bernoulli(0.5)",
+  "T = 1{-0.17 + 0.88(0.6\u00b7X1 + X2 \u2212 0.45) + 0.99\u00b7U + 1.53\u00b7s\u00b7Zc + 0(E \u2212 0.5) + logistic > 0}",
+  "L = 0.52\u00b7T + 0.5\u00b7X1 + N(0,1)",
+  "M = 0.73\u00b7T + 0.4\u00b7X1 + 0\u00b7U + 0.82\u00b7W + 0.46\u00b7L + 0\u00b7Z2 + N(0,1)",
+  "Rf = R",
+  "Y0part = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 0.96\u00b7U + 0.81\u00b7W + 0.51\u00b7Rf + 0.54\u00b7Zc + 0\u00b7E + 0\u00b7P1 + 0\u00b7Z2 + 0.51\u00b7L + 0.47\u00b7M + \u03b5y",
+  "effect_i = 1.17 + 0.65\u00b7X2 + 0.54\u00b7U + 0\u00b7Rf + 0\u00b7(Y0part at T=0 \u2212 0.27)",
+  "Ycont = Y0part + T\u00b7(effect_i + 0\u00b7M)",
+  "Y = Ycont",
+  "Ypre = X1 + 0.6\u00b7X2 + (0.96 \u2212 0.65)\u00b7U + 0\u00b7W + (0.51 \u2212 0)\u00b7Rf + 0\u00b7T + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "recorded confounders C1 ~ N(0,1), C2 ~ N(0,1), C3 ~ N(0,1) (0/1 if a yes/no column)",
+  "T index += 0.4\u00b7C1 + -0.43\u00b7C2 + 0.38\u00b7C3",
+  "Y0part and Ypre += 0.57\u00b7C1 + 0.41\u00b7C2 + 0.43\u00b7C3",
+  "irrelevant covariates N1 ~ N(0,1), N2 ~ N(0,1), N3 ~ N(0,1) (affect nothing)",
+  "K = 0.6\u00b7T + 0.5\u00b7standardized(Ycont) + N(0, 0.8\u00b2)  (follow-up measure: a bad control)"
+ ],
+ "columns": {
+  "X1": "birth_year",
+  "X2": "black",
+  "X3": "state_income",
+  "C1": "urban",
+  "C2": "special_ed",
+  "C3": "parent_income",
+  "N1": "commute_min",
+  "N2": "books_home",
+  "N3": "attendance_prev",
+  "Z": "born_q1",
+  "T": "extra_year",
+  "K": "homework_hrs",
+  "Y": "log_wage"
+ },
+ "hidden": {
+  "U": "man's ability"
+ },
+ "diagnostics": {
+  "first_stage_F (Z on T)": 573.3,
+  "P(T=1 | Z off)": 0.324,
+  "P(T=1 | Z on)": 0.619
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "violations": [
+    {
+     "id": "S1.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "Treatment was not randomized: `extra_year` was chosen by the people involved; it depends on `birth_year`, `black`, `urban`, `special_ed`, `parent_income` and `born_q1`, and on the man's ability.",
+     "scm_term": "T = 1{t0 + t_x(0.6\u00b7X1 + X2) + t_u\u00b7U + t_z\u00b7Z + t_e\u00b7E + logistic > 0}",
+     "knobs": {
+      "t_mode": "index",
+      "t_u": 0.99
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 243.31735979033544,
+    "se": 4.234466790215347,
+    "error": 110.70664204567551,
+    "z": 26.144175295337583,
+    "miss_ratio": 8.71472509844586,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "The treatment is binary; there is no multi-level dose."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no second treatment stage."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units are sampled independently; there are no clusters with assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "violations": [
+    {
+     "id": "S7.2",
+     "assumption": "No unmeasured confounding given X",
+     "status": "Untestable",
+     "mechanism": "The man's ability, which was not recorded, raises both the chance of `extra_year` and `log_wage`; {P1} and {P2} measure it only with error.",
+     "scm_term": "T index += 0.99\u00b7U ;  Y += 0.96\u00b7U",
+     "knobs": {
+      "t_u": 0.99,
+      "bu": 0.96
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 194.8284176553358,
+    "se": 3.9007848607947677,
+    "error": 62.21769991067585,
+    "z": 15.950046498590867,
+    "miss_ratio": 5.316682166196956,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units are sampled independently; no network or cluster exposure is recorded."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "All men come from one population; there is no separate target population to carry an effect to."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`log_wage` is recorded for the same men as `extra_year`; there is no experimental sample with only short-term outcomes."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No variable on the path from `extra_year` to `log_wage` is recorded."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "No pair of proxy measurements of an unrecorded factor is recorded."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "violated",
+   "links": {
+    "LATE": "main"
+   },
+   "violations": [
+    {
+     "id": "S16.3",
+     "assumption": "Exclusion: instrument affects the outcome only through treatment",
+     "status": "Untestable",
+     "mechanism": "`born_q1` changes `log_wage` directly, whether or not the man takes `extra_year`.",
+     "scm_term": "Y += 0.54\u00b7Z",
+     "knobs": {
+      "y_z": 0.54
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 249.88766876802933,
+    "se": 13.594979742918067,
+    "error": 117.27695102336936,
+    "z": 8.62648957490809,
+    "miss_ratio": 2.8754965249693636,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": 249.88766876802933,
+    "se": 13.594979742918067,
+    "error": 117.27695102336936,
+    "z": 8.62648957490809,
+    "miss_ratio": 2.8754965249693636
+   }
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": 249.88766876802933,
+    "se": 13.594979742918067,
+    "error": 117.27695102336936,
+    "z": 8.62648957490809,
+    "miss_ratio": 2.8754965249693636
+   }
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 249.88766876802933,
+    "se": 13.594979742918067,
+    "error": 117.27695102336936,
+    "z": 8.62648957490809,
+    "miss_ratio": 2.8754965249693636
+   }
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose and no continuous instrument for it."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "Identifies a different estimand (QTE), not the one asked for.",
+   "numeric": {
+    "estimate": 252.89118360744686,
+    "se": 19.06588681389878,
+    "error": 120.2804658627869,
+    "z": 6.30867407516046,
+    "miss_ratio": 2.1028913583868203
+   }
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "`log_wage` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "There are two outcome measurements per man and one adoption date; adoption is not staggered."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment does not follow a group-by-subgroup rule; there is no untreated subgroup inside the treated group to difference against."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment status is recorded once; there is no change in uptake over time between groups."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose to compare across groups over time."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "`log_wage` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are man-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are man-level with one earlier outcome; a latent factor model cannot be estimated."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are man-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "There is one earlier outcome measurement, not a time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no time-varying treatment."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "There is no assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `extra_year` to `log_wage` is recorded."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `extra_year` to `log_wage` is recorded."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "No variable on the path from `extra_year` to `log_wage` is recorded."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No variable on the path from `extra_year` to `log_wage` is recorded."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No variable on the path from `extra_year` to `log_wage` is recorded."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "There is one sample and a continuous outcome; the probability of necessity needs a binary outcome with experimental and observational data."
+  }
+ },
+ "scores": {
+  "target_z": {},
+  "min_decoy_miss_ratio": 2.8754965249693636,
+  "decoys_run": 3,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [],
+  "decoys_clearly_wrong": [
+   "S1",
+   "S7",
+   "S16"
+  ],
+  "n_violated": 3,
+  "n_absent": 35,
+  "also_holds": []
+ },
+ "seconds": 12.7
+}

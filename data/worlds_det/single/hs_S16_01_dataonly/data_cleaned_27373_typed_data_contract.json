@@ -1,0 +1,177 @@
+{
+  "variables": {
+    "treatment": [
+      "recruited"
+    ],
+    "outcome": [
+      "women_share"
+    ],
+    "instrument": [
+      "letter"
+    ],
+    "instrument_var": [
+      "letter"
+    ]
+  },
+  "types": {
+    "id": {
+      "roles": [],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 1500
+      }
+    },
+    "members": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 20
+      }
+    },
+    "urban": {
+      "roles": [],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "women_prev": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 52
+      }
+    },
+    "homeowner": {
+      "roles": [],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "registered_years": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 50
+      }
+    },
+    "precinct_density": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 423
+      }
+    },
+    "letter": {
+      "roles": [
+        "instrument",
+        "instrument_var"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "recruited": {
+      "roles": [
+        "treatment"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "interest_followup": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 53
+      }
+    },
+    "women_share": {
+      "roles": [
+        "outcome"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 851
+      }
+    }
+  },
+  "design": {
+    "method": "IV",
+    "time_variable": null,
+    "unit_variable": null
+  },
+  "missingness": {
+    "id": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "members": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "urban": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "women_prev": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "homeowner": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "registered_years": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "precinct_density": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "letter": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "recruited": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "interest_followup": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "women_share": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "transformations": [],
+  "structural_prerequisites": [
+    "missing-by-role: treatment, outcome, and instrument have no missing values",
+    "sparse-instrument: verify both letter levels provide adequate treatment variation",
+    "instrument-relevance: assess first-stage association between letter and recruited",
+    "exclusion-restriction: verify letter affects women_share only through recruited",
+    "monotonicity: assess absence of defiers under the encouragement design"
+  ],
+  "provenance": {
+    "source": "dataset profile, causal query, variable contract and LLM proposal",
+    "generated_spec": true,
+    "unresolved_role_ambiguities": []
+  }
+}

@@ -1,0 +1,533 @@
+{
+ "world_id": "s_S13_00_dataonly",
+ "set": "single",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "xs",
+ "domain": "charter",
+ "replicate": 0,
+ "seed": 4175037366,
+ "mode": "dataonly",
+ "tier": "standard",
+ "n_rows": 6000,
+ "story": {
+  "id": "charter",
+  "topic": "education",
+  "source": {
+   "name": "Replication data for: Explaining Charter School Effectiveness",
+   "doi": "doi:10.3886/E113867V1",
+   "url": "https://doi.org/10.3886/E113867V1",
+   "publisher": "ICPSR Harvested Dataverse",
+   "authors": [
+    "Angrist, Joshua D.",
+    "Pathak, Parag A.",
+    "Walters, Christopher R."
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S13"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "ATE",
+ "estimand_name": "Average Treatment Effect (ATE)",
+ "targets": [
+  "S13"
+ ],
+ "question": "What is the average effect of attending the charter school on college credits by age 20 across all students?",
+ "truth": 5.045999999999999,
+ "truth_raw": 0.5045999999999999,
+ "y_scale": 10.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 41750373660,
+   "passed": true,
+   "target": {
+    "S13": {
+     "estimate": 0.307334435189752,
+     "se": 0.07948890662280787,
+     "z": 2.481674150410898
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "none",
+  "rd": "none",
+  "did": "none"
+ },
+ "knobs": {
+  "t_mode": "index",
+  "t0": -0.2,
+  "t_x": 0.75,
+  "t_u": 0.86,
+  "t_z": 1.31,
+  "t_e": 0.0,
+  "p": 0.5,
+  "z_kind": "binary",
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "defier": 0.0,
+  "manip": 0.0,
+  "y_e": 0.0,
+  "y_r": 0.43,
+  "tau_r": 0.0,
+  "flat_w": 0.0,
+  "trend_r": 0.0,
+  "bu": 1.06,
+  "utrend": 0.0,
+  "ant": 0.0,
+  "rho": 0.6,
+  "tau": 0.0,
+  "tau_x2": 0.0,
+  "tau_u": 0.0,
+  "tau_rank": 0.0,
+  "b_tm": 0.0,
+  "m_mode": "natural",
+  "m_t": 0.87,
+  "b_m": 0.58,
+  "m_u": 0.0,
+  "m_w": 0.0,
+  "y_w": 0.77,
+  "y_w_pre": 0.0,
+  "l_t": 0.0,
+  "l_m": 0.42,
+  "l_y": 0.5,
+  "m_z2": 0.0,
+  "y_z2": 0.0,
+  "p_a": 0.8,
+  "y_p1": 0.32,
+  "trend_a": 0.0,
+  "trend_b": 0.0,
+  "trend_ab": 0.0,
+  "g_up": 0.0,
+  "g_level": 0.0,
+  "g_trend": 0.0,
+  "sample": "surrogate",
+  "s_x": 0.0,
+  "y_binary": false,
+  "y_cut": 1.2,
+  "q": 0.75,
+  "m_ref": 1.0,
+  "cate_pop": "x2",
+  "late_pop": "z",
+  "z_natural": false,
+  "released": [
+   "L",
+   "M",
+   "P1",
+   "P2",
+   "S",
+   "Z"
+  ],
+  "c_t": [
+   0.43
+  ],
+  "c_y": [
+   0.4
+  ],
+  "n_noise": 1,
+  "collider": true,
+  "extra_roles": {
+   "C1": "special_ed|special-education status (1 = yes)",
+   "N1": "commute_min|commute to school, minutes|20|10|0",
+   "K": "homework_hrs|weekly homework hours at follow-up|5|2|1"
+  },
+  "binary_extras": [
+   "C1"
+  ]
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)   [hidden] W ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "P1 = 0.8\u00b7U + N(0, 0.6\u00b2)   P2 = 0.8\u00b7U + N(0, 0.6\u00b2)",
+  "R ~ N(0,1)   E = 1{R \u2265 0}",
+  "Z ~ Bernoulli(\u03c3(0\u00b7U))   Zc = Z \u2212 0.5   s = 1",
+  "Z2 ~ Bernoulli(0.5)",
+  "S ~ Bernoulli(0.5)  (1 = trial);  T ~ Bernoulli(0.5) if S = 1, else 0",
+  "L = 0\u00b7T + 0.5\u00b7X1 + N(0,1)",
+  "M = 0.87\u00b7T + 0.4\u00b7X1 + 0\u00b7U + 0\u00b7W + 0.42\u00b7L + 0\u00b7Z2 + N(0,1)",
+  "Rf = R",
+  "Y0part = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 1.06\u00b7U + 0.77\u00b7W + 0.43\u00b7Rf + 0\u00b7Zc + 0\u00b7E + 0.32\u00b7P1 + 0\u00b7Z2 + 0.5\u00b7L + 0.58\u00b7M + \u03b5y",
+  "effect_i = 0 + 0\u00b7X2 + 0\u00b7U + 0\u00b7Rf + 0\u00b7(Y0part at T=0 \u2212 0.27)",
+  "Ycont = Y0part + T\u00b7(effect_i + 0\u00b7M)",
+  "Y = Ycont",
+  "Ypre = X1 + 0.6\u00b7X2 + (1.06 \u2212 0)\u00b7U + 0\u00b7W + (0.43 \u2212 0)\u00b7Rf + 0\u00b7T + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "recorded confounders C1 ~ N(0,1) (0/1 if a yes/no column)",
+  "T index += 0.43\u00b7C1",
+  "Y0part and Ypre += 0.4\u00b7C1",
+  "irrelevant covariates N1 ~ N(0,1) (affect nothing)",
+  "K = 0.6\u00b7T + 0.5\u00b7standardized(Ycont) + N(0, 0.8\u00b2)  (follow-up measure: a bad control)"
+ ],
+ "columns": {
+  "X1": "age",
+  "X2": "girl",
+  "X3": "attend_base",
+  "C1": "special_ed",
+  "N1": "commute_min",
+  "P1": "math_base",
+  "P2": "read_base",
+  "Z": "offer",
+  "T": "attended",
+  "L": "days_absent",
+  "M": "math_g8",
+  "K": "homework_hrs",
+  "Y": "college_credits",
+  "S": "in_lottery"
+ },
+ "hidden": {
+  "U": "student's ability",
+  "W": "family's support"
+ },
+ "diagnostics": {},
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "absent",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "The treatment is binary; there is no multi-level dose."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no second treatment stage."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units are sampled independently; there are no clusters with assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units are sampled independently; no network or cluster exposure is recorded."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "target",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "numeric": {
+    "estimate": 3.07334435189752,
+    "se": 0.7948890662280788,
+    "error": -1.9726556481024793,
+    "z": 2.481674150410898,
+    "miss_ratio": 0.8272247168036327
+   }
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose and no continuous instrument for it."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "There are two outcome measurements per student and one adoption date; adoption is not staggered."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose to compare across groups over time."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are student-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are student-level with one earlier outcome; a latent factor model cannot be estimated."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are student-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "There is one earlier outcome measurement, not a time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no time-varying treatment."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "There is no assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "`college_credits` is recorded only in the historical cohort, where nobody received `attended`; treatment and the long-term outcome are never observed for the same students."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S13": 2.481674150410898
+  },
+  "min_decoy_miss_ratio": null,
+  "decoys_run": 0,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [],
+  "decoys_clearly_wrong": [],
+  "n_violated": 0,
+  "n_absent": 37,
+  "also_holds": []
+ },
+ "seconds": 1.2
+}

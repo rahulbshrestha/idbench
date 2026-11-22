@@ -1,0 +1,241 @@
+{
+  "variables": {
+    "treatment": [
+      "enrolled"
+    ],
+    "outcome": [
+      "visits"
+    ],
+    "running_variable": [
+      "poverty_score"
+    ],
+    "instrument": [
+      "poverty_score"
+    ],
+    "unit_id": [
+      "id"
+    ]
+  },
+  "types": {
+    "id": {
+      "roles": [
+        "unit_id"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 1500
+      }
+    },
+    "hh_size": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 14
+      }
+    },
+    "female_head": {
+      "roles": [],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "consumption_base": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 425
+      }
+    },
+    "mobile_phone": {
+      "roles": [],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "dist_market": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 207
+      }
+    },
+    "livestock": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 115
+      }
+    },
+    "roof_metal": {
+      "roles": [],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "land_acres": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 86
+      }
+    },
+    "head_school": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 21
+      }
+    },
+    "hh_members": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 14
+      }
+    },
+    "poverty_score": {
+      "roles": [
+        "running_variable",
+        "instrument"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 63
+      }
+    },
+    "enrolled": {
+      "roles": [
+        "treatment"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "visits_prev": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 175
+      }
+    },
+    "savings_followup": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 293
+      }
+    },
+    "visits": {
+      "roles": [
+        "outcome"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 222
+      }
+    }
+  },
+  "design": {
+    "method": "OLS",
+    "time_variable": null,
+    "unit_variable": null
+  },
+  "missingness": {
+    "id": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "hh_size": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "female_head": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "consumption_base": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "mobile_phone": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "dist_market": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "livestock": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "roof_metal": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "land_acres": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "head_school": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "hh_members": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "poverty_score": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "enrolled": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "visits_prev": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "savings_followup": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "visits": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "transformations": [],
+  "structural_prerequisites": [
+    "missing-by-role",
+    "Treatment positivity is not established because enrollment is deterministically assigned by poverty_score.",
+    "No backdoor covariates were supplied for adjustment.",
+    "poverty_score is unsuitable as an instrument because it directly affects visits."
+  ],
+  "provenance": {
+    "source": "dataset profile, causal query, variable contract and LLM proposal",
+    "generated_spec": true,
+    "unresolved_role_ambiguities": []
+  }
+}

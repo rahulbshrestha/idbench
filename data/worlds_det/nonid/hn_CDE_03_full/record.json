@@ -1,0 +1,647 @@
+{
+ "world_id": "hn_CDE_03_full",
+ "set": "nonid",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "xs",
+ "domain": "reminders",
+ "replicate": 3,
+ "seed": 2655849705,
+ "mode": "full",
+ "tier": "hard",
+ "n_rows": 1500,
+ "story": {
+  "id": "reminders",
+  "topic": "behavior",
+  "source": {
+   "name": "Getting to the Top of Mind: How Reminders Increase Savings",
+   "doi": "doi:10.7910/DVN/UJD5OP",
+   "url": "https://doi.org/10.7910/DVN/UJD5OP",
+   "publisher": "Innovations for Poverty Action Dataverse",
+   "authors": [
+    "Karlan, Dean",
+    "McConnell, Margaret",
+    "Mullainathan, Sendhil",
+    "Zinman, Jonathan"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": false,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [],
+ "holds_other_estimand": [],
+ "estimand": "CDE",
+ "estimand_name": "Controlled Direct Effect (CDE)",
+ "targets": [],
+ "question": "If deposits made were held at 11.0 for everyone, what would be the average effect of monthly reminders on account balance?",
+ "truth": 166.39047277875463,
+ "truth_raw": 1.3865872731562885,
+ "y_scale": 120.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 26558497050,
+   "passed": true,
+   "target": {}
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "weak",
+  "rd": "manip",
+  "did": "trend"
+ },
+ "knobs": {
+  "t_mode": "index",
+  "t0": -0.24,
+  "t_x": 0.84,
+  "t_u": 0.475,
+  "t_z": 0.0,
+  "t_e": 0.0,
+  "p": 0.5,
+  "z_kind": "binary",
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "defier": 0.0,
+  "manip": 0.0,
+  "y_e": 0.0,
+  "y_r": 0.42,
+  "tau_r": 0.0,
+  "flat_w": 0.0,
+  "trend_r": 0.0,
+  "bu": 0.83,
+  "utrend": 0.345,
+  "ant": 0.0,
+  "rho": 0.6,
+  "tau": 0.8,
+  "tau_x2": 0.67,
+  "tau_u": 0.55,
+  "tau_rank": 0.0,
+  "b_tm": 0.0,
+  "m_mode": "natural",
+  "m_t": 0.88,
+  "b_m": 0.52,
+  "m_u": 0.0,
+  "m_w": 0.3,
+  "y_w": 0.68,
+  "y_w_pre": 0.0,
+  "l_t": 0.56,
+  "l_m": 0.53,
+  "l_y": 0.51,
+  "m_z2": 0.0,
+  "y_z2": 0.0,
+  "p_a": 0.8,
+  "y_p1": 0.0,
+  "trend_a": 0.0,
+  "trend_b": 0.0,
+  "trend_ab": 0.0,
+  "g_up": 0.0,
+  "g_level": 0.0,
+  "g_trend": 0.0,
+  "sample": null,
+  "s_x": 0.0,
+  "y_binary": false,
+  "y_cut": 1.2,
+  "q": 0.75,
+  "m_ref": 1.0,
+  "cate_pop": "x2",
+  "late_pop": "z",
+  "hard": true,
+  "nl_t": 0.46,
+  "nl_y": 0.86,
+  "z_natural": false,
+  "released": [
+   "L",
+   "M"
+  ],
+  "c_t": [
+   0.47,
+   -0.47,
+   0.34
+  ],
+  "c_y": [
+   0.56,
+   0.5,
+   0.56
+  ],
+  "n_noise": 3,
+  "collider": true,
+  "extra_roles": {
+   "C1": "age_band|age band, 1\u20136|3|1.4|0",
+   "C2": "tenure_months|months as a customer|30|18|0",
+   "C3": "app_user|uses the mobile app (1 = yes)",
+   "N1": "credit_score|credit score|680|60|0",
+   "N2": "urban|lives in a city (1 = yes)",
+   "N3": "email_opens|share of emails opened before baseline, %|25|12|0",
+   "K": "complaints|complaints after baseline|0.5|0.6|0"
+  },
+  "binary_extras": [
+   "C3",
+   "N2"
+  ]
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)   [hidden] W ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "P1 = 0.8\u00b7U + N(0, 0.6\u00b2)   P2 = 0.8\u00b7U + N(0, 0.6\u00b2)",
+  "R ~ N(0,1)   E = 1{R \u2265 0}",
+  "Z ~ Bernoulli(\u03c3(0\u00b7U))   Zc = Z \u2212 0.5   s = 1",
+  "Z2 ~ Bernoulli(0.5)",
+  "T = 1{-0.24 + 0.84(0.6\u00b7X1 + X2 \u2212 0.45) + 0.475\u00b7U + 0\u00b7s\u00b7Zc + 0(E \u2212 0.5) + logistic > 0}",
+  "L = 0.56\u00b7T + 0.5\u00b7X1 + N(0,1)",
+  "M = 0.88\u00b7T + 0.4\u00b7X1 + 0\u00b7U + 0.3\u00b7W + 0.53\u00b7L + 0\u00b7Z2 + N(0,1)",
+  "Rf = R",
+  "Y0part = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 0.83\u00b7U + 0.68\u00b7W + 0.42\u00b7Rf + 0\u00b7Zc + 0\u00b7E + 0\u00b7P1 + 0\u00b7Z2 + 0.51\u00b7L + 0.52\u00b7M + \u03b5y",
+  "effect_i = 0.8 + 0.67\u00b7X2 + 0.55\u00b7U + 0\u00b7Rf + 0\u00b7(Y0part at T=0 \u2212 0.27)",
+  "Ycont = Y0part + T\u00b7(effect_i + 0\u00b7M)",
+  "Y = Ycont",
+  "Ypre = X1 + 0.6\u00b7X2 + (0.83 \u2212 0.345)\u00b7U + 0\u00b7W + (0.42 \u2212 0)\u00b7Rf + 0\u00b7T + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "recorded confounders C1 ~ N(0,1), C2 ~ N(0,1), C3 ~ N(0,1) (0/1 if a yes/no column)",
+  "T index += 0.47\u00b7C1 + -0.47\u00b7C2 + 0.34\u00b7C3",
+  "Y0part and Ypre += 0.56\u00b7C1 + 0.5\u00b7C2 + 0.56\u00b7C3",
+  "irrelevant covariates N1 ~ N(0,1), N2 ~ N(0,1), N3 ~ N(0,1) (affect nothing)",
+  "K = 0.6\u00b7T + 0.5\u00b7standardized(Ycont) + N(0, 0.8\u00b2)  (follow-up measure: a bad control)",
+  "hard tier: T index += 0.46\u00b7(X1\u00b2 \u2212 1);  Y0part and Ypre += 0.86\u00b7(X1\u00b2 \u2212 1) + 0.86\u00b7X3\u00b7(X2 \u2212 0.45)"
+ ],
+ "columns": {
+  "X1": "age",
+  "X2": "female",
+  "X3": "income",
+  "C1": "age_band",
+  "C2": "tenure_months",
+  "C3": "app_user",
+  "N1": "credit_score",
+  "N2": "urban",
+  "N3": "email_opens",
+  "T": "reminded",
+  "L": "logins",
+  "M": "deposits",
+  "K": "complaints",
+  "Y": "balance"
+ },
+ "hidden": {
+  "U": "saver's discipline",
+  "W": "saver's attention to finances"
+ },
+ "diagnostics": {
+  "effect of T on M (difference in means)": 1.386
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "violations": [
+    {
+     "id": "S1.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "Treatment was not randomized: `reminded` was chosen by the people involved; it depends on `age`, `female`, `age_band`, `tenure_months` and `app_user`, and on the saver's discipline.",
+     "scm_term": "T = 1{t0 + t_x(0.6\u00b7X1 + X2) + t_u\u00b7U + t_z\u00b7Z + t_e\u00b7E + logistic > 0}",
+     "knobs": {
+      "t_mode": "index",
+      "t_u": 0.475
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 440.97661908620836,
+    "se": 18.43231527872605,
+    "error": 274.58614630745376,
+    "z": 14.896997048676338,
+    "miss_ratio": 4.965665682892113,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "The treatment is binary; there is no multi-level dose."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no second treatment stage."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units are sampled independently; there are no clusters with assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "violations": [
+    {
+     "id": "S7.2",
+     "assumption": "No unmeasured confounding given X",
+     "status": "Untestable",
+     "mechanism": "The saver's discipline, which was not recorded, raises both the chance of `reminded` and `balance`; {P1} and {P2} measure it only with error.",
+     "scm_term": "T index += 0.475\u00b7U ;  Y += 0.83\u00b7U",
+     "knobs": {
+      "t_u": 0.475,
+      "bu": 0.83
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 290.2803611405575,
+    "se": 12.813523500798754,
+    "error": 123.8898883618029,
+    "z": 9.66868233816249,
+    "miss_ratio": 3.2228941127208297,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units are sampled independently; no network or cluster exposure is recorded."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "All savers come from one population; there is no separate target population to carry an effect to."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`balance` is recorded for the same savers as `reminded`; there is no experimental sample with only short-term outcomes."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATE, ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 127.21835854178968,
+    "se": 7.688074189354085,
+    "error": -39.17211423696493,
+    "z": 5.095179010005884,
+    "miss_ratio": 1.6983930033352947
+   }
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "No pair of proxy measurements of an unrecorded factor is recorded."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "No instrument is recorded: no variable shifts `reminded` from outside the saver's own choice."
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `reminded` from outside the saver's own choice."
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `reminded` from outside the saver's own choice."
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `reminded` from outside the saver's own choice."
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose and no continuous instrument for it."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `reminded` from outside the saver's own choice."
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "`balance` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "There are two outcome measurements per saver and one adoption date; adoption is not staggered."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment does not follow a group-by-subgroup rule; there is no untreated subgroup inside the treated group to difference against."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment status is recorded once; there is no change in uptake over time between groups."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose to compare across groups over time."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "`balance` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are saver-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are saver-level with one earlier outcome; a latent factor model cannot be estimated."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are saver-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "There is one earlier outcome measurement, not a time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no time-varying treatment."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "There is no assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "violated",
+   "links": {
+    "CDE": "main"
+   },
+   "violations": [
+    {
+     "id": "S49.2",
+     "assumption": "Treatment and mediator were randomly assigned",
+     "status": "By design",
+     "mechanism": "`deposits` was not assigned at random; it follows from `reminded`, `age`, `logins` and unrecorded factors. Treatment was not randomized: `reminded` was chosen by the people involved; it depends on `age`, `female`, `age_band`, `tenure_months` and `app_user`, and on the saver's discipline.",
+     "scm_term": "M = m_t\u00b7T + 0.4\u00b7X1 + m_w\u00b7W + l_m\u00b7L + noise",
+     "knobs": {
+      "m_mode": "natural",
+      "t_mode": "index"
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 232.461768807137,
+    "se": 17.352070778069518,
+    "error": 66.07129602838239,
+    "z": 3.8076894033815747,
+    "miss_ratio": 1.2692298011271916,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "violated",
+   "links": {
+    "CDE": "main"
+   },
+   "violations": [
+    {
+     "id": "S50.2",
+     "assumption": "Treatment is unconfounded given X",
+     "status": "Untestable",
+     "mechanism": "The saver's discipline, which was not recorded, raises both the chance of `reminded` and `balance`; {P1} and {P2} measure it only with error.",
+     "scm_term": "T index += 0.475\u00b7U ;  Y += 0.83\u00b7U",
+     "knobs": {
+      "t_u": 0.475,
+      "bu": 0.83
+     },
+     "shows_in": "description"
+    },
+    {
+     "id": "S50.3",
+     "assumption": "Mediator is unconfounded given treatment and X",
+     "status": "Untestable",
+     "mechanism": "The saver's attention to finances, which was not recorded, moves both `deposits` and `balance`.",
+     "scm_term": "M += 0.3\u00b7W ;  Y += 0.68\u00b7W",
+     "knobs": {
+      "m_w": 0.3,
+      "y_w": 0.68
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 186.86514653795695,
+    "se": 12.91693923690288,
+    "error": 20.474673759202318,
+    "z": 1.5851025837999972,
+    "miss_ratio": 0.5283675279333324,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "Identifies a different estimand (NDE, NIE), not the one asked for.",
+   "numeric": {
+    "estimate": 162.7833795489709,
+    "se": 12.174540747930292,
+    "error": -3.607093229783702,
+    "z": 0.2962816671665351,
+    "miss_ratio": 0.09876055572217836
+   }
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `reminded` from outside the saver's own choice."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "`balance` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "There is one sample and a continuous outcome; the probability of necessity needs a binary outcome with experimental and observational data."
+  }
+ },
+ "scores": {
+  "target_z": {},
+  "min_decoy_miss_ratio": 0.5283675279333324,
+  "decoys_run": 4,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [
+   "S50"
+  ],
+  "decoys_clearly_wrong": [
+   "S1",
+   "S7",
+   "S49"
+  ],
+  "n_violated": 4,
+  "n_absent": 34,
+  "also_holds": []
+ },
+ "seconds": 3.8
+}

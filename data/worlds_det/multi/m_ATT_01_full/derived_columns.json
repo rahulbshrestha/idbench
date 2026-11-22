@@ -1,0 +1,6 @@
+[
+  {
+    "description": "ATT inverse-probability weight using the empirical randomized treatment propensity; treated units receive 1 and controls receive p/(1-p).",
+    "name": "ipw_weight"
+  }
+]

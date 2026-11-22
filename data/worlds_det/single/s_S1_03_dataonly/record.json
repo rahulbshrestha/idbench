@@ -1,0 +1,607 @@
+{
+ "world_id": "s_S1_03_dataonly",
+ "set": "single",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "xs",
+ "domain": "liberia_order",
+ "replicate": 3,
+ "seed": 2372320093,
+ "mode": "dataonly",
+ "tier": "standard",
+ "n_rows": 6000,
+ "story": {
+  "id": "liberia_order",
+  "topic": "politics",
+  "source": {
+   "name": "Replication Data for: How to Promote Order and Property Rights under Weak Rule of Law? An Experiment in Changing Dispute Resolution Behavior through Community Education",
+   "doi": "doi:10.7910/DVN/UNO6QU",
+   "url": "https://doi.org/10.7910/DVN/UNO6QU",
+   "publisher": "The Abdul Latif Jameel Poverty Action Lab Dataverse",
+   "authors": [
+    "Blattman, Chris",
+    "Hartman, Alexandra",
+    "Blair, Robert"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S1",
+  "S7"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "QTE",
+ "estimand_name": "Quantile Treatment Effect (QTE)",
+ "targets": [
+  "S1"
+ ],
+ "question": "By how much does completing the dispute-resolution training shift the 75th percentile of violent incidents per 1000, comparing everyone receiving it with no one receiving it?",
+ "truth": 4.347088709736079,
+ "truth_raw": 2.1735443548680395,
+ "y_scale": 2.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 23723200930,
+   "passed": true,
+   "target": {
+    "S1": {
+     "estimate": 2.1554064139440703,
+     "se": 0.11710659062333528,
+     "z": 0.1548840319526388
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "none",
+  "rd": "none",
+  "did": "ant"
+ },
+ "knobs": {
+  "t_mode": "random",
+  "t0": -0.19,
+  "t_x": 0.84,
+  "t_u": 0.95,
+  "t_z": 1.58,
+  "t_e": 0.0,
+  "p": 0.51,
+  "z_kind": "binary",
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "defier": 0.0,
+  "manip": 0.0,
+  "y_e": 0.0,
+  "y_r": 0.47,
+  "tau_r": 0.0,
+  "flat_w": 0.0,
+  "trend_r": 0.0,
+  "bu": 1.1,
+  "utrend": 0.0,
+  "ant": 0.63,
+  "rho": 0.6,
+  "tau": 0.81,
+  "tau_x2": 0.56,
+  "tau_u": 0.44,
+  "tau_rank": 0.0,
+  "b_tm": 0.0,
+  "m_mode": "natural",
+  "m_t": 0.85,
+  "b_m": 0.55,
+  "m_u": 0.0,
+  "m_w": 0.8,
+  "y_w": 0.8,
+  "y_w_pre": 0.0,
+  "l_t": 0.67,
+  "l_m": 0.51,
+  "l_y": 0.45,
+  "m_z2": 0.0,
+  "y_z2": 0.0,
+  "p_a": 0.8,
+  "y_p1": 0.0,
+  "trend_a": 0.0,
+  "trend_b": 0.0,
+  "trend_ab": 0.0,
+  "g_up": 0.0,
+  "g_level": 0.0,
+  "g_trend": 0.0,
+  "sample": null,
+  "s_x": 0.0,
+  "y_binary": false,
+  "y_cut": 1.2,
+  "q": 0.75,
+  "m_ref": 1.0,
+  "cate_pop": "x2",
+  "late_pop": "z",
+  "z_natural": false,
+  "released": [
+   "Z"
+  ],
+  "c_t": [
+   0.4,
+   -0.45,
+   0.33,
+   -0.36
+  ],
+  "c_y": [
+   0.6,
+   0.58,
+   0.45,
+   0.53
+  ],
+  "n_noise": 3,
+  "collider": true,
+  "extra_roles": {
+   "C1": "party_id|party identification, 1\u20137|4|1.8|0",
+   "C2": "precinct_density|precinct population density, log|7|1|2",
+   "C3": "union_hh|union household (1 = yes)",
+   "C4": "news_days|days a week following the news|4|2|0",
+   "N1": "registered_years|years registered to vote|12|8|0",
+   "N2": "church|attends religious services weekly (1 = yes)",
+   "N3": "homeowner|owns a home (1 = yes)",
+   "K": "interest_followup|political interest at follow-up, 1\u20134|2.5|0.8|1"
+  },
+  "binary_extras": [
+   "C3",
+   "N2",
+   "N3"
+  ]
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)   [hidden] W ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "P1 = 0.8\u00b7U + N(0, 0.6\u00b2)   P2 = 0.8\u00b7U + N(0, 0.6\u00b2)",
+  "R ~ N(0,1)   E = 1{R \u2265 0}",
+  "Z ~ Bernoulli(\u03c3(0\u00b7U))   Zc = Z \u2212 0.5   s = 1",
+  "Z2 ~ Bernoulli(0.5)",
+  "T ~ Bernoulli(0.51)",
+  "L = 0.67\u00b7T + 0.5\u00b7X1 + N(0,1)",
+  "M = 0.85\u00b7T + 0.4\u00b7X1 + 0\u00b7U + 0.8\u00b7W + 0.51\u00b7L + 0\u00b7Z2 + N(0,1)",
+  "Rf = R",
+  "Y0part = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 1.1\u00b7U + 0.8\u00b7W + 0.47\u00b7Rf + 0\u00b7Zc + 0\u00b7E + 0\u00b7P1 + 0\u00b7Z2 + 0.45\u00b7L + 0.55\u00b7M + \u03b5y",
+  "effect_i = 0.81 + 0.56\u00b7X2 + 0.44\u00b7U + 0\u00b7Rf + 0\u00b7(Y0part at T=0 \u2212 0.27)",
+  "Ycont = Y0part + T\u00b7(effect_i + 0\u00b7M)",
+  "Y = Ycont",
+  "Ypre = X1 + 0.6\u00b7X2 + (1.1 \u2212 0)\u00b7U + 0\u00b7W + (0.47 \u2212 0)\u00b7Rf + 0.63\u00b7T + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "recorded confounders C1 ~ N(0,1), C2 ~ N(0,1), C3 ~ N(0,1), C4 ~ N(0,1) (0/1 if a yes/no column)",
+  "T index += 0.4\u00b7C1 + -0.45\u00b7C2 + 0.33\u00b7C3 + -0.36\u00b7C4",
+  "Y0part and Ypre += 0.6\u00b7C1 + 0.58\u00b7C2 + 0.45\u00b7C3 + 0.53\u00b7C4",
+  "irrelevant covariates N1 ~ N(0,1), N2 ~ N(0,1), N3 ~ N(0,1) (affect nothing)",
+  "K = 0.6\u00b7T + 0.5\u00b7standardized(Ycont) + N(0, 0.8\u00b2)  (follow-up measure: a bad control)"
+ ],
+ "columns": {
+  "X1": "pop_k",
+  "X2": "plantation",
+  "X3": "road_km",
+  "C1": "party_id",
+  "C2": "precinct_density",
+  "C3": "union_hh",
+  "C4": "news_days",
+  "N1": "registered_years",
+  "N2": "church",
+  "N3": "homeowner",
+  "Z": "assigned",
+  "T": "trained",
+  "K": "interest_followup",
+  "Y": "violence"
+ },
+ "hidden": {
+  "U": "community's cohesion",
+  "W": "community's informal leadership"
+ },
+ "diagnostics": {
+  "first_stage_F (Z on T)": 1.8,
+  "P(T=1 | Z off)": 0.51,
+  "P(T=1 | Z on)": 0.527
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "target",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "numeric": {
+    "estimate": 4.310812827888141,
+    "se": 0.23421318124667057,
+    "error": -0.03627588184793851,
+    "z": 0.1548840319526388,
+    "miss_ratio": 0.0516280106508796
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "The treatment is binary; there is no multi-level dose."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no second treatment stage."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units are sampled independently; there are no clusters with assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "also_holds",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "why": "Randomization implies conditional exchangeability, so backdoor adjustment (with any baseline set) holds too.",
+   "numeric": {
+    "estimate": 4.2397324147767,
+    "se": 0.21540936864554358,
+    "error": -0.10735629495937893,
+    "z": 0.4983826638294171,
+    "miss_ratio": 0.16612755460980572
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units are sampled independently; no network or cluster exposure is recorded."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "All communities come from one population; there is no separate target population to carry an effect to."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`violence` is recorded for the same communities as `trained`; there is no experimental sample with only short-term outcomes."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No variable on the path from `trained` to `violence` is recorded."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "No pair of proxy measurements of an unrecorded factor is recorded."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "Identifies a different estimand (LATE), not the one asked for.",
+   "numeric": {
+    "estimate": 4.572736142220828,
+    "se": 356.4174856263556,
+    "error": 0.22564743248474883,
+    "z": 0.0006330986598151995,
+    "miss_ratio": 0.00021103288660506646
+   }
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": 4.572736142220828,
+    "se": 356.4174856263556,
+    "error": 0.22564743248474883,
+    "z": 0.0006330986598151995,
+    "miss_ratio": 0.00021103288660506646
+   }
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": 4.572736142220828,
+    "se": 356.4174856263556,
+    "error": 0.22564743248474883,
+    "z": 0.0006330986598151995,
+    "miss_ratio": 0.00021103288660506646
+   }
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 4.572736142220828,
+    "se": 356.4174856263556,
+    "error": 0.22564743248474883,
+    "z": 0.0006330986598151995,
+    "miss_ratio": 0.00021103288660506646
+   }
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose and no continuous instrument for it."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "violated",
+   "links": {
+    "QTE": "added"
+   },
+   "violations": [
+    {
+     "id": "S24.1",
+     "assumption": "Instrument affects treatment",
+     "status": "Testable",
+     "mechanism": "`assigned` does not change who gets `trained`: treatment was assigned at random.",
+     "scm_term": "no Z term in the treatment equation",
+     "knobs": {
+      "t_mode": "random",
+      "t_z": 1.58
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 3.4003193023138447,
+    "se": 4.408283459709646,
+    "error": -0.9467694074222344,
+    "z": 0.21477053734756743,
+    "miss_ratio": 0.07159017911585581,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "`violence` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "There are two outcome measurements per community and one adoption date; adoption is not staggered."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment does not follow a group-by-subgroup rule; there is no untreated subgroup inside the treated group to difference against."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment status is recorded once; there is no change in uptake over time between groups."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose to compare across groups over time."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "`violence` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are community-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are community-level with one earlier outcome; a latent factor model cannot be estimated."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are community-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "There is one earlier outcome measurement, not a time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no time-varying treatment."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "There is no assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `trained` to `violence` is recorded."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `trained` to `violence` is recorded."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "No variable on the path from `trained` to `violence` is recorded."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No variable on the path from `trained` to `violence` is recorded."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No variable on the path from `trained` to `violence` is recorded."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "There is one sample and a continuous outcome; the probability of necessity needs a binary outcome with experimental and observational data."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S1": 0.1548840319526388
+  },
+  "min_decoy_miss_ratio": 0.07159017911585581,
+  "decoys_run": 1,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [
+   "S24"
+  ],
+  "decoys_clearly_wrong": [],
+  "n_violated": 1,
+  "n_absent": 35,
+  "also_holds": [
+   "S7"
+  ]
+ },
+ "seconds": 14.2
+}

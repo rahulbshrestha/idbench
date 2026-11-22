@@ -1,0 +1,206 @@
+{
+  "variables": {
+    "treatment": [
+      "treated_water"
+    ],
+    "outcome": [
+      "illness_days"
+    ],
+    "instrument": [
+      "free_bottle"
+    ],
+    "unit_id": [
+      "id"
+    ],
+    "instrument_var": [
+      "free_bottle"
+    ]
+  },
+  "types": {
+    "id": {
+      "roles": [
+        "unit_id"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 6000
+      }
+    },
+    "hh_size": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 16
+      }
+    },
+    "child_under5": {
+      "roles": [],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "water_dist": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 58
+      }
+    },
+    "smoker": {
+      "roles": [],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "sbp": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 98
+      }
+    },
+    "insured_before": {
+      "roles": [],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "household_size": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 12
+      }
+    },
+    "distance_km": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 190
+      }
+    },
+    "free_bottle": {
+      "roles": [
+        "instrument",
+        "instrument_var"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "treated_water": {
+      "roles": [
+        "treatment"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "satisfaction": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 104
+      }
+    },
+    "illness_days": {
+      "roles": [
+        "outcome"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 276
+      }
+    }
+  },
+  "design": {
+    "method": "IV",
+    "time_variable": null,
+    "unit_variable": null
+  },
+  "missingness": {
+    "id": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "hh_size": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "child_under5": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "water_dist": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "smoker": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "sbp": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "insured_before": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "household_size": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "distance_km": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "free_bottle": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "treated_water": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "satisfaction": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "illness_days": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "transformations": [],
+  "structural_prerequisites": [
+    "missing-by-role: treatment, outcome, and instrument have no missing values",
+    "sparse-instrument: verify free_bottle has both assignment levels and predicts treated_water",
+    "instrument-exclusion: verify free_bottle affects illness_days only through treated_water",
+    "monotonicity: verify no household is less likely to receive treatment when offered free disinfectant",
+    "first-stage-strength: assess the association between free_bottle and treated_water"
+  ],
+  "provenance": {
+    "source": "dataset profile, causal query, variable contract and LLM proposal",
+    "generated_spec": true,
+    "unresolved_role_ambiguities": []
+  }
+}

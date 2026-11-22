@@ -1,0 +1,502 @@
+{
+ "world_id": "s_S35_09_dataonly",
+ "set": "single",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "panel",
+ "domain": "minwage_border",
+ "replicate": 9,
+ "seed": 3735926702,
+ "mode": "dataonly",
+ "tier": "standard",
+ "n_rows": 0,
+ "story": {
+  "id": "minwage_border",
+  "topic": "labor",
+  "source": {
+   "name": "Replication data for: Minimum Wage Effects across State Borders: Estimates Using Contiguous Counties",
+   "doi": "doi:10.7910/DVN/L4DUZ7",
+   "url": "https://doi.org/10.7910/DVN/L4DUZ7",
+   "publisher": "Review of Economics and Statistics Dataverse",
+   "authors": [
+    "Arindrajit Dube",
+    "T. William Lester",
+    "Michael Reich"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {
+  "shock": 1.09
+ },
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S35",
+  "S34",
+  "S42",
+  "S43"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "ATT",
+ "estimand_name": "Average Treatment Effect on the Treated (ATT)",
+ "targets": [
+  "S35"
+ ],
+ "question": "What is the average effect of the minimum-wage increase on restaurant employment over the county-quarters in which it was in place?",
+ "truth": 5.769044582043344,
+ "truth_raw": 3.8460297213622296,
+ "y_scale": 1.5,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 37359267020,
+   "passed": true,
+   "target": {
+    "S35": {
+     "estimate": 3.823565093638874,
+     "se": 0.09196968417397292,
+     "z": 0.244261225045211
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "design": "staggered"
+ },
+ "knobs": {
+  "mode": "staggered",
+  "tau": 1.96,
+  "growth": 0.09,
+  "shock": 0.0,
+  "f_slope": 0.16,
+  "noise": 0.15,
+  "lam_gap": 0.63,
+  "a_gap": 2.85,
+  "drift": 0.0
+ },
+ "equations": [
+  "300 units, periods 1\u20138",
+  "a_i ~ N(0,1) [hidden];  adopt in period 4 if a_i > 0.6, in period 6 if 0 < a_i \u2264 0.6, never otherwise",
+  "delta_t = random walk (sd 0.4) + 0\u00b71{t \u2265 4}",
+  "Y_it(0) = a_i + delta_t + 0\u00b7t\u00b7adopter_i + N(0, 0.5\u00b2)",
+  "effect_it = 1.96 \u00b7 (1.5 if cohort 4 else 1) \u00b7 (1 + 3\u00b70.09\u00b7(t \u2212 adoption period))",
+  "Y_it = Y_it(0) + D_it\u00b7effect_it"
+ ],
+ "columns": {
+  "unit": "county",
+  "period": "quarter",
+  "D": "min_wage_up",
+  "Y": "rest_emp"
+ },
+ "hidden": {},
+ "diagnostics": {
+  "units": 300,
+  "periods": 8,
+  "treated units": 158
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "violations": [
+    {
+     "id": "S1.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "Treatment was not assigned at random; the treated countys were chosen.",
+     "scm_term": "treatment follows unit characteristics",
+     "knobs": {
+      "mode": "staggered"
+     },
+     "shows_in": "description"
+    }
+   ]
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs a multi-level dose assigned at random."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs treatment randomized at two stages."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs clusters with randomly assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "violations": [
+    {
+     "id": "S7.2",
+     "assumption": "No unmeasured confounding given X",
+     "status": "Untestable",
+     "mechanism": "What sets the treated countys apart (their unrecorded level and their unrecorded sensitivity to common conditions) is not a recorded covariate.",
+     "scm_term": "Y(0) = a_i + delta_t + lam_i\u00b7F_t + e ;  a_i, lam_i unrecorded",
+     "knobs": {
+      "mode": "staggered"
+     },
+     "shows_in": "description"
+    }
+   ]
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs a recorded exposure to other counties' treatment."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs a separate target population."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs an experimental sample with a short-term surrogate and a second sample with the long-term outcome."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs a mediator that carries the effect."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs two proxies of the hidden confounder."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs an instrument for a binary treatment."
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs an instrument for a binary treatment."
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs a continuous instrument for a binary treatment."
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs an encouragement with one-sided take-up."
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs a continuous instrument for a continuous dose."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs an instrument for a binary treatment."
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs a score with a cutoff that shifts treatment."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "also_holds",
+   "links": {
+    "ATT": "main"
+   },
+   "why": "Any single cohort against the never-treated units is a valid two-group DiD."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "target",
+   "links": {
+    "ATT": "main"
+   },
+   "numeric": {
+    "estimate": 5.735347640458311,
+    "se": 0.1379545262609594,
+    "error": -0.03369694158503367,
+    "z": 0.244261225045211,
+    "miss_ratio": 0.08142040834840365
+   }
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs an untreated subgroup inside the treated group."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs groups whose treatment uptake changes over time."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs a continuous dose with untreated counties observed before and after."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs treated and untreated groups observed before and after one treatment date."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "violated",
+   "links": {
+    "ATT": "main"
+   },
+   "violations": [
+    {
+     "id": "S41.2",
+     "assumption": "Treated unit lies within the donor range",
+     "status": "Testable",
+     "mechanism": "Adoption followed the county's level: every adopting county has a higher baseline `rest_emp` than every never-treated one, so the adopters lie outside the donor range.",
+     "scm_term": "adopt if a_i > 0",
+     "knobs": {},
+     "shows_in": "data"
+    }
+   ]
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "also_holds",
+   "links": {
+    "ATT": "main"
+   },
+   "why": "Untreated outcomes follow a low-rank factor model here, which is all the factor-model strategy needs."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "also_holds",
+   "links": {
+    "ATT": "main"
+   },
+   "why": "Unit and time fixed effects are a special case of weighted parallel trends."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "violated",
+   "links": {
+    "ATT": "added"
+   },
+   "violations": [
+    {
+     "id": "S44.2",
+     "assumption": "Trend would have continued without treatment",
+     "status": "Untestable",
+     "mechanism": "Common conditions move irregularly from period to period, so a county's own past trend does not predict its path.",
+     "scm_term": "delta_t and F_t are random walks",
+     "knobs": {},
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 4.713546393573741,
+    "se": 0.1688962311771434,
+    "error": -1.055498188469604,
+    "z": 6.249388640073123,
+    "miss_ratio": 2.083129546691041,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs a treatment given at several times."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs an assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs a treatment and a mediator both assigned at random."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs separate instruments for treatment and mediator."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs a mediator and an earlier outcome measurement."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "Units adopt the treatment at different dates and are followed for 8 periods. The strategy needs a binary outcome in experimental and observational samples."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S35": 0.244261225045211
+  },
+  "min_decoy_miss_ratio": 2.083129546691041,
+  "decoys_run": 1,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [],
+  "decoys_clearly_wrong": [
+   "S44"
+  ],
+  "n_violated": 4,
+  "n_absent": 30,
+  "also_holds": [
+   "S34",
+   "S42",
+   "S43"
+  ]
+ },
+ "seconds": 1.0
+}

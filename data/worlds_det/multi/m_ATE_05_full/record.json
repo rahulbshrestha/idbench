@@ -1,0 +1,696 @@
+{
+ "world_id": "m_ATE_05_full",
+ "set": "multi",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "xs",
+ "domain": "fertilizer",
+ "replicate": 5,
+ "seed": 2954457293,
+ "mode": "full",
+ "tier": "standard",
+ "n_rows": 6000,
+ "story": {
+  "id": "fertilizer",
+  "topic": "development",
+  "source": {
+   "name": "Replication data for: Nudging Farmers to Use Fertilizer: Theory and Experimental Evidence from Kenya",
+   "doi": "doi:10.3886/E112458V1-198069",
+   "url": "https://doi.org/10.3886/E112458V1-198069",
+   "publisher": "ICPSR Harvested Dataverse",
+   "authors": [
+    "Duflo, Esther",
+    "Kremer, Michael",
+    "Robinson, Jonathan"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S1",
+  "S7"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "ATE",
+ "estimand_name": "Average Treatment Effect (ATE)",
+ "targets": [
+  "S1",
+  "S7"
+ ],
+ "question": "What is the average effect of using fertilizer on maize yield across all farmers?",
+ "truth": 530.7354399973082,
+ "truth_raw": 2.122941759989233,
+ "y_scale": 250.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 29544572930,
+   "passed": true,
+   "target": {
+    "S1": {
+     "estimate": 2.112592722791456,
+     "se": 0.07037290318787365,
+     "z": 0.147059972361071
+    },
+    "S7": {
+     "estimate": 2.0282846904722853,
+     "se": 0.05611844627660215,
+     "z": 1.6867371746251203
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "none",
+  "rd": "none",
+  "did": "ant"
+ },
+ "knobs": {
+  "t_mode": "random",
+  "t0": -0.2,
+  "t_x": 0.73,
+  "t_u": 0.0,
+  "t_z": 1.35,
+  "t_e": 0.0,
+  "p": 0.52,
+  "z_kind": "binary",
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "defier": 0.0,
+  "manip": 0.0,
+  "y_e": 0.0,
+  "y_r": 0.41,
+  "tau_r": 0.0,
+  "flat_w": 0.0,
+  "trend_r": 0.0,
+  "bu": 1.16,
+  "utrend": 0.0,
+  "ant": 0.61,
+  "rho": 0.6,
+  "tau": 1.13,
+  "tau_x2": 0.65,
+  "tau_u": 0.41,
+  "tau_rank": 0.0,
+  "b_tm": 0.0,
+  "m_mode": "natural",
+  "m_t": 0.73,
+  "b_m": 0.45,
+  "m_u": 0.0,
+  "m_w": 0.69,
+  "y_w": 0.73,
+  "y_w_pre": 0.0,
+  "l_t": 0.49,
+  "l_m": 0.6,
+  "l_y": 0.49,
+  "m_z2": 0.0,
+  "y_z2": 0.0,
+  "p_a": 0.8,
+  "y_p1": 0.0,
+  "trend_a": 0.0,
+  "trend_b": 0.0,
+  "trend_ab": 0.0,
+  "g_up": 0.0,
+  "g_level": 0.0,
+  "g_trend": 0.0,
+  "sample": null,
+  "s_x": 0.0,
+  "y_binary": false,
+  "y_cut": 1.2,
+  "q": 0.75,
+  "m_ref": 1.0,
+  "cate_pop": "x2",
+  "late_pop": "z",
+  "z_natural": false,
+  "released": [
+   "Ypre",
+   "Z"
+  ],
+  "c_t": [
+   0.4,
+   -0.35,
+   0.43,
+   -0.47
+  ],
+  "c_y": [
+   0.41,
+   0.54,
+   0.47,
+   0.55
+  ],
+  "n_noise": 3,
+  "collider": true,
+  "extra_roles": {
+   "C1": "hh_members|household members|5|2|0",
+   "C2": "roof_metal|metal roof (1 = yes)",
+   "C3": "land_acres|land owned, acres|2|1.5|1",
+   "C4": "livestock|livestock units|3|2|1",
+   "N1": "head_school|years of schooling of the household head|5|3|0",
+   "N2": "mobile_phone|owns a mobile phone (1 = yes)",
+   "N3": "dist_market|km to the nearest market|8|4|1",
+   "K": "savings_followup|savings at follow-up, $10s|12|6|1"
+  },
+  "binary_extras": [
+   "C2",
+   "N2"
+  ]
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)   [hidden] W ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "P1 = 0.8\u00b7U + N(0, 0.6\u00b2)   P2 = 0.8\u00b7U + N(0, 0.6\u00b2)",
+  "R ~ N(0,1)   E = 1{R \u2265 0}",
+  "Z ~ Bernoulli(\u03c3(0\u00b7U))   Zc = Z \u2212 0.5   s = 1",
+  "Z2 ~ Bernoulli(0.5)",
+  "T ~ Bernoulli(0.52)",
+  "L = 0.49\u00b7T + 0.5\u00b7X1 + N(0,1)",
+  "M = 0.73\u00b7T + 0.4\u00b7X1 + 0\u00b7U + 0.69\u00b7W + 0.6\u00b7L + 0\u00b7Z2 + N(0,1)",
+  "Rf = R",
+  "Y0part = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 1.16\u00b7U + 0.73\u00b7W + 0.41\u00b7Rf + 0\u00b7Zc + 0\u00b7E + 0\u00b7P1 + 0\u00b7Z2 + 0.49\u00b7L + 0.45\u00b7M + \u03b5y",
+  "effect_i = 1.13 + 0.65\u00b7X2 + 0.41\u00b7U + 0\u00b7Rf + 0\u00b7(Y0part at T=0 \u2212 0.27)",
+  "Ycont = Y0part + T\u00b7(effect_i + 0\u00b7M)",
+  "Y = Ycont",
+  "Ypre = X1 + 0.6\u00b7X2 + (1.16 \u2212 0)\u00b7U + 0\u00b7W + (0.41 \u2212 0)\u00b7Rf + 0.61\u00b7T + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "recorded confounders C1 ~ N(0,1), C2 ~ N(0,1), C3 ~ N(0,1), C4 ~ N(0,1) (0/1 if a yes/no column)",
+  "T index += 0.4\u00b7C1 + -0.35\u00b7C2 + 0.43\u00b7C3 + -0.47\u00b7C4",
+  "Y0part and Ypre += 0.41\u00b7C1 + 0.54\u00b7C2 + 0.47\u00b7C3 + 0.55\u00b7C4",
+  "irrelevant covariates N1 ~ N(0,1), N2 ~ N(0,1), N3 ~ N(0,1) (affect nothing)",
+  "K = 0.6\u00b7T + 0.5\u00b7standardized(Ycont) + N(0, 0.8\u00b2)  (follow-up measure: a bad control)"
+ ],
+ "columns": {
+  "X1": "farm_acres",
+  "X2": "female",
+  "X3": "school_years",
+  "C1": "hh_members",
+  "C2": "roof_metal",
+  "C3": "land_acres",
+  "C4": "livestock",
+  "N1": "head_school",
+  "N2": "mobile_phone",
+  "N3": "dist_market",
+  "Z": "offer",
+  "T": "used",
+  "Ypre": "yield_prev",
+  "K": "savings_followup",
+  "Y": "yield"
+ },
+ "hidden": {
+  "U": "farmer's patience"
+ },
+ "diagnostics": {
+  "first_stage_F (Z on T)": 0.4,
+  "P(T=1 | Z off)": 0.532,
+  "P(T=1 | Z on)": 0.524,
+  "baseline outcome gap, treated minus untreated": 0.655
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "target",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "numeric": {
+    "estimate": 528.148180697864,
+    "se": 17.59322579696841,
+    "error": -2.5872592994442556,
+    "z": 0.147059972361071,
+    "miss_ratio": 0.04901999078702366
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "The treatment is binary; there is no multi-level dose."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no second treatment stage."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units are sampled independently; there are no clusters with assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "target",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "numeric": {
+    "estimate": 507.07117261807133,
+    "se": 14.02961156915054,
+    "error": -23.664267379236883,
+    "z": 1.6867371746251203,
+    "miss_ratio": 0.5622457248750401
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units are sampled independently; no network or cluster exposure is recorded."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "All farmers come from one population; there is no separate target population to carry an effect to."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`yield` is recorded for the same farmers as `used`; there is no experimental sample with only short-term outcomes."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No variable on the path from `used` to `yield` is recorded."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "No pair of proxy measurements of an unrecorded factor is recorded."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "Identifies a different estimand (LATE), not the one asked for.",
+   "numeric": {
+    "estimate": 205.55612665245653,
+    "se": 156515.46089718002,
+    "error": -325.17931334485166,
+    "z": 0.0020776178371188026,
+    "miss_ratio": 0.0006925392790396008
+   }
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "violated",
+   "links": {
+    "ATE": "added"
+   },
+   "violations": [
+    {
+     "id": "S18.1",
+     "assumption": "Instrument affects treatment",
+     "status": "Testable",
+     "mechanism": "`offer` does not change who gets `used`: treatment was assigned at random.",
+     "scm_term": "no Z term in the treatment equation",
+     "knobs": {
+      "t_mode": "random",
+      "t_z": 1.35
+     },
+     "shows_in": "data"
+    },
+    {
+     "id": "S18.5",
+     "assumption": "Effect homogeneity conditions hold",
+     "status": "Untestable",
+     "mechanism": "The effect differs across farmers (it varies with `female` and the farmer's patience), so the complier effect is not the population effect.",
+     "scm_term": "effect_i = 1.13 + 0.65\u00b7X2 + 0.41\u00b7U + 0.0\u00b7R + 0.0\u00b7(Y0_i \u2212 mean)",
+     "knobs": {
+      "tau_x2": 0.65,
+      "tau_u": 0.41,
+      "tau_r": 0.0,
+      "tau_rank": 0.0
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 205.55612665245653,
+    "se": 156515.46089718002,
+    "error": -325.17931334485166,
+    "z": 0.0020776178371188026,
+    "miss_ratio": 0.0006925392790396008,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "violated",
+   "links": {
+    "ATE": "added"
+   },
+   "violations": [
+    {
+     "id": "S19.1",
+     "assumption": "Instrument affects treatment",
+     "status": "Testable",
+     "mechanism": "`offer` does not change who gets `used`: treatment was assigned at random.",
+     "scm_term": "no Z term in the treatment equation",
+     "knobs": {
+      "t_mode": "random",
+      "t_z": 1.35
+     },
+     "shows_in": "data"
+    },
+    {
+     "id": "S19.2",
+     "assumption": "Treatment probability reaches 0 and 1 across instrument values",
+     "status": "Testable",
+     "mechanism": "At every value of `offer` some farmers take `used` and some do not; the treatment probability never reaches 0 or 1.",
+     "scm_term": "0 < P(T=1 | Z=z) < 1 for all z",
+     "knobs": {
+      "z_kind": "binary",
+      "t_z": 1.35
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 205.55612665245653,
+    "se": 156515.46089718002,
+    "error": -325.17931334485166,
+    "z": 0.0020776178371188026,
+    "miss_ratio": 0.0006925392790396008,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 205.55612665245653,
+    "se": 156515.46089718002,
+    "error": -325.17931334485166,
+    "z": 0.0020776178371188026,
+    "miss_ratio": 0.0006925392790396008
+   }
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose and no continuous instrument for it."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "Identifies a different estimand (QTE), not the one asked for.",
+   "numeric": {
+    "estimate": -1193.6112948978296,
+    "se": 882.1651817443188,
+    "error": -1724.3467348951378,
+    "z": 1.9546755761608732,
+    "miss_ratio": 0.6515585253869578
+   }
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 359.6902014037173,
+    "se": 10.86678265700207,
+    "error": -171.04523859359088,
+    "z": 15.740191369648585,
+    "miss_ratio": 5.246730456549528
+   }
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "There are two outcome measurements per farmer and one adoption date; adoption is not staggered."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment does not follow a group-by-subgroup rule; there is no untreated subgroup inside the treated group to difference against."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment status is recorded once; there is no change in uptake over time between groups."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose to compare across groups over time."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "violated",
+   "links": {
+    "ATE": "added"
+   },
+   "violations": [
+    {
+     "id": "S39.3",
+     "assumption": "No anticipation",
+     "status": "Untestable",
+     "mechanism": "`yield_prev` was measured after `used` was known, and treated farmers had already responded.",
+     "scm_term": "Ypre += 0.61\u00b7T",
+     "knobs": {
+      "ant": 0.61
+     },
+     "shows_in": "description"
+    },
+    {
+     "id": "S39.4",
+     "assumption": "An assumption extends effects from the treated to the untreated",
+     "status": "Untestable",
+     "mechanism": "The effect differs between the kinds of farmers that take `used` and those that do not, so the effect on the treated does not extend to the rest.",
+     "scm_term": "effect_i = 1.13 + 0.65\u00b7X2 + 0.41\u00b7U",
+     "knobs": {
+      "tau_x2": 0.65,
+      "tau_u": 0.41
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 359.6902014037173,
+    "se": 10.86678265700207,
+    "error": -171.04523859359088,
+    "z": 15.740191369648585,
+    "miss_ratio": 5.246730456549528,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are farmer-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are farmer-level with one earlier outcome; a latent factor model cannot be estimated."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are farmer-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "There is one earlier outcome measurement, not a time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no time-varying treatment."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "There is no assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `used` to `yield` is recorded."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `used` to `yield` is recorded."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "No variable on the path from `used` to `yield` is recorded."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No variable on the path from `used` to `yield` is recorded."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No variable on the path from `used` to `yield` is recorded."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "There is one sample and a continuous outcome; the probability of necessity needs a binary outcome with experimental and observational data."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S1": 0.147059972361071,
+   "S7": 1.6867371746251203
+  },
+  "min_decoy_miss_ratio": 0.0006925392790396008,
+  "decoys_run": 3,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [
+   "S18",
+   "S19"
+  ],
+  "decoys_clearly_wrong": [
+   "S39"
+  ],
+  "n_violated": 3,
+  "n_absent": 33,
+  "also_holds": []
+ },
+ "seconds": 10.9
+}

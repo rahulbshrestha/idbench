@@ -1,0 +1,4 @@
+{
+  "propensity_score":"Estimated probability of receiving gift from the specified baseline covariates.",
+  "ipw_weight":"ATT inverse-probability weight: 1 for treated units and propensity\/(1-propensity) for controls."
+}

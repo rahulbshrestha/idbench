@@ -1,0 +1,74 @@
+{
+  "transformation_spec": {
+    "method": "IV",
+    "roles": {
+      "treatment": "wfh",
+      "outcome": "calls",
+      "duration": null,
+      "event": null,
+      "covariates": [],
+      "unit_id": "id",
+      "time_var": null,
+      "running_var": null,
+      "instrument_var": [
+        "won_wfh"
+      ],
+      "mediator": [
+        "job_satisfaction"
+      ],
+      "cluster_id": null
+    },
+    "row_filters": [
+      {
+        "type": "drop_missing_any",
+        "cols": [
+          "wfh",
+          "calls",
+          "won_wfh"
+        ],
+        "why": "IV estimation requires observed treatment, outcome, and instrument."
+      }
+    ],
+    "column_ops": [],
+    "method_constructs": [
+      {
+        "method": "IV",
+        "make": [
+          "endog",
+          "exog",
+          "instruments"
+        ],
+        "endog": [
+          "wfh"
+        ],
+        "exog": [],
+        "instruments": [
+          "won_wfh"
+        ],
+        "why": "Specify the treatment, instrument, and no requested covariates for LATE estimation."
+      }
+    ],
+    "assumption_prechecks": [
+      "missing-by-role",
+      "sparse-instrument"
+    ],
+    "notes": "Use won_wfh as the excluded instrument for wfh. Exclude job_satisfaction because it is a post-treatment mediator and may cause leakage."
+  },
+  "execution": {
+    "input_path": "/Users/rshrestha/projects/idbench/data/worlds_det/nonid/n_LATE_08_dataonly/data.csv",
+    "output_path": "/Users/rshrestha/projects/idbench/data/worlds_det/nonid/n_LATE_08_dataonly/data_cleaned_27384.csv",
+    "row_filter_applied": {
+      "type": "drop_missing_any",
+      "columns": [
+        "wfh",
+        "calls",
+        "won_wfh"
+      ]
+    },
+    "initial_rows": 6000,
+    "final_rows": 6000,
+    "dropped_rows": 0,
+    "original_columns_preserved": true,
+    "new_columns_created": []
+  }
+}

@@ -1,0 +1,241 @@
+world_id,set,archetype,targets,estimand,domain,passed,attempts,truth,target_z,n_violated,n_absent,also_holds,min_decoy_miss_ratio,decoys_close,decoys_imprecise,decoys_wrong,family_choices,seconds
+hn_ATE_00_dataonly,nonid,xs,,ATE,ultrapoor,True,1,54.2572,,2,36,,1.25,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.3
+hn_ATE_00_full,nonid,xs,,ATE,ultrapoor,True,1,62.6178,,3,35,,0.64,,S39,2/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.5
+hn_ATE_01_dataonly,nonid,xs,,ATE,fairtrade,True,1,59.8131,,2,36,,0.71,,S7,1/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.1
+hn_ATE_01_full,nonid,xs,,ATE,fairtrade,True,1,68.1737,,3,35,,0.27,S39,S7,1/3,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.3
+hn_ATE_02_dataonly,nonid,xs,,ATE,minimal_persuasion,True,1,34.9621,,4,34,,0.07,,S18 S19,2/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",4.4
+hn_ATE_02_full,nonid,xs,,ATE,minimal_persuasion,True,1,40.1724,,5,33,,0.07,,S18 S19 S39,2/5,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",5.0
+hn_ATE_03_dataonly,nonid,xs,,ATE,voter_gratitude,True,1,12.7708,,2,36,,1.53,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.0
+hn_ATE_03_full,nonid,xs,,ATE,voter_gratitude,True,1,14.5778,,3,35,,0.94,,S39,2/3,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.5
+hn_ATE_04_dataonly,nonid,xs,,ATE,salience,True,1,30.539,,2,36,,1.87,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.0
+hn_ATE_04_full,nonid,xs,,ATE,salience,True,1,36.2925,,3,35,,1.31,,,3/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.6
+hn_ATT_00_dataonly,nonid,xs,,ATT,canvass_gatekeepers,True,1,22.273,,3,35,,0.01,,S20,2/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",4.7
+hn_ATT_00_full,nonid,xs,,ATT,canvass_gatekeepers,True,1,22.273,,4,34,,0.01,,S20 S34,2/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",4.8
+hn_ATT_01_dataonly,nonid,xs,,ATT,angrist_evans,True,1,37.1509,,3,35,,0.00,,S20,2/3,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",4.3
+hn_ATT_01_full,nonid,xs,,ATT,angrist_evans,True,1,37.1509,,3,35,,0.00,,S20,2/3,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",4.6
+hn_ATT_02_dataonly,nonid,xs,,ATT,water_norms,True,1,35.9222,,2,36,,1.68,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.1
+hn_ATT_02_full,nonid,xs,,ATT,water_norms,True,1,35.9222,,3,35,,1.12,,,3/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.6
+hn_ATT_03_dataonly,nonid,xs,,ATT,coolers,True,1,152.698,,2,36,,1.07,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.0
+hn_ATT_03_full,nonid,xs,,ATT,coolers,True,1,152.698,,3,35,,0.26,S34,,2/3,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.6
+hn_ATT_04_dataonly,nonid,xs,,ATT,tracking,True,1,17.3458,,4,34,,0.07,S15,S7 S32,1/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.2
+hn_ATT_04_full,nonid,xs,,ATT,tracking,True,1,20.7545,,4,34,,0.13,S15,S7 S32,1/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.3
+hn_CATE_00_dataonly,nonid,xs,,CATE,opower_long,True,1,21.421,,2,36,,0.61,,S7,1/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.1
+hn_CATE_00_full,nonid,xs,,CATE,opower_long,True,1,21.421,,2,36,,0.61,,S7,1/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.3
+hn_CATE_01_dataonly,nonid,xs,,CATE,qob,True,1,174.5234,,2,36,,1.25,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.3
+hn_CATE_01_full,nonid,xs,,CATE,qob,True,1,174.5234,,2,36,,1.25,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.4
+hn_CATE_02_dataonly,nonid,xs,,CATE,after_midnight,True,1,22.8548,,4,34,,0.01,,S7 S31,2/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.1
+hn_CATE_02_full,nonid,xs,,CATE,after_midnight,True,1,22.8548,,4,34,,0.01,,S7 S31,2/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.1
+hn_CATE_03_dataonly,nonid,xs,,CATE,carbon_uganda,True,1,22.0627,,2,36,,1.59,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.3
+hn_CATE_03_full,nonid,xs,,CATE,carbon_uganda,True,1,22.0627,,2,36,,1.59,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.3
+hn_CATE_04_dataonly,nonid,xs,,CATE,progresa,True,1,58.1081,,2,36,,0.94,,S7,1/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.5
+hn_CATE_04_full,nonid,xs,,CATE,progresa,True,1,58.1081,,2,36,,0.94,,S7,1/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.5
+hn_CDE_00_dataonly,nonid,xs,,CDE,deworm_ext,True,1,14.8968,,4,34,,1.66,,,4/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.9
+hn_CDE_00_full,nonid,xs,,CDE,deworm_ext,True,1,14.8968,,4,34,,1.12,,,4/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.6
+hn_CDE_01_dataonly,nonid,xs,,CDE,immigration_info,True,1,30.9713,,4,34,,0.98,,S50,3/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",2.8
+hn_CDE_01_full,nonid,xs,,CDE,immigration_info,True,1,30.9713,,4,34,,0.31,,S50,3/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",3.0
+hn_CDE_02_dataonly,nonid,xs,,CDE,summer_jobs,True,1,1.5448,,4,34,,0.54,,S50,3/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",3.4
+hn_CDE_02_full,nonid,xs,,CDE,summer_jobs,True,1,1.5448,,4,34,,0.10,S50,,3/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",3.2
+hn_CDE_03_dataonly,nonid,xs,,CDE,reminders,True,1,166.3905,,4,34,,1.14,,,4/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",3.6
+hn_CDE_03_full,nonid,xs,,CDE,reminders,True,1,166.3905,,4,34,,0.53,,S50,3/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",3.8
+hn_CDE_04_dataonly,nonid,xs,,CDE,reservations,True,1,16.1898,,4,34,,1.26,,,4/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",3.3
+hn_CDE_04_full,nonid,xs,,CDE,reservations,True,1,16.1898,,4,34,,0.80,,S50,3/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",3.3
+hn_LATE_00_dataonly,nonid,xs,,LATE,springs,True,1,3.1974,,3,35,,0.52,,S16,2/3,"{""iv"": ""excl"", ""rd"": ""nojump"", ""did"": ""trend""}",5.6
+hn_LATE_00_full,nonid,xs,,LATE,springs,True,1,3.1974,,3,35,,0.52,,S16,2/3,"{""iv"": ""excl"", ""rd"": ""nojump"", ""did"": ""trend""}",5.4
+hn_LATE_01_dataonly,nonid,xs,,LATE,pes,True,1,46.7639,,3,35,,0.44,,S7,2/3,"{""iv"": ""excl"", ""rd"": ""manip"", ""did"": ""trend""}",4.9
+hn_LATE_01_full,nonid,xs,,LATE,pes,True,1,46.7639,,3,35,,0.44,,S7,2/3,"{""iv"": ""excl"", ""rd"": ""manip"", ""did"": ""trend""}",5.1
+hn_LATE_02_dataonly,nonid,xs,,LATE,chlorine,True,1,3.4359,,3,35,,0.64,,S16,2/3,"{""iv"": ""excl"", ""rd"": ""nojump"", ""did"": ""trend""}",5.0
+hn_LATE_02_full,nonid,xs,,LATE,chlorine,True,1,3.4359,,3,35,,0.64,,S16,2/3,"{""iv"": ""excl"", ""rd"": ""nojump"", ""did"": ""trend""}",5.1
+hn_LATE_03_dataonly,nonid,xs,,LATE,wfh,True,1,708.891,,3,35,,0.59,,S16,2/3,"{""iv"": ""excl"", ""rd"": ""manip"", ""did"": ""trend""}",5.1
+hn_LATE_03_full,nonid,xs,,LATE,wfh,True,1,708.891,,3,35,,0.59,,S16,2/3,"{""iv"": ""excl"", ""rd"": ""manip"", ""did"": ""trend""}",4.9
+hn_LATE_04_dataonly,nonid,xs,,LATE,incarceration_vote,True,1,29.6241,,3,35,,0.36,,S16,2/3,"{""iv"": ""excl"", ""rd"": ""nojump"", ""did"": ""trend""}",5.4
+hn_LATE_04_full,nonid,xs,,LATE,incarceration_vote,True,1,29.6241,,3,35,,0.36,,S16,2/3,"{""iv"": ""excl"", ""rd"": ""nojump"", ""did"": ""trend""}",5.4
+hn_NDE_00_dataonly,nonid,xs,,NDE,charter,True,1,12.936,,3,35,,1.24,,,3/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",3.8
+hn_NDE_00_full,nonid,xs,,NDE,charter,True,1,15.75,,3,35,,0.07,S51,,2/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",4.4
+hn_NDE_01_dataonly,nonid,xs,,NDE,cookstoves,True,1,5.6765,,4,34,,1.03,,,4/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",5.6
+hn_NDE_01_full,nonid,xs,,NDE,cookstoves,True,1,6.8461,,4,34,,0.20,S51,S56,2/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",5.8
+hn_NDE_02_dataonly,nonid,xs,,NDE,deworm_ext,True,1,11.4506,,3,35,,2.00,,,3/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",5.2
+hn_NDE_02_full,nonid,xs,,NDE,deworm_ext,True,1,14.6406,,3,35,,0.34,,S51,2/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",5.2
+hn_NDE_03_dataonly,nonid,xs,,NDE,hivstatus,True,1,2.1278,,4,34,,1.68,,,4/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",6.9
+hn_NDE_03_full,nonid,xs,,NDE,hivstatus,True,1,2.6496,,4,34,,0.25,S56,S51,2/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",6.5
+hn_NDE_04_dataonly,nonid,xs,,NDE,immigration_info,True,1,21.871,,3,35,,2.22,,,3/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",5.6
+hn_NDE_04_full,nonid,xs,,NDE,immigration_info,True,1,27.175,,3,35,,0.76,,S51,2/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",5.4
+hn_NIE_00_dataonly,nonid,xs,,NIE,deep_canvass,True,1,8.008,,5,33,,0.14,,S51 S55 S56,2/5,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",8.8
+hn_NIE_00_full,nonid,xs,,NIE,deep_canvass,True,1,10.972,,5,33,,0.11,S51,S55,3/5,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",8.8
+hn_NIE_01_dataonly,nonid,xs,,NIE,jobsII,True,1,0.258,,5,33,,0.03,S51,S55 S56,2/5,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",8.3
+hn_NIE_01_full,nonid,xs,,NIE,jobsII,True,1,0.3336,,5,33,,0.01,,S51 S55,3/5,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",8.3
+hn_NIE_02_dataonly,nonid,xs,,NIE,cbt,True,1,5.487,,5,33,,0.01,S56,S51 S55,2/5,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",7.0
+hn_NIE_02_full,nonid,xs,,NIE,cbt,True,1,7.113,,5,33,,0.00,,S55,4/5,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",6.9
+hn_NIE_03_dataonly,nonid,xs,,NIE,summer_jobs,True,1,0.451,,3,35,,0.19,,S51,2/3,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",3.2
+hn_NIE_03_full,nonid,xs,,NIE,summer_jobs,True,1,0.6305,,3,35,,0.18,,S51,2/3,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",2.9
+hn_NIE_04_dataonly,nonid,xs,,NIE,savings_poor,True,1,1.3616,,5,33,,0.04,,S51 S55 S56,2/5,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",5.0
+hn_NIE_04_full,nonid,xs,,NIE,savings_poor,True,1,2.0564,,5,33,,0.03,,S51 S55,3/5,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",5.2
+hn_QTE_00_dataonly,nonid,xs,,QTE,ezpass,True,1,1252.7279,,2,36,,0.90,,S7,1/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.7
+hn_QTE_00_full,nonid,xs,,QTE,ezpass,True,1,1252.7279,,2,36,,0.90,,S7,1/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.6
+hn_QTE_01_dataonly,nonid,xs,,QTE,insurance19,True,1,18.2009,,2,36,,0.87,,S7,1/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.5
+hn_QTE_01_full,nonid,xs,,QTE,insurance19,True,1,18.2009,,2,36,,0.87,,S7,1/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.4
+hn_QTE_02_dataonly,nonid,xs,,QTE,medicare_universal,True,1,14.7755,,2,36,,0.88,,S7,1/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.6
+hn_QTE_02_full,nonid,xs,,QTE,medicare_universal,True,1,14.7755,,2,36,,0.88,,S7,1/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.7
+hn_QTE_03_dataonly,nonid,xs,,QTE,housing_vouchers,True,1,468.8356,,2,36,,1.22,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.4
+hn_QTE_03_full,nonid,xs,,QTE,housing_vouchers,True,1,468.8356,,2,36,,1.22,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.3
+hn_QTE_04_dataonly,nonid,xs,,QTE,eitc,True,1,10.279,,2,36,,0.78,,S7,1/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.4
+hn_QTE_04_full,nonid,xs,,QTE,eitc,True,1,10.279,,2,36,,0.78,,S7,1/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.4
+n_ATE_00_dataonly,nonid,xs,,ATE,opower_long,True,1,16.6273,,2,36,,4.12,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.5
+n_ATE_00_full,nonid,xs,,ATE,opower_long,True,1,18.5332,,3,35,,3.86,,,3/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",4.2
+n_ATE_01_dataonly,nonid,xs,,ATE,springs,True,1,2.3726,,5,33,,0.18,,S7 S15 S18 S19,1/5,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",27.8
+n_ATE_01_full,nonid,xs,,ATE,springs,True,1,2.8309,,6,32,,0.50,,S15 S18 S19,3/6,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",28.5
+n_ATE_02_dataonly,nonid,xs,,ATE,progresa,True,1,44.6132,,2,36,,5.16,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.1
+n_ATE_02_full,nonid,xs,,ATE,progresa,True,1,50.3443,,3,35,,3.52,,,3/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",5.1
+n_ATE_03_dataonly,nonid,xs,,ATE,coolers,True,1,100.4579,,2,36,,6.56,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",3.2
+n_ATE_03_full,nonid,xs,,ATE,coolers,True,1,119.6064,,3,35,,4.16,,,3/3,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",5.2
+n_ATE_04_dataonly,nonid,xs,,ATE,chlorine,True,1,2.864,,4,34,,0.06,,S18 S19,2/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",23.5
+n_ATE_04_full,nonid,xs,,ATE,chlorine,True,1,3.3492,,5,33,,0.07,,S18 S19,3/5,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",23.5
+n_ATE_05_dataonly,nonid,xs,,ATE,water_norms,True,1,29.3871,,2,36,,5.93,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",5.2
+n_ATE_05_full,nonid,xs,,ATE,water_norms,True,1,34.0394,,3,35,,5.17,,,3/3,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",6.1
+n_ATE_06_dataonly,nonid,xs,,ATE,voter_gratitude,True,1,11.1836,,2,36,,5.60,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",3.4
+n_ATE_06_full,nonid,xs,,ATE,voter_gratitude,True,1,12.7478,,3,35,,4.82,,,3/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",4.9
+n_ATE_07_dataonly,nonid,xs,,ATE,eitc,True,1,6.7637,,2,36,,6.15,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",3.2
+n_ATE_07_full,nonid,xs,,ATE,eitc,True,1,7.8245,,3,35,,5.25,,,3/3,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",3.7
+n_ATE_08_dataonly,nonid,xs,,ATE,paid_leave,True,1,4.7382,,2,36,,4.72,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.3
+n_ATE_08_full,nonid,xs,,ATE,paid_leave,True,1,5.3787,,3,35,,4.54,,,3/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.3
+n_ATE_09_dataonly,nonid,xs,,ATE,housing_vouchers,True,1,362.2242,,2,36,,5.65,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",2.0
+n_ATE_09_full,nonid,xs,,ATE,housing_vouchers,True,1,422.4565,,3,35,,4.45,,,3/3,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",3.7
+n_ATT_00_dataonly,nonid,xs,,ATT,demolition,True,1,52.1495,,2,36,,3.99,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.8
+n_ATT_00_full,nonid,xs,,ATT,demolition,True,1,52.1495,,3,35,,3.21,,,3/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",4.1
+n_ATT_01_dataonly,nonid,xs,,ATT,bodycam,True,1,3.9097,,3,35,,0.02,,S20,2/3,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",15.3
+n_ATT_01_full,nonid,xs,,ATT,bodycam,True,1,3.9097,,4,34,,0.02,,S20,3/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",16.2
+n_ATT_02_dataonly,nonid,xs,,ATT,immig_opposition,True,1,51.9971,,3,35,,1.13,,,3/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",3.1
+n_ATT_02_full,nonid,xs,,ATT,immig_opposition,True,1,51.9971,,4,34,,0.48,S34,,3/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.8
+n_ATT_03_dataonly,nonid,xs,,ATT,misdemeanor,True,1,37.1445,,2,36,,4.77,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.5
+n_ATT_03_full,nonid,xs,,ATT,misdemeanor,True,1,37.1445,,3,35,,3.23,,,3/3,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.8
+n_ATT_04_dataonly,nonid,xs,,ATT,bail,True,1,36.4405,,3,35,,0.56,S7,,2/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.1
+n_ATT_04_full,nonid,xs,,ATT,bail,True,1,36.4405,,3,35,,0.56,S7,,2/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.0
+n_ATT_05_dataonly,nonid,xs,,ATT,militarization,True,1,30.107,,2,36,,5.08,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.4
+n_ATT_05_full,nonid,xs,,ATT,militarization,True,1,30.107,,3,35,,3.84,,,3/3,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",2.1
+n_ATT_06_dataonly,nonid,xs,,ATT,gift_exchange,True,1,18.9022,,2,36,,3.44,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.5
+n_ATT_06_full,nonid,xs,,ATT,gift_exchange,True,1,18.9022,,3,35,,2.48,,,3/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.1
+n_ATT_07_dataonly,nonid,xs,,ATT,vocational,True,1,71.6569,,3,35,,0.99,,S7,2/3,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",3.1
+n_ATT_07_full,nonid,xs,,ATT,vocational,True,1,71.6569,,3,35,,0.99,,S7,2/3,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",2.9
+n_ATT_08_dataonly,nonid,xs,,ATT,incarceration_vote,True,1,25.8932,,3,35,,0.08,,S20,2/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",12.4
+n_ATT_08_full,nonid,xs,,ATT,incarceration_vote,True,1,25.8932,,4,34,,0.08,,S20,3/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",13.4
+n_ATT_09_dataonly,nonid,xs,,ATT,wfh,True,1,730.0857,,4,34,,0.00,,S20,3/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",12.8
+n_ATT_09_full,nonid,xs,,ATT,wfh,True,1,730.0857,,5,33,,0.00,S34,S20,3/5,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",14.0
+n_CATE_00_dataonly,nonid,xs,,CATE,fairtrade,True,1,76.812,,2,36,,2.91,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.5
+n_CATE_00_full,nonid,xs,,CATE,fairtrade,True,1,76.812,,2,36,,2.91,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.8
+n_CATE_01_dataonly,nonid,xs,,CATE,cfl,True,1,468.3844,,2,36,,2.98,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.6
+n_CATE_01_full,nonid,xs,,CATE,cfl,True,1,468.3844,,2,36,,2.98,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.4
+n_CATE_02_dataonly,nonid,xs,,CATE,salience,True,1,50.9761,,2,36,,3.52,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.4
+n_CATE_02_full,nonid,xs,,CATE,salience,True,1,50.9761,,2,36,,3.52,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.5
+n_CATE_03_dataonly,nonid,xs,,CATE,fertilizer,True,1,535.3297,,2,36,,3.91,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.6
+n_CATE_03_full,nonid,xs,,CATE,fertilizer,True,1,535.3297,,2,36,,3.91,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.8
+n_CATE_04_dataonly,nonid,xs,,CATE,angrist_evans,True,1,35.0614,,2,36,,3.97,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.5
+n_CATE_04_full,nonid,xs,,CATE,angrist_evans,True,1,35.0614,,2,36,,3.97,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.5
+n_CATE_05_dataonly,nonid,xs,,CATE,insurance19,True,1,18.0152,,4,34,,0.08,S29,,3/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",2.3
+n_CATE_05_full,nonid,xs,,CATE,insurance19,True,1,18.0152,,4,34,,0.08,S29,,3/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",2.2
+n_CATE_06_dataonly,nonid,xs,,CATE,microcredit,True,1,1909.7954,,2,36,,3.57,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.6
+n_CATE_06_full,nonid,xs,,CATE,microcredit,True,1,1909.7954,,2,36,,3.57,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.5
+n_CATE_07_dataonly,nonid,xs,,CATE,water_norms,True,1,31.0021,,2,36,,3.61,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.4
+n_CATE_07_full,nonid,xs,,CATE,water_norms,True,1,31.0021,,2,36,,3.61,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",1.5
+n_CATE_08_dataonly,nonid,xs,,CATE,chlorine,True,1,4.0233,,2,36,,3.40,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.3
+n_CATE_08_full,nonid,xs,,CATE,chlorine,True,1,4.0233,,2,36,,3.40,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",1.4
+n_CATE_09_dataonly,nonid,xs,,CATE,incumbency_dis,True,1,24.2271,,4,34,,0.19,,S29,3/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",2.9
+n_CATE_09_full,nonid,xs,,CATE,incumbency_dis,True,1,24.2271,,4,34,,0.19,,S29,3/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",3.1
+n_CDE_00_dataonly,nonid,xs,,CDE,charter,True,1,14.139,,4,34,,5.11,,,4/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",4.3
+n_CDE_00_full,nonid,xs,,CDE,charter,True,1,14.139,,4,34,,4.42,,,4/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",4.6
+n_CDE_01_dataonly,nonid,xs,,CDE,deworm_ext,True,1,15.1519,,4,34,,3.10,,,4/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",5.4
+n_CDE_01_full,nonid,xs,,CDE,deworm_ext,True,1,15.1519,,4,34,,2.67,,,4/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",5.4
+n_CDE_02_dataonly,nonid,xs,,CDE,immigration_info,True,1,32.8916,,4,34,,3.84,,,4/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",5.4
+n_CDE_02_full,nonid,xs,,CDE,immigration_info,True,1,32.8916,,4,34,,3.26,,,4/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",5.1
+n_CDE_03_dataonly,nonid,xs,,CDE,summer_jobs,True,1,1.7627,,4,34,,2.99,,,4/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",5.4
+n_CDE_03_full,nonid,xs,,CDE,summer_jobs,True,1,1.7627,,4,34,,2.23,,,4/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",6.0
+n_CDE_04_dataonly,nonid,xs,,CDE,reminders,True,1,208.081,,4,34,,3.49,,,4/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",5.6
+n_CDE_04_full,nonid,xs,,CDE,reminders,True,1,208.081,,4,34,,2.91,,,4/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",5.8
+n_CDE_05_dataonly,nonid,xs,,CDE,charter,True,1,14.2514,,4,34,,1.04,,,4/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",6.6
+n_CDE_05_full,nonid,xs,,CDE,charter,True,1,14.2514,,4,34,,0.69,,S49,3/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",7.2
+n_CDE_06_dataonly,nonid,xs,,CDE,deworm_ext,True,1,16.5526,,4,34,,2.82,,,4/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",6.0
+n_CDE_06_full,nonid,xs,,CDE,deworm_ext,True,1,16.5526,,4,34,,2.60,,,4/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",5.8
+n_CDE_07_dataonly,nonid,xs,,CDE,immigration_info,True,1,34.1543,,4,34,,2.20,,,4/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",8.0
+n_CDE_07_full,nonid,xs,,CDE,immigration_info,True,1,34.1543,,4,34,,1.71,,,4/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",8.7
+n_CDE_08_dataonly,nonid,xs,,CDE,summer_jobs,True,1,1.5716,,4,34,,1.33,,,4/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",8.9
+n_CDE_08_full,nonid,xs,,CDE,summer_jobs,True,1,1.5716,,4,34,,0.51,,S49,3/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",8.9
+n_CDE_09_dataonly,nonid,xs,,CDE,reminders,True,1,184.7634,,4,34,,4.66,,,4/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",8.7
+n_CDE_09_full,nonid,xs,,CDE,reminders,True,1,184.7634,,4,34,,4.58,,,4/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",8.6
+n_LATE_00_dataonly,nonid,xs,,LATE,qob,True,1,132.6107,,3,35,,2.88,,,3/3,"{""iv"": ""excl"", ""rd"": ""nojump"", ""did"": ""trend""}",12.6
+n_LATE_00_full,nonid,xs,,LATE,qob,True,1,132.6107,,3,35,,2.88,,,3/3,"{""iv"": ""excl"", ""rd"": ""nojump"", ""did"": ""trend""}",12.7
+n_LATE_01_dataonly,nonid,xs,,LATE,springs,True,1,3.3721,,3,35,,3.45,,,3/3,"{""iv"": ""excl"", ""rd"": ""manip"", ""did"": ""trend""}",11.9
+n_LATE_01_full,nonid,xs,,LATE,springs,True,1,3.3721,,3,35,,3.45,,,3/3,"{""iv"": ""excl"", ""rd"": ""manip"", ""did"": ""trend""}",12.4
+n_LATE_02_dataonly,nonid,xs,,LATE,carbon_uganda,True,1,21.2738,,3,35,,3.42,,,3/3,"{""iv"": ""excl"", ""rd"": ""nojump"", ""did"": ""trend""}",12.0
+n_LATE_02_full,nonid,xs,,LATE,carbon_uganda,True,1,21.2738,,3,35,,3.42,,,3/3,"{""iv"": ""excl"", ""rd"": ""nojump"", ""did"": ""trend""}",12.0
+n_LATE_03_dataonly,nonid,xs,,LATE,minimal_persuasion,True,1,45.2365,,3,35,,2.67,,,3/3,"{""iv"": ""excl"", ""rd"": ""manip"", ""did"": ""trend""}",14.0
+n_LATE_03_full,nonid,xs,,LATE,minimal_persuasion,True,1,45.2365,,3,35,,2.67,,,3/3,"{""iv"": ""excl"", ""rd"": ""manip"", ""did"": ""trend""}",14.2
+n_LATE_04_dataonly,nonid,xs,,LATE,pes,True,1,42.2022,,3,35,,3.06,,,3/3,"{""iv"": ""excl"", ""rd"": ""nojump"", ""did"": ""trend""}",15.5
+n_LATE_04_full,nonid,xs,,LATE,pes,True,1,42.2022,,3,35,,3.06,,,3/3,"{""iv"": ""excl"", ""rd"": ""nojump"", ""did"": ""trend""}",15.9
+n_LATE_05_dataonly,nonid,xs,,LATE,canvass_gatekeepers,True,1,19.3544,,3,35,,2.82,,,3/3,"{""iv"": ""excl"", ""rd"": ""manip"", ""did"": ""trend""}",15.5
+n_LATE_05_full,nonid,xs,,LATE,canvass_gatekeepers,True,1,19.3544,,3,35,,2.82,,,3/3,"{""iv"": ""excl"", ""rd"": ""manip"", ""did"": ""trend""}",16.8
+n_LATE_06_dataonly,nonid,xs,,LATE,bodycam,True,1,3.3471,,3,35,,2.72,,,3/3,"{""iv"": ""excl"", ""rd"": ""nojump"", ""did"": ""trend""}",16.6
+n_LATE_06_full,nonid,xs,,LATE,bodycam,True,1,3.3471,,3,35,,2.72,,,3/3,"{""iv"": ""excl"", ""rd"": ""nojump"", ""did"": ""trend""}",16.5
+n_LATE_07_dataonly,nonid,xs,,LATE,incarceration_vote,True,1,25.7949,,3,35,,3.08,,,3/3,"{""iv"": ""excl"", ""rd"": ""manip"", ""did"": ""trend""}",16.0
+n_LATE_07_full,nonid,xs,,LATE,incarceration_vote,True,1,25.7949,,3,35,,3.08,,,3/3,"{""iv"": ""excl"", ""rd"": ""manip"", ""did"": ""trend""}",15.1
+n_LATE_08_dataonly,nonid,xs,,LATE,wfh,True,1,686.6454,,3,35,,2.19,,,3/3,"{""iv"": ""excl"", ""rd"": ""nojump"", ""did"": ""trend""}",17.3
+n_LATE_08_full,nonid,xs,,LATE,wfh,True,1,686.6454,,3,35,,2.19,,,3/3,"{""iv"": ""excl"", ""rd"": ""nojump"", ""did"": ""trend""}",17.6
+n_LATE_09_dataonly,nonid,xs,,LATE,cfl,True,1,451.4865,,3,35,,2.77,,,3/3,"{""iv"": ""excl"", ""rd"": ""manip"", ""did"": ""trend""}",17.5
+n_LATE_09_full,nonid,xs,,LATE,cfl,True,1,451.4865,,3,35,,2.77,,,3/3,"{""iv"": ""excl"", ""rd"": ""manip"", ""did"": ""trend""}",17.6
+n_NDE_00_dataonly,nonid,xs,,NDE,star_canada,True,1,0.8328,,4,34,,0.00,,S55,3/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",22.9
+n_NDE_00_full,nonid,xs,,NDE,star_canada,True,1,1.0575,,4,34,,0.00,,S55,3/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",22.6
+n_NDE_01_dataonly,nonid,xs,,NDE,liberia_order,True,1,2.6512,,4,34,,5.41,,,4/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",9.2
+n_NDE_01_full,nonid,xs,,NDE,liberia_order,True,1,3.2236,,4,34,,1.83,,,4/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",7.6
+n_NDE_02_dataonly,nonid,xs,,NDE,charter,True,1,11.0505,,3,35,,5.95,,,3/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",5.4
+n_NDE_02_full,nonid,xs,,NDE,charter,True,1,13.5345,,3,35,,3.04,,,3/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",5.3
+n_NDE_03_dataonly,nonid,xs,,NDE,lentils,True,1,14.6648,,4,34,,0.06,,S55,3/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",19.4
+n_NDE_03_full,nonid,xs,,NDE,lentils,True,1,17.2498,,4,34,,0.01,,S55,3/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",19.0
+n_NDE_04_dataonly,nonid,xs,,NDE,knowledge_power,True,1,339.7742,,5,33,,0.01,,S55,4/5,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",18.0
+n_NDE_04_full,nonid,xs,,NDE,knowledge_power,True,1,411.5242,,5,33,,0.07,,S55,4/5,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",17.3
+n_NDE_05_dataonly,nonid,xs,,NDE,deworm_ext,True,1,13.7854,,3,35,,6.08,,,3/3,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",4.3
+n_NDE_05_full,nonid,xs,,NDE,deworm_ext,True,1,16.6374,,3,35,,3.21,,,3/3,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",4.1
+n_NDE_06_dataonly,nonid,xs,,NDE,cookstoves,True,1,4.51,,4,34,,5.85,,,4/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",6.2
+n_NDE_06_full,nonid,xs,,NDE,cookstoves,True,1,5.9036,,4,34,,2.45,,,4/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",6.1
+n_NDE_07_dataonly,nonid,xs,,NDE,hivstatus,True,1,2.0754,,4,34,,7.04,,,4/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",5.8
+n_NDE_07_full,nonid,xs,,NDE,hivstatus,True,1,2.6214,,4,34,,3.38,,,4/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",4.8
+n_NDE_08_dataonly,nonid,xs,,NDE,deep_canvass,True,1,27.2604,,5,33,,0.40,,S55,4/5,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",17.5
+n_NDE_08_full,nonid,xs,,NDE,deep_canvass,True,1,32.6664,,5,33,,0.16,,S55,4/5,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",17.2
+n_NDE_09_dataonly,nonid,xs,,NDE,immigration_info,True,1,28.7418,,3,35,,7.17,,,3/3,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",4.4
+n_NDE_09_full,nonid,xs,,NDE,immigration_info,True,1,32.5818,,3,35,,4.25,,,3/3,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",4.2
+n_NIE_00_dataonly,nonid,xs,,NIE,jobsII,True,1,0.2203,,5,33,,0.03,S51 S56,S55,2/5,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",19.6
+n_NIE_00_full,nonid,xs,,NIE,jobsII,True,1,0.304,,5,33,,0.00,,S51 S55,3/5,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",19.2
+n_NIE_01_dataonly,nonid,xs,,NIE,cbt,True,1,3.84,,5,33,,0.00,S51 S56,S55,2/5,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",22.8
+n_NIE_01_full,nonid,xs,,NIE,cbt,True,1,5.604,,5,33,,0.03,,S51 S55,3/5,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",21.4
+n_NIE_02_dataonly,nonid,xs,,NIE,summer_jobs,True,1,0.3952,,3,35,,0.59,,S51,2/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",5.1
+n_NIE_02_full,nonid,xs,,NIE,summer_jobs,True,1,0.602,,3,35,,0.05,S51,,2/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",5.4
+n_NIE_03_dataonly,nonid,xs,,NIE,savings_poor,True,1,1.872,,5,33,,0.00,S51 S56,S55,2/5,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",22.7
+n_NIE_03_full,nonid,xs,,NIE,savings_poor,True,1,2.507,,5,33,,0.00,S55,S51,3/5,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",22.2
+n_NIE_04_dataonly,nonid,xs,,NIE,reminders,True,1,45.36,,3,35,,0.34,,S51,2/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",6.1
+n_NIE_04_full,nonid,xs,,NIE,reminders,True,1,61.3656,,3,35,,1.20,,,3/3,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",6.1
+n_NIE_05_dataonly,nonid,xs,,NIE,altruism,True,1,1.4448,,4,34,,0.38,,S51,3/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",9.6
+n_NIE_05_full,nonid,xs,,NIE,altruism,True,1,1.8305,,4,34,,2.07,,,4/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",9.8
+n_NIE_06_dataonly,nonid,xs,,NIE,tax_code,True,1,2.4192,,5,33,,0.00,,S51 S55 S56,2/5,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",23.9
+n_NIE_06_full,nonid,xs,,NIE,tax_code,True,1,3.4689,,5,33,,0.02,S51,S55,3/5,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",24.0
+n_NIE_07_dataonly,nonid,xs,,NIE,reservations,True,1,5.336,,4,34,,0.11,S51 S56,,2/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",7.5
+n_NIE_07_full,nonid,xs,,NIE,reservations,True,1,7.0586,,4,34,,1.37,,,4/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",7.0
+n_NIE_08_dataonly,nonid,xs,,NIE,star_canada,True,1,0.2798,,4,34,,0.00,,S51 S55,2/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",21.2
+n_NIE_08_full,nonid,xs,,NIE,star_canada,True,1,0.36,,4,34,,0.01,,S55,3/4,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",20.8
+n_NIE_09_dataonly,nonid,xs,,NIE,liberia_order,True,1,0.6336,,4,34,,0.15,S51 S56,,2/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",7.7
+n_NIE_09_full,nonid,xs,,NIE,liberia_order,True,1,0.849,,4,34,,0.69,,S51,3/4,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",8.3
+n_QTE_00_dataonly,nonid,xs,,QTE,ultrapoor,True,1,66.1778,,2,36,,3.50,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.4
+n_QTE_00_full,nonid,xs,,QTE,ultrapoor,True,1,66.1778,,2,36,,3.50,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.7
+n_QTE_01_dataonly,nonid,xs,,QTE,progresa,True,1,61.9767,,2,36,,3.10,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",2.5
+n_QTE_01_full,nonid,xs,,QTE,progresa,True,1,61.9767,,2,36,,3.10,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",2.6
+n_QTE_02_dataonly,nonid,xs,,QTE,medicare_universal,True,1,13.9338,,2,36,,5.01,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.6
+n_QTE_02_full,nonid,xs,,QTE,medicare_universal,True,1,13.9338,,2,36,,5.01,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.9
+n_QTE_03_dataonly,nonid,xs,,QTE,ezpass,True,1,1127.3602,,2,36,,2.85,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",2.4
+n_QTE_03_full,nonid,xs,,QTE,ezpass,True,1,1127.3602,,2,36,,2.85,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",2.3
+n_QTE_04_dataonly,nonid,xs,,QTE,voter_gratitude,True,1,14.4191,,2,36,,2.83,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.0
+n_QTE_04_full,nonid,xs,,QTE,voter_gratitude,True,1,14.4191,,2,36,,2.83,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.1
+n_QTE_05_dataonly,nonid,xs,,QTE,after_midnight,True,1,22.0042,,2,36,,3.65,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",2.8
+n_QTE_05_full,nonid,xs,,QTE,after_midnight,True,1,22.0042,,2,36,,3.65,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",2.8
+n_QTE_06_dataonly,nonid,xs,,QTE,opower_long,True,1,17.895,,2,36,,2.98,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.4
+n_QTE_06_full,nonid,xs,,QTE,opower_long,True,1,17.895,,2,36,,2.98,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.9
+n_QTE_07_dataonly,nonid,xs,,QTE,coolers,True,1,136.4206,,2,36,,3.07,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",2.4
+n_QTE_07_full,nonid,xs,,QTE,coolers,True,1,136.4206,,2,36,,3.07,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",2.6
+n_QTE_08_dataonly,nonid,xs,,QTE,paid_leave,True,1,4.6438,,2,36,,2.11,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.7
+n_QTE_08_full,nonid,xs,,QTE,paid_leave,True,1,4.6438,,2,36,,2.11,,,2/2,"{""iv"": ""weak"", ""rd"": ""nojump"", ""did"": ""trend""}",2.4
+n_QTE_09_dataonly,nonid,xs,,QTE,housing_vouchers,True,1,451.5945,,2,36,,2.97,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",2.1
+n_QTE_09_full,nonid,xs,,QTE,housing_vouchers,True,1,451.5945,,2,36,,2.97,,,2/2,"{""iv"": ""weak"", ""rd"": ""manip"", ""did"": ""trend""}",2.2

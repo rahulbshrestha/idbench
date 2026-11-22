@@ -1,0 +1,666 @@
+{
+ "world_id": "s_S18_08_full",
+ "set": "single",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "xs",
+ "domain": "incarceration_vote",
+ "replicate": 8,
+ "seed": 553651333,
+ "mode": "full",
+ "tier": "standard",
+ "n_rows": 6000,
+ "story": {
+  "id": "incarceration_vote",
+  "topic": "crime",
+  "source": {
+   "name": "Does Incarceration Reduce Voting? Evidence about the Political Consequences of Spending Time in Prison",
+   "doi": "doi:10.7910/DVN/6WBQ7U",
+   "url": "https://doi.org/10.7910/DVN/6WBQ7U",
+   "publisher": "The Journal of Politics Dataverse",
+   "authors": [
+    "Alan S. Gerber",
+    "Gregory A. Huber",
+    "Marc Meredith",
+    "Daniel R. Biggers",
+    "David J. Hendry"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S18"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "ATE",
+ "estimand_name": "Average Treatment Effect (ATE)",
+ "targets": [
+  "S18"
+ ],
+ "question": "What is the average effect of being sentenced to prison on turnout score across all defendants?",
+ "truth": 21.9444,
+ "truth_raw": 1.8287,
+ "y_scale": 12.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 5536513330,
+   "passed": true,
+   "target": {
+    "S18": {
+     "estimate": 2.0797041639054585,
+     "se": 0.2874173997982715,
+     "z": 0.8733088674576759
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "protected",
+  "rd": "other",
+  "did": "trend"
+ },
+ "knobs": {
+  "t_mode": "index",
+  "t0": -0.2,
+  "t_x": 0.95,
+  "t_u": 0.73,
+  "t_z": 1.32,
+  "t_e": 0.0,
+  "p": 0.5,
+  "z_kind": "binary",
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "defier": 0.0,
+  "manip": 0.0,
+  "y_e": 0.0,
+  "y_r": 0.41,
+  "tau_r": 0.0,
+  "flat_w": 0.0,
+  "trend_r": 0.0,
+  "bu": 0.84,
+  "utrend": 0.64,
+  "ant": 0.0,
+  "rho": 0.6,
+  "tau": 1.08,
+  "tau_x2": 0.0,
+  "tau_u": 0.0,
+  "tau_rank": 0.0,
+  "b_tm": 0.0,
+  "m_mode": "natural",
+  "m_t": 0.64,
+  "b_m": 0.46,
+  "m_u": 0.0,
+  "m_w": 0.57,
+  "y_w": 0.71,
+  "y_w_pre": 0.0,
+  "l_t": 0.59,
+  "l_m": 0.5,
+  "l_y": 0.54,
+  "m_z2": 0.0,
+  "y_z2": 0.0,
+  "p_a": 0.8,
+  "y_p1": 0.0,
+  "trend_a": 0.0,
+  "trend_b": 0.0,
+  "trend_ab": 0.0,
+  "g_up": 0.0,
+  "g_level": 0.0,
+  "g_trend": 0.0,
+  "sample": null,
+  "s_x": 0.0,
+  "y_binary": false,
+  "y_cut": 1.2,
+  "q": 0.75,
+  "m_ref": 1.0,
+  "cate_pop": "x2",
+  "late_pop": "z",
+  "z_natural": true,
+  "released": [
+   "Ypre",
+   "Z"
+  ],
+  "c_t": [
+   0.36,
+   -0.34,
+   0.32
+  ],
+  "c_y": [
+   0.42,
+   0.57,
+   0.45
+  ],
+  "n_noise": 3,
+  "collider": true,
+  "extra_roles": {
+   "C1": "neighbourhood_crime|area crime rate, per 1000|40|15|0",
+   "C2": "school_years|years of schooling|11|2|0",
+   "C3": "age_first_arrest|age at first arrest|19|3|0",
+   "N1": "gang_area|lives in a gang-active area (1 = yes)",
+   "N2": "prior_arrests|prior arrests|2|1.8|0",
+   "N3": "employed_before|employed in the year before (1 = yes)",
+   "K": "police_contacts|police contacts after baseline|1|1|0"
+  },
+  "binary_extras": [
+   "N1",
+   "N3"
+  ]
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)   [hidden] W ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "P1 = 0.8\u00b7U + N(0, 0.6\u00b2)   P2 = 0.8\u00b7U + N(0, 0.6\u00b2)",
+  "R ~ N(0,1)   E = 1{R \u2265 0}",
+  "Z ~ Bernoulli(\u03c3(0\u00b7U))   Zc = Z \u2212 0.5   s = 1",
+  "Z2 ~ Bernoulli(0.5)",
+  "T = 1{-0.2 + 0.95(0.6\u00b7X1 + X2 \u2212 0.45) + 0.73\u00b7U + 1.32\u00b7s\u00b7Zc + 0(E \u2212 0.5) + logistic > 0}",
+  "L = 0.59\u00b7T + 0.5\u00b7X1 + N(0,1)",
+  "M = 0.64\u00b7T + 0.4\u00b7X1 + 0\u00b7U + 0.57\u00b7W + 0.5\u00b7L + 0\u00b7Z2 + N(0,1)",
+  "Rf = R",
+  "Y0part = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 0.84\u00b7U + 0.71\u00b7W + 0.41\u00b7Rf + 0\u00b7Zc + 0\u00b7E + 0\u00b7P1 + 0\u00b7Z2 + 0.54\u00b7L + 0.46\u00b7M + \u03b5y",
+  "effect_i = 1.08 + 0\u00b7X2 + 0\u00b7U + 0\u00b7Rf + 0\u00b7(Y0part at T=0 \u2212 0.27)",
+  "Ycont = Y0part + T\u00b7(effect_i + 0\u00b7M)",
+  "Y = Ycont",
+  "Ypre = X1 + 0.6\u00b7X2 + (0.84 \u2212 0.64)\u00b7U + 0\u00b7W + (0.41 \u2212 0)\u00b7Rf + 0\u00b7T + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "recorded confounders C1 ~ N(0,1), C2 ~ N(0,1), C3 ~ N(0,1) (0/1 if a yes/no column)",
+  "T index += 0.36\u00b7C1 + -0.34\u00b7C2 + 0.32\u00b7C3",
+  "Y0part and Ypre += 0.42\u00b7C1 + 0.57\u00b7C2 + 0.45\u00b7C3",
+  "irrelevant covariates N1 ~ N(0,1), N2 ~ N(0,1), N3 ~ N(0,1) (affect nothing)",
+  "K = 0.6\u00b7T + 0.5\u00b7standardized(Ycont) + N(0, 0.8\u00b2)  (follow-up measure: a bad control)"
+ ],
+ "columns": {
+  "X1": "age",
+  "X2": "black",
+  "X3": "prior",
+  "C1": "neighbourhood_crime",
+  "C2": "school_years",
+  "C3": "age_first_arrest",
+  "N1": "gang_area",
+  "N2": "prior_arrests",
+  "N3": "employed_before",
+  "Z": "harsh_judge",
+  "T": "incarcerated",
+  "Ypre": "registered_prev",
+  "K": "police_contacts",
+  "Y": "voted"
+ },
+ "hidden": {
+  "U": "defendant's civic engagement"
+ },
+ "diagnostics": {
+  "first_stage_F (Z on T)": 386.8,
+  "P(T=1 | Z off)": 0.331,
+  "P(T=1 | Z on)": 0.576,
+  "baseline outcome gap, treated minus untreated": 0.756
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "violations": [
+    {
+     "id": "S1.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "Treatment was not randomized: `incarcerated` was chosen by the people involved; it depends on `age`, `black`, `neighbourhood_crime`, `school_years`, `age_first_arrest` and `harsh_judge`, and on the defendant's civic engagement.",
+     "scm_term": "T = 1{t0 + t_x(0.6\u00b7X1 + X2) + t_u\u00b7U + t_z\u00b7Z + t_e\u00b7E + logistic > 0}",
+     "knobs": {
+      "t_mode": "index",
+      "t_u": 0.73
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 38.0504961686855,
+    "se": 0.8279946921228578,
+    "error": 16.106096168685497,
+    "z": 19.451931663223366,
+    "miss_ratio": 6.483977221074454,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "The treatment is binary; there is no multi-level dose."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no second treatment stage."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units are sampled independently; there are no clusters with assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "violations": [
+    {
+     "id": "S7.2",
+     "assumption": "No unmeasured confounding given X",
+     "status": "Untestable",
+     "mechanism": "The defendant's civic engagement, which was not recorded, raises both the chance of `incarcerated` and `voted`; {P1} and {P2} measure it only with error.",
+     "scm_term": "T index += 0.73\u00b7U ;  Y += 0.84\u00b7U",
+     "knobs": {
+      "t_u": 0.73,
+      "bu": 0.84
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 29.720835864726457,
+    "se": 0.6391921010667413,
+    "error": 7.776435864726457,
+    "z": 12.166038741324307,
+    "miss_ratio": 4.055346247108103,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units are sampled independently; no network or cluster exposure is recorded."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "All defendants come from one population; there is no separate target population to carry an effect to."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`voted` is recorded for the same defendants as `incarcerated`; there is no experimental sample with only short-term outcomes."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No variable on the path from `incarcerated` to `voted` is recorded."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "No pair of proxy measurements of an unrecorded factor is recorded."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "Identifies a different estimand (LATE), not the one asked for.",
+   "numeric": {
+    "estimate": 24.956449966865502,
+    "se": 3.4490087975792583,
+    "error": 3.0120499668655025,
+    "z": 0.8733088674576759,
+    "miss_ratio": 0.2911029558192253
+   }
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "target",
+   "links": {
+    "ATE": "added"
+   },
+   "numeric": {
+    "estimate": 24.956449966865502,
+    "se": 3.4490087975792583,
+    "error": 3.0120499668655025,
+    "z": 0.8733088674576759,
+    "miss_ratio": 0.2911029558192253
+   }
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "violated",
+   "links": {
+    "ATE": "added"
+   },
+   "violations": [
+    {
+     "id": "S19.2",
+     "assumption": "Treatment probability reaches 0 and 1 across instrument values",
+     "status": "Testable",
+     "mechanism": "At every value of `harsh_judge` some defendants take `incarcerated` and some do not; the treatment probability never reaches 0 or 1.",
+     "scm_term": "0 < P(T=1 | Z=z) < 1 for all z",
+     "knobs": {
+      "z_kind": "binary",
+      "t_z": 1.32
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 24.956449966865502,
+    "se": 3.4490087975792583,
+    "error": 3.0120499668655025,
+    "z": 0.8733088674576759,
+    "miss_ratio": 0.2911029558192253,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 24.956449966865502,
+    "se": 3.4490087975792583,
+    "error": 3.0120499668655025,
+    "z": 0.8733088674576759,
+    "miss_ratio": 0.2911029558192253
+   }
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose and no continuous instrument for it."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "Identifies a different estimand (QTE), not the one asked for.",
+   "numeric": {
+    "estimate": 28.451698650736894,
+    "se": 3.436631230648884,
+    "error": 6.507298650736894,
+    "z": 1.8935108872616002,
+    "miss_ratio": 0.6311702957538667
+   }
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 27.05929149259559,
+    "se": 0.6317782376170236,
+    "error": 5.114891492595589,
+    "z": 8.09602355391066,
+    "miss_ratio": 2.6986745179702205
+   }
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "There are two outcome measurements per defendant and one adoption date; adoption is not staggered."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment does not follow a group-by-subgroup rule; there is no untreated subgroup inside the treated group to difference against."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment status is recorded once; there is no change in uptake over time between groups."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose to compare across groups over time."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "violated",
+   "links": {
+    "ATE": "added"
+   },
+   "violations": [
+    {
+     "id": "S39.2",
+     "assumption": "Parallel trends without treatment",
+     "status": "Untestable",
+     "mechanism": "The defendant's civic engagement, which was not recorded, matters more for `voted` than it did for `registered_prev`, and defendants where the defendant's civic engagement is higher take `incarcerated` more often: treated defendants were on a steeper path anyway.",
+     "scm_term": "Ypre uses (0.84 \u2212 0.64)\u00b7U ;  Y uses 0.84\u00b7U",
+     "knobs": {
+      "utrend": 0.64,
+      "t_u": 0.73
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 27.05929149259559,
+    "se": 0.6317782376170236,
+    "error": 5.114891492595589,
+    "z": 8.09602355391066,
+    "miss_ratio": 2.6986745179702205,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are defendant-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are defendant-level with one earlier outcome; a latent factor model cannot be estimated."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are defendant-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "There is one earlier outcome measurement, not a time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no time-varying treatment."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "There is no assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `incarcerated` to `voted` is recorded."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `incarcerated` to `voted` is recorded."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "No variable on the path from `incarcerated` to `voted` is recorded."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No variable on the path from `incarcerated` to `voted` is recorded."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No variable on the path from `incarcerated` to `voted` is recorded."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "There is one sample and a continuous outcome; the probability of necessity needs a binary outcome with experimental and observational data."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S18": 0.8733088674576759
+  },
+  "min_decoy_miss_ratio": 0.2911029558192253,
+  "decoys_run": 4,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [
+   "S19"
+  ],
+  "decoys_clearly_wrong": [
+   "S1",
+   "S7",
+   "S39"
+  ],
+  "n_violated": 4,
+  "n_absent": 33,
+  "also_holds": []
+ },
+ "seconds": 10.2
+}

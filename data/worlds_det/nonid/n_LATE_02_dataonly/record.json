@@ -1,0 +1,611 @@
+{
+ "world_id": "n_LATE_02_dataonly",
+ "set": "nonid",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "xs",
+ "domain": "carbon_uganda",
+ "replicate": 2,
+ "seed": 2821301964,
+ "mode": "dataonly",
+ "tier": "standard",
+ "n_rows": 6000,
+ "story": {
+  "id": "carbon_uganda",
+  "topic": "environment",
+  "source": {
+   "name": "Replication Data for: Cash for Carbon: A Randomized Trial of Payments for Ecosystem Services to Reduce Deforestation",
+   "doi": "doi:10.7910/DVN/MGMDYN",
+   "url": "https://doi.org/10.7910/DVN/MGMDYN",
+   "publisher": "Harvard Dataverse",
+   "authors": [
+    "Jayachandran, Seema"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": false,
+ "withheld_dataonly": [],
+ "hidden_violations": {
+  "S16": [
+   "S16.3"
+  ]
+ },
+ "valid_strategies": [],
+ "holds_other_estimand": [],
+ "estimand": "LATE",
+ "estimand_name": "Local Average Treatment Effect (LATE)",
+ "targets": [],
+ "question": "What is the average effect of enrolling in the forest contract on tree cover among the landowners who would receive the treatment (enrolling in the forest contract) if their village is offered the contract, and would not receive it otherwise?",
+ "truth": 21.27381716330582,
+ "truth_raw": 2.127381716330582,
+ "y_scale": 10.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 28213019640,
+   "passed": true,
+   "target": {}
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "excl",
+  "rd": "nojump",
+  "did": "trend"
+ },
+ "knobs": {
+  "t_mode": "index",
+  "t0": -0.18,
+  "t_x": 0.91,
+  "t_u": 1.05,
+  "t_z": 1.34,
+  "t_e": 0.0,
+  "p": 0.5,
+  "z_kind": "binary",
+  "z_u": 0.0,
+  "y_z": 0.66,
+  "defier": 0.0,
+  "manip": 0.0,
+  "y_e": 0.0,
+  "y_r": 0.49,
+  "tau_r": 0.0,
+  "flat_w": 0.0,
+  "trend_r": 0.0,
+  "bu": 0.99,
+  "utrend": 0.62,
+  "ant": 0.0,
+  "rho": 0.6,
+  "tau": 1.09,
+  "tau_x2": 0.54,
+  "tau_u": 0.53,
+  "tau_rank": 0.0,
+  "b_tm": 0.0,
+  "m_mode": "natural",
+  "m_t": 0.67,
+  "b_m": 0.52,
+  "m_u": 0.0,
+  "m_w": 0.81,
+  "y_w": 0.57,
+  "y_w_pre": 0.0,
+  "l_t": 0.61,
+  "l_m": 0.43,
+  "l_y": 0.43,
+  "m_z2": 0.0,
+  "y_z2": 0.0,
+  "p_a": 0.8,
+  "y_p1": 0.0,
+  "trend_a": 0.0,
+  "trend_b": 0.0,
+  "trend_ab": 0.0,
+  "g_up": 0.0,
+  "g_level": 0.0,
+  "g_trend": 0.0,
+  "sample": null,
+  "s_x": 0.0,
+  "y_binary": false,
+  "y_cut": 1.2,
+  "q": 0.75,
+  "m_ref": 1.0,
+  "cate_pop": "x2",
+  "late_pop": "z",
+  "z_natural": false,
+  "released": [
+   "Z"
+  ],
+  "c_t": [
+   0.33,
+   -0.35
+  ],
+  "c_y": [
+   0.56,
+   0.41
+  ],
+  "n_noise": 1,
+  "collider": true,
+  "extra_roles": {
+   "C1": "home_age|age of the home, years|35|15|0",
+   "C2": "pool|has a pool (1 = yes)",
+   "N1": "home_sqm|floor area, m\u00b2|120|40|0",
+   "K": "survey_concern|environmental concern at follow-up, 1\u20135|3.2|0.9|1"
+  },
+  "binary_extras": [
+   "C2"
+  ]
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)   [hidden] W ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "P1 = 0.8\u00b7U + N(0, 0.6\u00b2)   P2 = 0.8\u00b7U + N(0, 0.6\u00b2)",
+  "R ~ N(0,1)   E = 1{R \u2265 0}",
+  "Z ~ Bernoulli(\u03c3(0\u00b7U))   Zc = Z \u2212 0.5   s = 1",
+  "Z2 ~ Bernoulli(0.5)",
+  "T = 1{-0.18 + 0.91(0.6\u00b7X1 + X2 \u2212 0.45) + 1.05\u00b7U + 1.34\u00b7s\u00b7Zc + 0(E \u2212 0.5) + logistic > 0}",
+  "L = 0.61\u00b7T + 0.5\u00b7X1 + N(0,1)",
+  "M = 0.67\u00b7T + 0.4\u00b7X1 + 0\u00b7U + 0.81\u00b7W + 0.43\u00b7L + 0\u00b7Z2 + N(0,1)",
+  "Rf = R",
+  "Y0part = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 0.99\u00b7U + 0.57\u00b7W + 0.49\u00b7Rf + 0.66\u00b7Zc + 0\u00b7E + 0\u00b7P1 + 0\u00b7Z2 + 0.43\u00b7L + 0.52\u00b7M + \u03b5y",
+  "effect_i = 1.09 + 0.54\u00b7X2 + 0.53\u00b7U + 0\u00b7Rf + 0\u00b7(Y0part at T=0 \u2212 0.27)",
+  "Ycont = Y0part + T\u00b7(effect_i + 0\u00b7M)",
+  "Y = Ycont",
+  "Ypre = X1 + 0.6\u00b7X2 + (0.99 \u2212 0.62)\u00b7U + 0\u00b7W + (0.49 \u2212 0)\u00b7Rf + 0\u00b7T + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "recorded confounders C1 ~ N(0,1), C2 ~ N(0,1) (0/1 if a yes/no column)",
+  "T index += 0.33\u00b7C1 + -0.35\u00b7C2",
+  "Y0part and Ypre += 0.56\u00b7C1 + 0.41\u00b7C2",
+  "irrelevant covariates N1 ~ N(0,1) (affect nothing)",
+  "K = 0.6\u00b7T + 0.5\u00b7standardized(Ycont) + N(0, 0.8\u00b2)  (follow-up measure: a bad control)"
+ ],
+ "columns": {
+  "X1": "land_ha",
+  "X2": "female",
+  "X3": "wealth",
+  "C1": "home_age",
+  "C2": "pool",
+  "N1": "home_sqm",
+  "Z": "village_offer",
+  "T": "enrolled",
+  "K": "survey_concern",
+  "Y": "tree_cover"
+ },
+ "hidden": {
+  "U": "owner's preference for conservation"
+ },
+ "diagnostics": {
+  "first_stage_F (Z on T)": 419.4,
+  "P(T=1 | Z off)": 0.333,
+  "P(T=1 | Z on)": 0.587
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "violations": [
+    {
+     "id": "S1.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "Treatment was not randomized: `enrolled` was chosen by the people involved; it depends on `land_ha`, `female`, `home_age`, `pool` and `village_offer`, and on the owner's preference for conservation.",
+     "scm_term": "T = 1{t0 + t_x(0.6\u00b7X1 + X2) + t_u\u00b7U + t_z\u00b7Z + t_e\u00b7E + logistic > 0}",
+     "knobs": {
+      "t_mode": "index",
+      "t_u": 1.05
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 38.65725930466547,
+    "se": 0.7024831915903555,
+    "error": 17.38344214135965,
+    "z": 24.745705448133474,
+    "miss_ratio": 8.248568482711159,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "The treatment is binary; there is no multi-level dose."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no second treatment stage."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units are sampled independently; there are no clusters with assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "violations": [
+    {
+     "id": "S7.2",
+     "assumption": "No unmeasured confounding given X",
+     "status": "Untestable",
+     "mechanism": "The owner's preference for conservation, which was not recorded, raises both the chance of `enrolled` and `tree_cover`; {P1} and {P2} measure it only with error.",
+     "scm_term": "T index += 1.05\u00b7U ;  Y += 0.99\u00b7U",
+     "knobs": {
+      "t_u": 1.05,
+      "bu": 0.99
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 31.114676447063125,
+    "se": 0.637413013095497,
+    "error": 9.840859283757304,
+    "z": 15.438748631702236,
+    "miss_ratio": 5.146249543900745,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units are sampled independently; no network or cluster exposure is recorded."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "All landowners come from one population; there is no separate target population to carry an effect to."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`tree_cover` is recorded for the same landowners as `enrolled`; there is no experimental sample with only short-term outcomes."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No variable on the path from `enrolled` to `tree_cover` is recorded."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "No pair of proxy measurements of an unrecorded factor is recorded."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "violated",
+   "links": {
+    "LATE": "main"
+   },
+   "violations": [
+    {
+     "id": "S16.3",
+     "assumption": "Exclusion: instrument affects the outcome only through treatment",
+     "status": "Untestable",
+     "mechanism": "`village_offer` changes `tree_cover` directly, whether or not the landowner takes `enrolled`.",
+     "scm_term": "Y += 0.66\u00b7Z",
+     "knobs": {
+      "y_z": 0.66
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 48.431184052426765,
+    "se": 2.6466583818341602,
+    "error": 27.157366889120944,
+    "z": 10.261001977255795,
+    "miss_ratio": 3.4203339924185983,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": 48.431184052426765,
+    "se": 2.6466583818341602,
+    "error": 27.157366889120944,
+    "z": 10.261001977255795,
+    "miss_ratio": 3.4203339924185983
+   }
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": 48.431184052426765,
+    "se": 2.6466583818341602,
+    "error": 27.157366889120944,
+    "z": 10.261001977255795,
+    "miss_ratio": 3.4203339924185983
+   }
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 48.431184052426765,
+    "se": 2.6466583818341602,
+    "error": 27.157366889120944,
+    "z": 10.261001977255795,
+    "miss_ratio": 3.4203339924185983
+   }
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose and no continuous instrument for it."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "Identifies a different estimand (QTE), not the one asked for.",
+   "numeric": {
+    "estimate": 52.825353748801945,
+    "se": 4.0478879271264585,
+    "error": 31.551536585496123,
+    "z": 7.79456772359163,
+    "miss_ratio": 2.59818924119721
+   }
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "`tree_cover` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "There are two outcome measurements per landowner and one adoption date; adoption is not staggered."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment does not follow a group-by-subgroup rule; there is no untreated subgroup inside the treated group to difference against."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment status is recorded once; there is no change in uptake over time between groups."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose to compare across groups over time."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "`tree_cover` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are landowner-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are landowner-level with one earlier outcome; a latent factor model cannot be estimated."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are landowner-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "There is one earlier outcome measurement, not a time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no time-varying treatment."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "There is no assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `enrolled` to `tree_cover` is recorded."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `enrolled` to `tree_cover` is recorded."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "No variable on the path from `enrolled` to `tree_cover` is recorded."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No variable on the path from `enrolled` to `tree_cover` is recorded."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No variable on the path from `enrolled` to `tree_cover` is recorded."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "There is one sample and a continuous outcome; the probability of necessity needs a binary outcome with experimental and observational data."
+  }
+ },
+ "scores": {
+  "target_z": {},
+  "min_decoy_miss_ratio": 3.4203339924185983,
+  "decoys_run": 3,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [],
+  "decoys_clearly_wrong": [
+   "S1",
+   "S7",
+   "S16"
+  ],
+  "n_violated": 3,
+  "n_absent": 35,
+  "also_holds": []
+ },
+ "seconds": 12.0
+}

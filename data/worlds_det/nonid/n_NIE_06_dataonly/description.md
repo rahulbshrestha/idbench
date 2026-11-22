@@ -1,0 +1,31 @@
+Tax-credit recipients at tax-preparation offices, some of whom were taught how the credit schedule works. The data contain 6,000 rows.
+
+`age`, `female`, `kids`, `age_band`, `email_opens`, `past_purchases`, `app_user`, `tenure_months` and `credit_score` were recorded at baseline, before `understood`. `info_session` records whether the recipient got the information session. It was determined by chance. `followup` records whether the recipient received a separate reminder aimed at `knowledge`, assigned by a separate lottery. `understood` was chosen by the recipients and the staff working with them; the choice took account of `age`, `female`, `age_band`, `email_opens` and `past_purchases`. The choice also depended on the recipient's work attachment, which was not recorded. `earn_prev` is the same outcome as `earnings`, measured once earlier; it was measured before `understood` began. `planner_use` and `knowledge` were measured after `understood` began and before `earnings`. `complaints` was recorded at the follow-up, at the same time as `earnings`. Apart from its effect on `understood`, `info_session` has no effect on `earnings`. No recipient is less likely to take `understood` because of `info_session`. Nothing unrecorded affects both `knowledge` and `earnings`. Apart from its effect on `knowledge`, `followup` has no effect on `earnings`.
+
+
+
+## Variables
+
+| Column | Meaning |
+|---|---|
+| `age` | age in years |
+| `female` | female (1 = yes) |
+| `kids` | number of children |
+| `age_band` | age band, 1–6 |
+| `email_opens` | share of emails opened before baseline, % |
+| `past_purchases` | purchases in the prior year |
+| `app_user` | uses the mobile app (1 = yes) |
+| `tenure_months` | months as a customer |
+| `credit_score` | credit score |
+| `info_session` | got the information session (1 = yes) |
+| `followup` | got a follow-up letter (1 = yes) |
+| `understood` | passed the schedule quiz (1 = yes) |
+| `planner_use` | used the earnings planner, times |
+| `knowledge` | knowledge score |
+| `earn_prev` | earnings the year before |
+| `complaints` | complaints after baseline |
+| `earnings` | annual earnings, $1000s |
+
+## Question
+
+What is the average effect on annual earnings of changing knowledge score from its value without the treatment (understanding the credit schedule) to its value with it, for recipients who receive the treatment?

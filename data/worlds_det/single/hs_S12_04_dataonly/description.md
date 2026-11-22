@@ -1,0 +1,27 @@
+A community-managed conditional cash transfer pilot with eligibility set by a poverty score. The data contain 1,500 rows.
+
+`hh_size`, `female_head`, `consumption_base`, `mobile_phone`, `land_acres`, `roof_metal` and `livestock` were recorded at baseline, before `enrolled`. `poverty_score` is the household's poverty score; the programme's qualifying threshold sits at 50.0. The data combine two groups (`in_pilot`): a trial (`in_pilot` = 1), in which `enrolled` was assigned by lottery and `visits` was recorded, and a second population (`in_pilot` = 0) for which only baseline measurements are available. The question concerns the second population. `visits_prev` is the same outcome as `visits`, measured once earlier; it was measured before `enrolled` began. `savings_followup` comes from the follow-up survey. `enrolled` has the same effect on `visits` for every household. Nothing else changes for households at the cutoff of `poverty_score`. Without `enrolled`, the change from `visits_prev` to `visits` would on average have been the same for households that took `enrolled` as for comparable households that did not.
+
+
+
+## Variables
+
+| Column | Meaning |
+|---|---|
+| `hh_size` | household members |
+| `female_head` | female-headed (1 = yes) |
+| `consumption_base` | consumption index at baseline |
+| `mobile_phone` | owns a mobile phone (1 = yes) |
+| `land_acres` | land owned, acres |
+| `roof_metal` | metal roof (1 = yes) |
+| `livestock` | livestock units |
+| `poverty_score` | poverty score |
+| `enrolled` | enrolled in the transfer (1 = yes) |
+| `visits_prev` | clinic visits per child the year before |
+| `savings_followup` | savings at follow-up, $10s |
+| `visits` | clinic visits per child per year |
+| `in_pilot` | in the pilot communities (1) or the national survey (0) |
+
+## Question
+
+What is the average effect of enrolment in the cash transfer on clinic visits per child per year across all households in the second population (the households who were not in the trial)?

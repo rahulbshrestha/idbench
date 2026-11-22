@@ -10,7 +10,6 @@ __pycache__/
 
 # run logs stay local
 logs/
-# generated data, model runs and third-party files stay local; only the code that builds them is tracked
-data/worlds_det/
+# model runs and third-party files stay local; generated worlds (data/worlds_det) are tracked
 runs/det/
 CAIS_Registry_Code_Aligned.xlsx

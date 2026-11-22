@@ -1,0 +1,115 @@
+{
+  "dataset_path":"\/Users\/rshrestha\/projects\/idbench\/data\/worlds_det\/single\/s_S16_06_full\/data.csv",
+  "cleaned_path":"\/Users\/rshrestha\/projects\/idbench\/data\/worlds_det\/single\/s_S16_06_full\/data_cleaned_35559.csv",
+  "transformation_spec":{
+    "method":"IV",
+    "roles":{
+      "treatment":"treated_water",
+      "outcome":"illness_days",
+      "duration":null,
+      "event":null,
+      "covariates":[
+
+      ],
+      "unit_id":"id",
+      "time_var":null,
+      "running_var":null,
+      "instrument_var":[
+        "free_bottle"
+      ],
+      "mediator":[
+
+      ],
+      "cluster_id":null
+    },
+    "row_filters":[
+
+    ],
+    "column_ops":[
+
+    ],
+    "method_constructs":[
+      {
+        "method":"IV\/2SLS",
+        "make":[
+          "endog=treated_water",
+          "exog=[]",
+          "instruments=[free_bottle]"
+        ],
+        "why":"Specify the encouragement instrument and endogenous treatment without altering source columns."
+      }
+    ],
+    "assumption_prechecks":[
+      "missing-by-role: treatment, outcome, and instrument have no missing values",
+      "sparse-instrument: verify free_bottle has both assignment levels and predicts treated_water",
+      "instrument-exclusion: verify free_bottle affects illness_days only through treated_water",
+      "monotonicity: verify no household is less likely to receive treatment when offered free disinfectant",
+      "first-stage-strength: assess the association between free_bottle and treated_water"
+    ],
+    "notes":"Estimate the LATE for compliers using free_bottle as the randomized encouragement instrument. Keep baseline variables unchanged; covariate adjustment is not requested."
+  },
+  "executed_operations":{
+    "row_filters_applied":[
+
+    ],
+    "column_operations_applied":[
+
+    ],
+    "columns_dropped":[
+
+    ],
+    "columns_created":[
+
+    ]
+  },
+  "precheck_results":{
+    "missing_by_role":{
+      "status":"pass",
+      "counts":{
+        "treated_water":0,
+        "illness_days":0,
+        "free_bottle":0
+      }
+    },
+    "sparse_instrument":{
+      "status":"pass",
+      "instrument_levels":[
+        1,
+        0
+      ],
+      "treatment_mean_by_instrument":{
+        "0":0.3953799799,
+        "1":0.6617988716
+      }
+    },
+    "first_stage_strength":{
+      "status":"assessed",
+      "mean_treatment_difference_across_sorted_instrument_levels":0.2664188916
+    },
+    "instrument_exclusion":{
+      "status":"not_testable_from_observed_columns_without_additional_design_assumptions"
+    },
+    "monotonicity":{
+      "status":"not_testable_from_observed_columns_without_potential_outcomes"
+    }
+  },
+  "output_shape":{
+    "rows":6000,
+    "columns":13
+  },
+  "output_columns":[
+    "id",
+    "hh_size",
+    "child_under5",
+    "water_dist",
+    "smoker",
+    "sbp",
+    "insured_before",
+    "household_size",
+    "distance_km",
+    "free_bottle",
+    "treated_water",
+    "satisfaction",
+    "illness_days"
+  ]
+}

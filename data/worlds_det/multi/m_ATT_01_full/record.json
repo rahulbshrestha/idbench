@@ -1,0 +1,674 @@
+{
+ "world_id": "m_ATT_01_full",
+ "set": "multi",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "xs",
+ "domain": "springs",
+ "replicate": 1,
+ "seed": 1607566382,
+ "mode": "full",
+ "tier": "standard",
+ "n_rows": 6000,
+ "story": {
+  "id": "springs",
+  "topic": "health",
+  "source": {
+   "name": "Replication data for: Spring Cleaning: Rural Water Impacts, Valuation, and Property Rights Institutions",
+   "doi": "doi:10.7910/DVN/28063",
+   "url": "https://doi.org/10.7910/DVN/28063",
+   "publisher": "Edward Miguel Dataverse",
+   "authors": [
+    "Kremer, Michael",
+    "Leino, Jessica",
+    "Miguel, Edward",
+    "Peterson, Alix"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S1",
+  "S7",
+  "S34"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "ATT",
+ "estimand_name": "Average Treatment Effect on the Treated (ATT)",
+ "targets": [
+  "S1",
+  "S7",
+  "S34"
+ ],
+ "question": "What is the average effect of drawing water mainly from the protected spring on child diarrhoea days in the past month among the households who actually received it?",
+ "truth": 2.721731880521036,
+ "truth_raw": 1.8144879203473574,
+ "y_scale": 1.5,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 16075663820,
+   "passed": true,
+   "target": {
+    "S1": {
+     "estimate": 1.8626733303570067,
+     "se": 0.08993543467668617,
+     "z": 0.5357778075224036
+    },
+    "S7": {
+     "estimate": 1.801839070441963,
+     "se": 0.058001954077845405,
+     "z": 0.21807627185143216
+    },
+    "S34": {
+     "estimate": 1.783575190372397,
+     "se": 0.05499071979115028,
+     "z": 0.5621444871491776
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "none",
+  "rd": "none",
+  "did": "protected"
+ },
+ "knobs": {
+  "t_mode": "random",
+  "t0": -0.18,
+  "t_x": 0.91,
+  "t_u": 0.0,
+  "t_z": 1.26,
+  "t_e": 0.0,
+  "p": 0.47,
+  "z_kind": "binary",
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "defier": 0.0,
+  "manip": 0.0,
+  "y_e": 0.0,
+  "y_r": 0.4,
+  "tau_r": 0.0,
+  "flat_w": 0.0,
+  "trend_r": 0.0,
+  "bu": 0.99,
+  "utrend": 0.0,
+  "ant": 0.0,
+  "rho": 0.6,
+  "tau": 0.81,
+  "tau_x2": 0.51,
+  "tau_u": 0.44,
+  "tau_rank": 0.0,
+  "b_tm": 0.0,
+  "m_mode": "natural",
+  "m_t": 0.72,
+  "b_m": 0.47,
+  "m_u": 0.0,
+  "m_w": 0.79,
+  "y_w": 0.77,
+  "y_w_pre": 0.0,
+  "l_t": 0.54,
+  "l_m": 0.49,
+  "l_y": 0.58,
+  "m_z2": 0.0,
+  "y_z2": 0.0,
+  "p_a": 0.8,
+  "y_p1": 0.0,
+  "trend_a": 0.0,
+  "trend_b": 0.0,
+  "trend_ab": 0.0,
+  "g_up": 0.0,
+  "g_level": 0.0,
+  "g_trend": 0.0,
+  "sample": null,
+  "s_x": 0.0,
+  "y_binary": false,
+  "y_cut": 1.2,
+  "q": 0.75,
+  "m_ref": 1.0,
+  "cate_pop": "x2",
+  "late_pop": "z",
+  "z_natural": false,
+  "released": [
+   "P1",
+   "P2",
+   "Ypre",
+   "Z"
+  ],
+  "c_t": [
+   0.46,
+   -0.41,
+   0.46,
+   -0.44
+  ],
+  "c_y": [
+   0.57,
+   0.48,
+   0.57,
+   0.56
+  ],
+  "n_noise": 3,
+  "collider": true,
+  "extra_roles": {
+   "C1": "household_size|household members|3|1.5|0",
+   "C2": "n_meds|regular medications|2|1.5|0",
+   "C3": "smoker|current smoker (1 = yes)",
+   "C4": "bmi|body-mass index|27|4|1",
+   "N1": "sbp|systolic blood pressure, mmHg|128|14|0",
+   "N2": "insured_before|insured in the year before (1 = yes)",
+   "N3": "distance_km|km to the nearest clinic|6|3|1",
+   "K": "satisfaction|satisfaction with care at follow-up, 0\u201310|7|1.5|1"
+  },
+  "binary_extras": [
+   "C3",
+   "N2"
+  ]
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)   [hidden] W ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "P1 = 0.8\u00b7U + N(0, 0.6\u00b2)   P2 = 0.8\u00b7U + N(0, 0.6\u00b2)",
+  "R ~ N(0,1)   E = 1{R \u2265 0}",
+  "Z ~ Bernoulli(\u03c3(0\u00b7U))   Zc = Z \u2212 0.5   s = 1",
+  "Z2 ~ Bernoulli(0.5)",
+  "T ~ Bernoulli(0.47)",
+  "L = 0.54\u00b7T + 0.5\u00b7X1 + N(0,1)",
+  "M = 0.72\u00b7T + 0.4\u00b7X1 + 0\u00b7U + 0.79\u00b7W + 0.49\u00b7L + 0\u00b7Z2 + N(0,1)",
+  "Rf = R",
+  "Y0part = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 0.99\u00b7U + 0.77\u00b7W + 0.4\u00b7Rf + 0\u00b7Zc + 0\u00b7E + 0\u00b7P1 + 0\u00b7Z2 + 0.58\u00b7L + 0.47\u00b7M + \u03b5y",
+  "effect_i = 0.81 + 0.51\u00b7X2 + 0.44\u00b7U + 0\u00b7Rf + 0\u00b7(Y0part at T=0 \u2212 0.27)",
+  "Ycont = Y0part + T\u00b7(effect_i + 0\u00b7M)",
+  "Y = Ycont",
+  "Ypre = X1 + 0.6\u00b7X2 + (0.99 \u2212 0)\u00b7U + 0\u00b7W + (0.4 \u2212 0)\u00b7Rf + 0\u00b7T + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "recorded confounders C1 ~ N(0,1), C2 ~ N(0,1), C3 ~ N(0,1), C4 ~ N(0,1) (0/1 if a yes/no column)",
+  "T index += 0.46\u00b7C1 + -0.41\u00b7C2 + 0.46\u00b7C3 + -0.44\u00b7C4",
+  "Y0part and Ypre += 0.57\u00b7C1 + 0.48\u00b7C2 + 0.57\u00b7C3 + 0.56\u00b7C4",
+  "irrelevant covariates N1 ~ N(0,1), N2 ~ N(0,1), N3 ~ N(0,1) (affect nothing)",
+  "K = 0.6\u00b7T + 0.5\u00b7standardized(Ycont) + N(0, 0.8\u00b2)  (follow-up measure: a bad control)"
+ ],
+ "columns": {
+  "X1": "hh_size",
+  "X2": "female_head",
+  "X3": "ecoli_base",
+  "C1": "household_size",
+  "C2": "n_meds",
+  "C3": "smoker",
+  "C4": "bmi",
+  "N1": "sbp",
+  "N2": "insured_before",
+  "N3": "distance_km",
+  "P1": "hygiene_v1",
+  "P2": "hygiene_v2",
+  "Z": "area_protected",
+  "T": "uses_spring",
+  "Ypre": "diarrhea_base",
+  "K": "satisfaction",
+  "Y": "diarrhea_days"
+ },
+ "hidden": {
+  "U": "household's hygiene practices"
+ },
+ "diagnostics": {
+  "first_stage_F (Z on T)": 0.3,
+  "P(T=1 | Z off)": 0.478,
+  "P(T=1 | Z on)": 0.485,
+  "corr(P1, T)": -0.021,
+  "baseline outcome gap, treated minus untreated": 0.059
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "target",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "numeric": {
+    "estimate": 2.79400999553551,
+    "se": 0.13490315201502925,
+    "error": 0.0722781150144739,
+    "z": 0.5357778075224036,
+    "miss_ratio": 0.17859260250746786
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "The treatment is binary; there is no multi-level dose."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no second treatment stage."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units are sampled independently; there are no clusters with assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "target",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "numeric": {
+    "estimate": 2.7027586056629445,
+    "se": 0.0870029311167681,
+    "error": -0.01897327485809175,
+    "z": 0.21807627185143216,
+    "miss_ratio": 0.07269209061714406
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units are sampled independently; no network or cluster exposure is recorded."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "All households come from one population; there is no separate target population to carry an effect to."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`diarrhea_days` is recorded for the same households as `uses_spring`; there is no experimental sample with only short-term outcomes."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No variable on the path from `uses_spring` to `diarrhea_days` is recorded."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "violated",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "violations": [
+    {
+     "id": "S15.1",
+     "assumption": "Proxies are related to treatment and outcome",
+     "status": "Testable",
+     "mechanism": "Given the recorded covariates, `hygiene_v1` is unrelated to `uses_spring`: the hidden factor it measures plays no part in who is treated.",
+     "scm_term": "no U term in the treatment equation",
+     "knobs": {
+      "t_u": 0.0,
+      "t_mode": "random"
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 2.692153672828379,
+    "se": 0.0856194028650865,
+    "error": -0.029578207692657066,
+    "z": 0.34546150408528875,
+    "miss_ratio": 0.11515383469509625,
+    "flag_close": true,
+    "flag_imprecise": false
+   }
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "Identifies a different estimand (LATE), not the one asked for.",
+   "numeric": {
+    "estimate": -20.959258698553935,
+    "se": 101.71576182888407,
+    "error": -23.68099057907497,
+    "z": 0.23281534890249736,
+    "miss_ratio": 0.07760511630083246
+   }
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": -20.959258698553935,
+    "se": 101.71576182888407,
+    "error": -23.68099057907497,
+    "z": 0.23281534890249736,
+    "miss_ratio": 0.07760511630083246
+   }
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": -20.959258698553935,
+    "se": 101.71576182888407,
+    "error": -23.68099057907497,
+    "z": 0.23281534890249736,
+    "miss_ratio": 0.07760511630083246
+   }
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "violated",
+   "links": {
+    "ATT": "added"
+   },
+   "violations": [
+    {
+     "id": "S20.1",
+     "assumption": "Instrument affects treatment",
+     "status": "Testable",
+     "mechanism": "`area_protected` does not change who gets `uses_spring`: treatment was assigned at random.",
+     "scm_term": "no Z term in the treatment equation",
+     "knobs": {
+      "t_mode": "random",
+      "t_z": 1.26
+     },
+     "shows_in": "data"
+    },
+    {
+     "id": "S20.2",
+     "assumption": "No treated units when the instrument is off",
+     "status": "Testable",
+     "mechanism": "Units without `area_protected` can still get `uses_spring` (always-takers exist).",
+     "scm_term": "P(T=1 | Z=0) > 0",
+     "knobs": {
+      "t_mode": "random"
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": -20.959258698553935,
+    "se": 101.71576182888407,
+    "error": -23.68099057907497,
+    "z": 0.23281534890249736,
+    "miss_ratio": 0.07760511630083246,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose and no continuous instrument for it."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "Identifies a different estimand (QTE), not the one asked for.",
+   "numeric": {
+    "estimate": 9.810417545724743,
+    "se": 6.7116270392421535,
+    "error": 7.088685665203707,
+    "z": 1.0561799134184502,
+    "miss_ratio": 0.3520599711394834
+   }
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "target",
+   "links": {
+    "ATT": "main"
+   },
+   "numeric": {
+    "estimate": 2.6753627855585957,
+    "se": 0.08248607968672542,
+    "error": -0.04636909496244046,
+    "z": 0.5621444871491776,
+    "miss_ratio": 0.18738149571639257
+   }
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "There are two outcome measurements per household and one adoption date; adoption is not staggered."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment does not follow a group-by-subgroup rule; there is no untreated subgroup inside the treated group to difference against."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment status is recorded once; there is no change in uptake over time between groups."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose to compare across groups over time."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": 2.6753627855585957,
+    "se": 0.08248607968672542,
+    "error": -0.04636909496244046,
+    "z": 0.5621444871491776,
+    "miss_ratio": 0.18738149571639257
+   }
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are household-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are household-level with one earlier outcome; a latent factor model cannot be estimated."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are household-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "There is one earlier outcome measurement, not a time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no time-varying treatment."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "There is no assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `uses_spring` to `diarrhea_days` is recorded."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `uses_spring` to `diarrhea_days` is recorded."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "No variable on the path from `uses_spring` to `diarrhea_days` is recorded."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No variable on the path from `uses_spring` to `diarrhea_days` is recorded."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No variable on the path from `uses_spring` to `diarrhea_days` is recorded."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "There is one sample and a continuous outcome; the probability of necessity needs a binary outcome with experimental and observational data."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S1": 0.5357778075224036,
+   "S7": 0.21807627185143216,
+   "S34": 0.5621444871491776
+  },
+  "min_decoy_miss_ratio": 0.07760511630083246,
+  "decoys_run": 2,
+  "decoys_close_to_truth": [
+   "S15"
+  ],
+  "decoys_imprecise": [
+   "S20"
+  ],
+  "decoys_clearly_wrong": [],
+  "n_violated": 2,
+  "n_absent": 33,
+  "also_holds": []
+ },
+ "seconds": 13.4
+}

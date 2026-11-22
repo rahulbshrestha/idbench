@@ -1,0 +1,155 @@
+{
+  "variables": {
+    "treatment": [
+      "rate_cut"
+    ],
+    "outcome": [
+      "borrowed"
+    ],
+    "instrument": [
+      "branch_closeness"
+    ],
+    "covariates": [
+      "age",
+      "female",
+      "prior_loans"
+    ],
+    "unit_id": [
+      "id"
+    ],
+    "instrument_var": [
+      "branch_closeness"
+    ]
+  },
+  "types": {
+    "id": {
+      "roles": [
+        "unit_id"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 8000
+      }
+    },
+    "age": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 74
+      }
+    },
+    "female": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "prior_loans": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 12
+      }
+    },
+    "branch_closeness": {
+      "roles": [
+        "instrument",
+        "instrument_var"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 201
+      }
+    },
+    "rate_cut": {
+      "roles": [
+        "treatment"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 5
+      }
+    },
+    "borrow_prev": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 741
+      }
+    },
+    "borrowed": {
+      "roles": [
+        "outcome"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 793
+      }
+    }
+  },
+  "design": {
+    "method": "OLS",
+    "time_variable": null,
+    "unit_variable": null
+  },
+  "missingness": {
+    "id": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "age": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "female": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "prior_loans": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "branch_closeness": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "rate_cut": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "borrow_prev": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "borrowed": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "transformations": [],
+  "structural_prerequisites": [
+    "missing-by-role: treatment/outcome no missing after filters",
+    "treatment-levels: data contains both 4.5 and 1.5 levels",
+    "randomization: rate_cut randomized per study description"
+  ],
+  "provenance": {
+    "source": "dataset profile, causal query, variable contract and LLM proposal",
+    "generated_spec": true,
+    "unresolved_role_ambiguities": []
+  }
+}

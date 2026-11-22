@@ -1,0 +1,247 @@
+{
+  "variables": {
+    "treatment": [
+      "aid"
+    ],
+    "outcome": [
+      "share"
+    ],
+    "instrument": [
+      "density"
+    ],
+    "covariates": [
+      "east",
+      "precinct_density",
+      "party_id",
+      "church",
+      "union_hh",
+      "share_prev"
+    ],
+    "unit_id": [
+      "id"
+    ],
+    "instrument_var": [
+      "density"
+    ]
+  },
+  "types": {
+    "id": {
+      "roles": [
+        "unit_id"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 6000
+      }
+    },
+    "density": {
+      "roles": [
+        "instrument",
+        "instrument_var"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 531
+      }
+    },
+    "east": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "unemp": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 244
+      }
+    },
+    "precinct_density": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 535
+      }
+    },
+    "party_id": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 15
+      }
+    },
+    "church": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "union_hh": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "homeowner": {
+      "roles": [],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "news_days": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 16
+      }
+    },
+    "registered_years": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 55
+      }
+    },
+    "aid": {
+      "roles": [
+        "treatment"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "share_prev": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 605
+      }
+    },
+    "interest_followup": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 57
+      }
+    },
+    "share": {
+      "roles": [
+        "outcome"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 913
+      }
+    }
+  },
+  "design": {
+    "method": "backdoor_adjustment",
+    "time_variable": null,
+    "unit_variable": null
+  },
+  "missingness": {
+    "id": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "density": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "east": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "unemp": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "precinct_density": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "party_id": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "church": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "union_hh": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "homeowner": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "news_days": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "registered_years": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "aid": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "share_prev": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "interest_followup": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "share": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "transformations": [],
+  "structural_prerequisites": [
+    "missing-by-role",
+    "sparse-instrument"
+  ],
+  "provenance": {
+    "source": "dataset profile, causal query, variable contract and LLM proposal",
+    "generated_spec": true,
+    "unresolved_role_ambiguities": []
+  }
+}

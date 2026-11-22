@@ -1,0 +1,10 @@
+[
+  {
+    "name": "propensity_score",
+    "description": "Estimated probability of spring use from the specified pre-treatment covariates."
+  },
+  {
+    "name": "ipw_weight",
+    "description": "ATT inverse-probability weight: 1 for treated households and propensity odds for controls."
+  }
+]

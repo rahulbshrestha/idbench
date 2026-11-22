@@ -1,0 +1,18 @@
+City-year air-quality records as cities adopted vehicle and industry pollution rules. The data contain 1,066 rows.
+
+The data follow 41 citys over 26 years. One city adopted `rule` from year 21 on; none of the other 40 did.
+
+
+
+## Variables
+
+| Column | Meaning |
+|---|---|
+| `city` | city |
+| `year` | year |
+| `rule` | pollution rule in force (1 = yes) |
+| `pm` | particulate matter, µg/m³ |
+
+## Question
+
+What is the average effect of the pollution rule on particulate matter over the city-years in which it was in place?

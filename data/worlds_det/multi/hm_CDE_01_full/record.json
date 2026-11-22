@@ -1,0 +1,679 @@
+{
+ "world_id": "hm_CDE_01_full",
+ "set": "multi",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "xs",
+ "domain": "lentils",
+ "replicate": 1,
+ "seed": 4274809382,
+ "mode": "full",
+ "tier": "hard",
+ "n_rows": 1500,
+ "story": {
+  "id": "lentils",
+  "topic": "health",
+  "source": {
+   "name": "Improving Immunization Coverage in Rural India",
+   "doi": "doi:10.7910/DVN/4IYQLO",
+   "url": "https://doi.org/10.7910/DVN/4IYQLO",
+   "publisher": "The Abdul Latif Jameel Poverty Action Lab Dataverse",
+   "authors": [
+    "Banerjee, Abhijit",
+    "Duflo, Esther",
+    "Glennerster, Rachel",
+    "Kothari, Dhruva"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S50",
+  "S55"
+ ],
+ "holds_other_estimand": [
+  "S7"
+ ],
+ "estimand": "CDE",
+ "estimand_name": "Controlled Direct Effect (CDE)",
+ "targets": [
+  "S50",
+  "S55"
+ ],
+ "question": "If camp visits attended were held at 5.3 for everyone, what would be the average effect of full immunisation on child health index at 24 months?",
+ "truth": 15.207999999999998,
+ "truth_raw": 1.5208,
+ "y_scale": 10.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 42748093820,
+   "passed": true,
+   "target": {
+    "S50": {
+     "estimate": 1.5105575321359743,
+     "se": 0.1276413341200805,
+     "z": 0.0802441304349722
+    },
+    "S55": {
+     "estimate": 1.6312900588497803,
+     "se": 0.34147440840607923,
+     "z": 0.32356761189080463
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "protected",
+  "rd": "other",
+  "did": "ant"
+ },
+ "knobs": {
+  "t_mode": "index",
+  "t0": -0.23,
+  "t_x": 0.67,
+  "t_u": 0.0,
+  "t_z": 1.61,
+  "t_e": 0.0,
+  "p": 0.5,
+  "z_kind": "binary",
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "defier": 0.0,
+  "manip": 0.0,
+  "y_e": 0.0,
+  "y_r": 0.47,
+  "tau_r": 0.0,
+  "flat_w": 0.0,
+  "trend_r": 0.0,
+  "bu": 1.18,
+  "utrend": 0.0,
+  "ant": 0.305,
+  "rho": 0.6,
+  "tau": 1.14,
+  "tau_x2": 0.0,
+  "tau_u": 0.0,
+  "tau_rank": 0.0,
+  "b_tm": 0.0,
+  "m_mode": "natural",
+  "m_t": 0.91,
+  "b_m": 0.58,
+  "m_u": 0.0,
+  "m_w": 0.0,
+  "y_w": 0.65,
+  "y_w_pre": 0.0,
+  "l_t": 0.68,
+  "l_m": 0.47,
+  "l_y": 0.56,
+  "m_z2": 0.84,
+  "y_z2": 0.0,
+  "p_a": 0.8,
+  "y_p1": 0.0,
+  "trend_a": 0.0,
+  "trend_b": 0.0,
+  "trend_ab": 0.0,
+  "g_up": 0.0,
+  "g_level": 0.0,
+  "g_trend": 0.0,
+  "sample": null,
+  "s_x": 0.0,
+  "y_binary": false,
+  "y_cut": 1.2,
+  "q": 0.75,
+  "m_ref": 1.0,
+  "cate_pop": "x2",
+  "late_pop": "z",
+  "hard": true,
+  "nl_t": 0.5,
+  "nl_y": 0.92,
+  "z_natural": false,
+  "released": [
+   "L",
+   "M",
+   "Z",
+   "Z2"
+  ],
+  "c_t": [
+   0.45,
+   -0.35,
+   0.36,
+   -0.39
+  ],
+  "c_y": [
+   0.46,
+   0.59,
+   0.42,
+   0.43
+  ],
+  "n_noise": 3,
+  "collider": true,
+  "extra_roles": {
+   "C1": "distance_km|km to the nearest clinic|6|3|1",
+   "C2": "sbp|systolic blood pressure, mmHg|128|14|0",
+   "C3": "household_size|household members|3|1.5|0",
+   "C4": "n_meds|regular medications|2|1.5|0",
+   "N1": "smoker|current smoker (1 = yes)",
+   "N2": "insured_before|insured in the year before (1 = yes)",
+   "N3": "bmi|body-mass index|27|4|1",
+   "K": "satisfaction|satisfaction with care at follow-up, 0\u201310|7|1.5|1"
+  },
+  "binary_extras": [
+   "N1",
+   "N2"
+  ]
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)   [hidden] W ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "P1 = 0.8\u00b7U + N(0, 0.6\u00b2)   P2 = 0.8\u00b7U + N(0, 0.6\u00b2)",
+  "R ~ N(0,1)   E = 1{R \u2265 0}",
+  "Z ~ Bernoulli(\u03c3(0\u00b7U))   Zc = Z \u2212 0.5   s = 1",
+  "Z2 ~ Bernoulli(0.5)",
+  "T = 1{-0.23 + 0.67(0.6\u00b7X1 + X2 \u2212 0.45) + 0\u00b7U + 1.61\u00b7s\u00b7Zc + 0(E \u2212 0.5) + logistic > 0}",
+  "L = 0.68\u00b7T + 0.5\u00b7X1 + N(0,1)",
+  "M = 0.91\u00b7T + 0.4\u00b7X1 + 0\u00b7U + 0\u00b7W + 0.47\u00b7L + 0.84\u00b7Z2 + N(0,1)",
+  "Rf = R",
+  "Y0part = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 1.18\u00b7U + 0.65\u00b7W + 0.47\u00b7Rf + 0\u00b7Zc + 0\u00b7E + 0\u00b7P1 + 0\u00b7Z2 + 0.56\u00b7L + 0.58\u00b7M + \u03b5y",
+  "effect_i = 1.14 + 0\u00b7X2 + 0\u00b7U + 0\u00b7Rf + 0\u00b7(Y0part at T=0 \u2212 0.27)",
+  "Ycont = Y0part + T\u00b7(effect_i + 0\u00b7M)",
+  "Y = Ycont",
+  "Ypre = X1 + 0.6\u00b7X2 + (1.18 \u2212 0)\u00b7U + 0\u00b7W + (0.47 \u2212 0)\u00b7Rf + 0.305\u00b7T + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "recorded confounders C1 ~ N(0,1), C2 ~ N(0,1), C3 ~ N(0,1), C4 ~ N(0,1) (0/1 if a yes/no column)",
+  "T index += 0.45\u00b7C1 + -0.35\u00b7C2 + 0.36\u00b7C3 + -0.39\u00b7C4",
+  "Y0part and Ypre += 0.46\u00b7C1 + 0.59\u00b7C2 + 0.42\u00b7C3 + 0.43\u00b7C4",
+  "irrelevant covariates N1 ~ N(0,1), N2 ~ N(0,1), N3 ~ N(0,1) (affect nothing)",
+  "K = 0.6\u00b7T + 0.5\u00b7standardized(Ycont) + N(0, 0.8\u00b2)  (follow-up measure: a bad control)",
+  "hard tier: T index += 0.5\u00b7(X1\u00b2 \u2212 1);  Y0part and Ypre += 0.92\u00b7(X1\u00b2 \u2212 1) + 0.92\u00b7X3\u00b7(X2 \u2212 0.45)"
+ ],
+ "columns": {
+  "X1": "mother_school",
+  "X2": "girl",
+  "X3": "camp_km",
+  "C1": "distance_km",
+  "C2": "sbp",
+  "C3": "household_size",
+  "C4": "n_meds",
+  "N1": "smoker",
+  "N2": "insured_before",
+  "N3": "bmi",
+  "Z": "incentive_village",
+  "Z2": "reminder_card",
+  "T": "full_immun",
+  "L": "worker_contacts",
+  "M": "camp_visits",
+  "K": "satisfaction",
+  "Y": "health_24m"
+ },
+ "hidden": {
+  "U": "family's health awareness",
+  "W": "family's trust in health workers"
+ },
+ "diagnostics": {
+  "first_stage_F (Z on T)": 181.4,
+  "P(T=1 | Z off)": 0.286,
+  "P(T=1 | Z on)": 0.613,
+  "effect of T on M (difference in means)": 1.406,
+  "first_stage_F (Z2 on M)": 130.9
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "violations": [
+    {
+     "id": "S1.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "Treatment was not randomized: `full_immun` was chosen by the people involved; it depends on `mother_school`, `girl`, `distance_km`, `sbp`, `household_size`, `n_meds` and `incentive_village`.",
+     "scm_term": "T = 1{t0 + t_x(0.6\u00b7X1 + X2) + t_u\u00b7U + t_z\u00b7Z + t_e\u00b7E + logistic > 0}",
+     "knobs": {
+      "t_mode": "index",
+      "t_u": 0.0
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 30.74549167279031,
+    "se": 1.6046689663820077,
+    "error": 15.53749167279031,
+    "z": 9.682677236428496,
+    "miss_ratio": 3.2275590788094988,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "The treatment is binary; there is no multi-level dose."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no second treatment stage."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units are sampled independently; there are no clusters with assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "also_holds",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "why": "Treatment is unconfounded given the covariates; this identifies the total effect only.",
+   "numeric": {
+    "estimate": 21.66847371723229,
+    "se": 1.1926509393015658,
+    "error": 6.460473717232289,
+    "z": 5.416902384712528,
+    "miss_ratio": 1.8056341282375095
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units are sampled independently; no network or cluster exposure is recorded."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "All children come from one population; there is no separate target population to carry an effect to."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`health_24m` is recorded for the same children as `full_immun`; there is no experimental sample with only short-term outcomes."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATE, ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 8.394679072075174,
+    "se": 0.5964196111363644,
+    "error": -6.813320927924825,
+    "z": 11.423703715817348,
+    "miss_ratio": 3.8079012386057833
+   }
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "No pair of proxy measurements of an unrecorded factor is recorded."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "Identifies a different estimand (LATE), not the one asked for.",
+   "numeric": {
+    "estimate": 18.566224411487045,
+    "se": 5.324230485376212,
+    "error": 3.3582244114870474,
+    "z": 0.6307436202679257,
+    "miss_ratio": 0.2102478734226419
+   }
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": 18.566224411487045,
+    "se": 5.324230485376212,
+    "error": 3.3582244114870474,
+    "z": 0.6307436202679257,
+    "miss_ratio": 0.2102478734226419
+   }
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": 18.566224411487045,
+    "se": 5.324230485376212,
+    "error": 3.3582244114870474,
+    "z": 0.6307436202679257,
+    "miss_ratio": 0.2102478734226419
+   }
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 18.566224411487045,
+    "se": 5.324230485376212,
+    "error": 3.3582244114870474,
+    "z": 0.6307436202679257,
+    "miss_ratio": 0.2102478734226419
+   }
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose and no continuous instrument for it."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "Identifies a different estimand (QTE), not the one asked for.",
+   "numeric": {
+    "estimate": 13.89648242050232,
+    "se": 7.0817983969694716,
+    "error": -1.3115175794976786,
+    "z": 0.1851955542901248,
+    "miss_ratio": 0.06173185143004159
+   }
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No score with a cutoff is recorded."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "`health_24m` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "There are two outcome measurements per child and one adoption date; adoption is not staggered."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment does not follow a group-by-subgroup rule; there is no untreated subgroup inside the treated group to difference against."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment status is recorded once; there is no change in uptake over time between groups."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose to compare across groups over time."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "`health_24m` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are child-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are child-level with one earlier outcome; a latent factor model cannot be estimated."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are child-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "There is one earlier outcome measurement, not a time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no time-varying treatment."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "There is no assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "violated",
+   "links": {
+    "CDE": "main"
+   },
+   "violations": [
+    {
+     "id": "S49.2",
+     "assumption": "Treatment and mediator were randomly assigned",
+     "status": "By design",
+     "mechanism": "`camp_visits` was not assigned at random; it follows from `full_immun`, `mother_school`, `worker_contacts` and unrecorded factors. Treatment was not randomized: `full_immun` was chosen by the people involved; it depends on `mother_school`, `girl`, `distance_km`, `sbp`, `household_size`, `n_meds` and `incentive_village`.",
+     "scm_term": "M = m_t\u00b7T + 0.4\u00b7X1 + m_w\u00b7W + l_m\u00b7L + noise",
+     "knobs": {
+      "m_mode": "natural",
+      "t_mode": "index"
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 15.253432437532236,
+    "se": 1.7818237123094463,
+    "error": 0.04543243753223791,
+    "z": 0.02549771743319787,
+    "miss_ratio": 0.00849923914439929,
+    "flag_close": true,
+    "flag_imprecise": false
+   }
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "target",
+   "links": {
+    "CDE": "main"
+   },
+   "numeric": {
+    "estimate": 15.105575321359744,
+    "se": 1.276413341200805,
+    "error": -0.10242467864025606,
+    "z": 0.0802441304349722,
+    "miss_ratio": 0.026748043478324064
+   }
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "Identifies a different estimand (NDE, NIE), not the one asked for.",
+   "numeric": {
+    "estimate": 11.158940350780341,
+    "se": 1.2367869783857535,
+    "error": -4.049059649219657,
+    "z": 3.273853719340144,
+    "miss_ratio": 1.0912845731133811
+   }
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "target",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "numeric": {
+    "estimate": 16.312900588497804,
+    "se": 3.4147440840607923,
+    "error": 1.1049005884978036,
+    "z": 0.32356761189080463,
+    "miss_ratio": 0.1078558706302682
+   }
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "`health_24m` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "There is one sample and a continuous outcome; the probability of necessity needs a binary outcome with experimental and observational data."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S50": 0.0802441304349722,
+   "S55": 0.32356761189080463
+  },
+  "min_decoy_miss_ratio": 0.00849923914439929,
+  "decoys_run": 2,
+  "decoys_close_to_truth": [
+   "S49"
+  ],
+  "decoys_imprecise": [],
+  "decoys_clearly_wrong": [
+   "S1"
+  ],
+  "n_violated": 2,
+  "n_absent": 33,
+  "also_holds": [
+   "S7"
+  ]
+ },
+ "seconds": 7.0
+}

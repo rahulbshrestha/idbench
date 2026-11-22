@@ -1,0 +1,249 @@
+{
+  "variables": {
+    "treatment": [
+      "job_loss"
+    ],
+    "outcome": [
+      "oppose"
+    ],
+    "covariates": [
+      "age",
+      "school_years",
+      "income_band",
+      "foreign_born_share",
+      "rural"
+    ],
+    "unit_id": [
+      "id"
+    ]
+  },
+  "types": {
+    "id": {
+      "roles": [
+        "unit_id"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 1500
+      }
+    },
+    "age": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 94
+      }
+    },
+    "female": {
+      "roles": [],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "school_years": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 17
+      }
+    },
+    "religious": {
+      "roles": [],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "foreign_born_share": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 319
+      }
+    },
+    "income_band": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 16
+      }
+    },
+    "news_trust": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 8
+      }
+    },
+    "ideology": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 11
+      }
+    },
+    "rural": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "contact_score": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 62
+      }
+    },
+    "insecurity_w1": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 57
+      }
+    },
+    "insecurity_w2": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 59
+      }
+    },
+    "job_loss": {
+      "roles": [
+        "treatment"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "followup_mood": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 52
+      }
+    },
+    "oppose": {
+      "roles": [
+        "outcome"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 313
+      }
+    }
+  },
+  "design": {
+    "method": "S-learner",
+    "time_variable": null,
+    "unit_variable": null
+  },
+  "missingness": {
+    "id": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "age": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "female": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "school_years": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "religious": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "foreign_born_share": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "income_band": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "news_trust": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "ideology": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "rural": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "contact_score": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "insecurity_w1": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "insecurity_w2": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "job_loss": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "followup_mood": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "oppose": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "transformations": [],
+  "structural_prerequisites": [
+    "missing-by-role",
+    "treatment is binary",
+    "baseline covariates precede treatment",
+    "outcome is post-treatment"
+  ],
+  "provenance": {
+    "source": "dataset profile, causal query, variable contract and LLM proposal",
+    "generated_spec": true,
+    "unresolved_role_ambiguities": []
+  }
+}

@@ -1,0 +1,603 @@
+{
+ "world_id": "hs_S30_01_dataonly",
+ "set": "single",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "xs",
+ "domain": "after_midnight",
+ "replicate": 1,
+ "seed": 2201495509,
+ "mode": "dataonly",
+ "tier": "hard",
+ "n_rows": 1500,
+ "story": {
+  "id": "after_midnight",
+  "topic": "health",
+  "source": {
+   "name": "Replication data for: After Midnight: A Regression Discontinuity Design in Length of Postpartum Hospital Stays",
+   "doi": "doi:10.3886/E114765",
+   "url": "https://doi.org/10.3886/E114765",
+   "publisher": "ICPSR Harvested Dataverse",
+   "authors": [
+    "Almond, Douglas",
+    "Doyle, Joseph J."
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {
+  "t_u": 0.495
+ },
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S30"
+ ],
+ "holds_other_estimand": [
+  "S7"
+ ],
+ "estimand": "LATE",
+ "estimand_name": "Local Average Treatment Effect (LATE)",
+ "targets": [
+  "S30"
+ ],
+ "question": "What is the average effect of an extra night in hospital on newborn health index at 30 days among the newborns at the threshold value 0.0 of the birth time relative to midnight who would receive the treatment (an extra night in hospital) if they were above the threshold, and would not receive it otherwise?",
+ "truth": 21.63088153274563,
+ "truth_raw": 2.163088153274563,
+ "y_scale": 10.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 22014955090,
+   "passed": true,
+   "target": {
+    "S30": {
+     "estimate": 2.9330466679217415,
+     "se": 1.2872117737306856,
+     "z": 0.5981599379064347
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "conf",
+  "rd": "protected",
+  "did": "ant"
+ },
+ "knobs": {
+  "t_mode": "index",
+  "t0": -0.16,
+  "t_x": 0.89,
+  "t_u": 0.0,
+  "t_z": 1.58,
+  "t_e": 2.63,
+  "p": 0.5,
+  "z_kind": "binary",
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "defier": 0.0,
+  "manip": 0.0,
+  "y_e": 0.0,
+  "y_r": 0.44,
+  "tau_r": 0.47,
+  "flat_w": 0.0,
+  "trend_r": 0.0,
+  "bu": 1.1,
+  "utrend": 0.0,
+  "ant": 0.295,
+  "rho": 0.6,
+  "tau": 0.88,
+  "tau_x2": 0.64,
+  "tau_u": 0.49,
+  "tau_rank": 0.0,
+  "b_tm": 0.0,
+  "m_mode": "natural",
+  "m_t": 0.8,
+  "b_m": 0.55,
+  "m_u": 0.0,
+  "m_w": 0.405,
+  "y_w": 0.71,
+  "y_w_pre": 0.0,
+  "l_t": 0.7,
+  "l_m": 0.57,
+  "l_y": 0.47,
+  "m_z2": 0.0,
+  "y_z2": 0.0,
+  "p_a": 0.8,
+  "y_p1": 0.0,
+  "trend_a": 0.0,
+  "trend_b": 0.0,
+  "trend_ab": 0.0,
+  "g_up": 0.0,
+  "g_level": 0.0,
+  "g_trend": 0.0,
+  "sample": null,
+  "s_x": 0.0,
+  "y_binary": false,
+  "y_cut": 1.2,
+  "q": 0.75,
+  "m_ref": 1.0,
+  "cate_pop": "x2",
+  "late_pop": "e",
+  "hard": true,
+  "nl_t": 0.41,
+  "nl_y": 0.83,
+  "z_natural": false,
+  "released": [
+   "R"
+  ],
+  "c_t": [
+   0.43,
+   -0.47,
+   0.39,
+   -0.43
+  ],
+  "c_y": [
+   0.52,
+   0.56,
+   0.45,
+   0.45
+  ],
+  "n_noise": 3,
+  "collider": true,
+  "extra_roles": {
+   "C1": "n_meds|regular medications|2|1.5|0",
+   "C2": "household_size|household members|3|1.5|0",
+   "C3": "distance_km|km to the nearest clinic|6|3|1",
+   "C4": "insured_before|insured in the year before (1 = yes)",
+   "N1": "bmi|body-mass index|27|4|1",
+   "N2": "smoker|current smoker (1 = yes)",
+   "N3": "sbp|systolic blood pressure, mmHg|128|14|0",
+   "K": "satisfaction|satisfaction with care at follow-up, 0\u201310|7|1.5|1"
+  },
+  "binary_extras": [
+   "C4",
+   "N2"
+  ]
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)   [hidden] W ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "P1 = 0.8\u00b7U + N(0, 0.6\u00b2)   P2 = 0.8\u00b7U + N(0, 0.6\u00b2)",
+  "R ~ N(0,1)   E = 1{R \u2265 0}",
+  "Z ~ Bernoulli(\u03c3(0\u00b7U))   Zc = Z \u2212 0.5   s = 1",
+  "Z2 ~ Bernoulli(0.5)",
+  "T = 1{-0.16 + 0.89(0.6\u00b7X1 + X2 \u2212 0.45) + 0\u00b7U + 1.58\u00b7s\u00b7Zc + 2.63(E \u2212 0.5) + logistic > 0}",
+  "L = 0.7\u00b7T + 0.5\u00b7X1 + N(0,1)",
+  "M = 0.8\u00b7T + 0.4\u00b7X1 + 0\u00b7U + 0.405\u00b7W + 0.57\u00b7L + 0\u00b7Z2 + N(0,1)",
+  "Rf = R",
+  "Y0part = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 1.1\u00b7U + 0.71\u00b7W + 0.44\u00b7Rf + 0\u00b7Zc + 0\u00b7E + 0\u00b7P1 + 0\u00b7Z2 + 0.47\u00b7L + 0.55\u00b7M + \u03b5y",
+  "effect_i = 0.88 + 0.64\u00b7X2 + 0.49\u00b7U + 0.47\u00b7Rf + 0\u00b7(Y0part at T=0 \u2212 0.27)",
+  "Ycont = Y0part + T\u00b7(effect_i + 0\u00b7M)",
+  "Y = Ycont",
+  "Ypre = X1 + 0.6\u00b7X2 + (1.1 \u2212 0)\u00b7U + 0\u00b7W + (0.44 \u2212 0)\u00b7Rf + 0.295\u00b7T + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "recorded confounders C1 ~ N(0,1), C2 ~ N(0,1), C3 ~ N(0,1), C4 ~ N(0,1) (0/1 if a yes/no column)",
+  "T index += 0.43\u00b7C1 + -0.47\u00b7C2 + 0.39\u00b7C3 + -0.43\u00b7C4",
+  "Y0part and Ypre += 0.52\u00b7C1 + 0.56\u00b7C2 + 0.45\u00b7C3 + 0.45\u00b7C4",
+  "irrelevant covariates N1 ~ N(0,1), N2 ~ N(0,1), N3 ~ N(0,1) (affect nothing)",
+  "K = 0.6\u00b7T + 0.5\u00b7standardized(Ycont) + N(0, 0.8\u00b2)  (follow-up measure: a bad control)",
+  "hard tier: T index += 0.41\u00b7(X1\u00b2 \u2212 1);  Y0part and Ypre += 0.83\u00b7(X1\u00b2 \u2212 1) + 0.83\u00b7X3\u00b7(X2 \u2212 0.45)"
+ ],
+ "columns": {
+  "X1": "mother_age",
+  "X2": "first_birth",
+  "X3": "gestation",
+  "C1": "n_meds",
+  "C2": "household_size",
+  "C3": "distance_km",
+  "C4": "insured_before",
+  "N1": "bmi",
+  "N2": "smoker",
+  "N3": "sbp",
+  "R": "minutes_from_midnight",
+  "T": "extra_night",
+  "K": "satisfaction",
+  "Y": "health_30d"
+ },
+ "hidden": {
+  "U": "mother's underlying health"
+ },
+ "diagnostics": {
+  "jump in P(T) at the cutoff (|R| < 0.25)": 0.474,
+  "density ratio at the cutoff: n(0 <= R < 0.2) / n(-0.2 <= R < 0)": 1.02
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "violations": [
+    {
+     "id": "S1.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "Treatment was not randomized: `extra_night` was chosen by the people involved; it depends on `mother_age`, `first_birth`, `n_meds`, `household_size`, `distance_km`, `insured_before` and whether `minutes_from_midnight` is at or above the cutoff 0.0.",
+     "scm_term": "T = 1{t0 + t_x(0.6\u00b7X1 + X2) + t_u\u00b7U + t_z\u00b7Z + t_e\u00b7E + logistic > 0}",
+     "knobs": {
+      "t_mode": "index",
+      "t_u": 0.0
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 35.5008408709463,
+    "se": 1.7659293284241737,
+    "error": 13.869959338200669,
+    "z": 7.854198418335076,
+    "miss_ratio": 2.6180661394450255,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "The treatment is binary; there is no multi-level dose."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no second treatment stage."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units are sampled independently; there are no clusters with assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "also_holds",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "why": "No violation shows in the data, and none was left hidden in the SCM (dataonly mode).",
+   "numeric": {
+    "estimate": 19.974197115694654,
+    "se": 1.308351401533126,
+    "error": -1.6566844170509754,
+    "z": 1.2662381185281513,
+    "miss_ratio": 0.4220793728427171
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units are sampled independently; no network or cluster exposure is recorded."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "All newborns come from one population; there is no separate target population to carry an effect to."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`health_30d` is recorded for the same newborns as `extra_night`; there is no experimental sample with only short-term outcomes."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No variable on the path from `extra_night` to `health_30d` is recorded."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "No pair of proxy measurements of an unrecorded factor is recorded."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "No instrument is recorded: no variable shifts `extra_night` from outside the newborn's own choice."
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `extra_night` from outside the newborn's own choice."
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `extra_night` from outside the newborn's own choice."
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `extra_night` from outside the newborn's own choice."
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose and no continuous instrument for it."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `extra_night` from outside the newborn's own choice."
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "Identifies a different estimand (CATE), not the one asked for.",
+   "numeric": {
+    "estimate": 11.288030908866922,
+    "se": 6.0541480351647365,
+    "error": -10.342850623878707,
+    "z": 1.7083907700643584,
+    "miss_ratio": 0.5694635900214529
+   }
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "target",
+   "links": {
+    "LATE": "added"
+   },
+   "numeric": {
+    "estimate": 29.330466679217416,
+    "se": 12.872117737306857,
+    "error": 7.699585146471786,
+    "z": 0.5981599379064347,
+    "miss_ratio": 0.1993866459688116
+   }
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "Identifies a different estimand (CATE), not the one asked for.",
+   "numeric": {
+    "estimate": 36.62527622593024,
+    "se": 11.247013231573423,
+    "error": 14.994394693184617,
+    "z": 1.3331890328973097,
+    "miss_ratio": 0.44439634429910324
+   }
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATE, ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 11.288030908866922,
+    "se": 6.0541480351647365,
+    "error": -10.342850623878707,
+    "z": 1.7083907700643584,
+    "miss_ratio": 0.5694635900214529
+   }
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "`health_30d` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "There are two outcome measurements per newborn and one adoption date; adoption is not staggered."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment does not follow a group-by-subgroup rule; there is no untreated subgroup inside the treated group to difference against."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment status is recorded once; there is no change in uptake over time between groups."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose to compare across groups over time."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "`health_30d` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are newborn-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are newborn-level with one earlier outcome; a latent factor model cannot be estimated."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are newborn-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "There is one earlier outcome measurement, not a time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no time-varying treatment."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "There is no assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `extra_night` to `health_30d` is recorded."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `extra_night` to `health_30d` is recorded."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "No variable on the path from `extra_night` to `health_30d` is recorded."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `extra_night` from outside the newborn's own choice."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No variable on the path from `extra_night` to `health_30d` is recorded."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "There is one sample and a continuous outcome; the probability of necessity needs a binary outcome with experimental and observational data."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S30": 0.5981599379064347
+  },
+  "min_decoy_miss_ratio": 2.6180661394450255,
+  "decoys_run": 1,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [],
+  "decoys_clearly_wrong": [
+   "S1"
+  ],
+  "n_violated": 1,
+  "n_absent": 35,
+  "also_holds": [
+   "S7"
+  ]
+ },
+ "seconds": 2.5
+}

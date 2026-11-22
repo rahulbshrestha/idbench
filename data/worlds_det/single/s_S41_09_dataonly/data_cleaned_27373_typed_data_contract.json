@@ -1,0 +1,109 @@
+{
+  "variables": {
+    "treatment": [
+      "subsidy"
+    ],
+    "outcome": [
+      "mom_emp"
+    ],
+    "unit": [
+      "province"
+    ],
+    "time": [
+      "year"
+    ],
+    "instrument": [
+      "province"
+    ],
+    "unit_id": [
+      "province"
+    ],
+    "time_var": [
+      "year"
+    ],
+    "cluster_id": [
+      "province"
+    ]
+  },
+  "types": {
+    "province": {
+      "roles": [
+        "unit",
+        "instrument",
+        "unit_id",
+        "cluster_id"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 41
+      }
+    },
+    "year": {
+      "roles": [
+        "time",
+        "time_var"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 26
+      }
+    },
+    "subsidy": {
+      "roles": [
+        "treatment"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "mom_emp": {
+      "roles": [
+        "outcome"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 591
+      }
+    }
+  },
+  "design": {
+    "method": "DiD",
+    "time_variable": "year",
+    "unit_variable": "province"
+  },
+  "missingness": {
+    "province": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "year": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "subsidy": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "mom_emp": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "transformations": [],
+  "structural_prerequisites": [
+    "missing-by-role: no missing treatment, outcome, unit, or time values",
+    "panel-completeness: verify province-year coverage before estimation",
+    "pre-period-exists: years before treatment start are available",
+    "parallel-trends: assess pre-treatment outcome trends across treated and comparison provinces"
+  ],
+  "provenance": {
+    "source": "dataset profile, causal query, variable contract and LLM proposal",
+    "generated_spec": true,
+    "unresolved_role_ambiguities": []
+  }
+}

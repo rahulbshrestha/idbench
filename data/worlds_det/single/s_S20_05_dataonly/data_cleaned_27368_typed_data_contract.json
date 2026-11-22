@@ -1,0 +1,224 @@
+{
+  "variables": {
+    "treatment": [
+      "used_services"
+    ],
+    "outcome": [
+      "gpa2"
+    ],
+    "instrument": [
+      "offered"
+    ],
+    "mediator": [
+      "credits"
+    ],
+    "covariates": [
+      "hs_avg",
+      "female",
+      "parent_income",
+      "commute_min"
+    ],
+    "unit_id": [
+      "id"
+    ],
+    "instrument_var": [
+      "offered"
+    ]
+  },
+  "types": {
+    "id": {
+      "roles": [
+        "unit_id"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 6000
+      }
+    },
+    "hs_avg": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 46
+      }
+    },
+    "female": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "age": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 54
+      }
+    },
+    "parent_income": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 100
+      }
+    },
+    "commute_min": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 70
+      }
+    },
+    "attendance_prev": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 304
+      }
+    },
+    "offered": {
+      "roles": [
+        "instrument",
+        "instrument_var"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "used_services": {
+      "roles": [
+        "treatment"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "advisor_meetings": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 12
+      }
+    },
+    "credits": {
+      "roles": [
+        "mediator"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 176
+      }
+    },
+    "homework_hrs": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 127
+      }
+    },
+    "gpa2": {
+      "roles": [
+        "outcome"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 834
+      }
+    }
+  },
+  "design": {
+    "method": "propensity_score_weighting",
+    "time_variable": null,
+    "unit_variable": null
+  },
+  "missingness": {
+    "id": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "hs_avg": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "female": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "age": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "parent_income": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "commute_min": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "attendance_prev": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "offered": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "used_services": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "advisor_meetings": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "credits": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "homework_hrs": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "gpa2": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "transformations": [],
+  "structural_prerequisites": [
+    "missing-by-role: treatment and outcome have no missing values",
+    "positivity: assess propensity overlap across treatment groups",
+    "confounding-control: covariates are baseline and precede treatment",
+    "instrument-separation: offered is retained as an instrument, not a propensity covariate"
+  ],
+  "provenance": {
+    "source": "dataset profile, causal query, variable contract and LLM proposal",
+    "generated_spec": true,
+    "unresolved_role_ambiguities": []
+  }
+}

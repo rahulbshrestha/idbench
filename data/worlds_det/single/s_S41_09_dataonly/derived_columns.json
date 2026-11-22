@@ -1,0 +1,14 @@
+[
+  {
+    "name":"treated",
+    "description":"Indicator equal to 1 for provinces with any subsidy equal to 1, otherwise 0."
+  },
+  {
+    "name":"post",
+    "description":"Indicator equal to 1 when year is at least 21, otherwise 0."
+  },
+  {
+    "name":"event_time",
+    "description":"Event time calculated as year minus 21."
+  }
+]

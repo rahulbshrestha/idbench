@@ -1,0 +1,10 @@
+[
+  {
+    "name":"propensity_score",
+    "description":"Observed treatment-group share used as the constant randomization propensity."
+  },
+  {
+    "name":"ipw_weight",
+    "description":"ATT inverse-probability weight: 1 for treated units and p\/(1-p) for controls."
+  }
+]

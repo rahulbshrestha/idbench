@@ -1,0 +1,49 @@
+{
+  "method":"S-learner",
+  "roles":{
+    "treatment":"uses",
+    "outcome":"symptoms",
+    "duration":null,
+    "event":null,
+    "covariates":[
+      "hh_size",
+      "heating_degree",
+      "owner",
+      "income_k",
+      "home_sqm"
+    ],
+    "unit_id":"id",
+    "time_var":null,
+    "running_var":null,
+    "instrument_var":[
+
+    ],
+    "mediator":[
+
+    ],
+    "cluster_id":null
+  },
+  "row_filters":[
+    {
+      "type":"keep_values",
+      "col":"female_cook",
+      "values":[
+        1
+      ],
+      "why":"Restricts estimation to households whose main cook is a woman."
+    }
+  ],
+  "column_ops":[
+
+  ],
+  "method_constructs":[
+
+  ],
+  "assumption_prechecks":[
+    "missing-by-role",
+    "binary-treatment-validity",
+    "baseline-covariates-precede-treatment",
+    "subgroup-support-by-treatment"
+  ],
+  "notes":"Estimate the treatment effect within the female-cook subgroup using baseline confounders in the S-learner. No scaling, imputation, or post-treatment variables are introduced."
+}

@@ -1,0 +1,495 @@
+{
+ "world_id": "m_SPILLOVER_07_full",
+ "set": "multi",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "cluster",
+ "domain": "gotv_cluster",
+ "replicate": 7,
+ "seed": 1251884777,
+ "mode": "full",
+ "tier": "standard",
+ "n_rows": 300,
+ "story": {
+  "id": "gotv_cluster",
+  "topic": "politics",
+  "source": {
+   "name": "Replication data for: Attributing Effects to A Cluster Randomized Get-Out-The-Vote Campaign: The Compendium",
+   "doi": "doi:10.7910/DVN/Q6CID7",
+   "url": "https://doi.org/10.7910/DVN/Q6CID7",
+   "publisher": "Jake Bowers Dataverse",
+   "authors": [
+    "Jake Bowers",
+    "Ben B. Hansen",
+    "Mark Fredrickson"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S6",
+  "S11"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "SPILLOVER",
+ "estimand_name": "Spillover Effect (Indirect Effect under Interference)",
+ "targets": [
+  "S6",
+  "S11"
+ ],
+ "question": "For a voter that does not itself get the treatment (being contacted by the campaign), what is the average change in turnout score if the share of the other members of its precinct receiving it rises from 0.2 to 0.7?",
+ "truth": 10.349999999999998,
+ "truth_raw": 0.6899999999999998,
+ "y_scale": 15.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 12518847770,
+   "passed": true,
+   "target": {
+    "S6": {
+     "estimate": 0.6178368932694626,
+     "se": 0.1307479922268055,
+     "z": 0.5519251615379119
+    },
+    "S11": {
+     "estimate": 0.6844674324513924,
+     "se": 0.062054967528909905,
+     "z": 0.08915591722822087
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "design": "twostage"
+ },
+ "knobs": {
+  "mode": "twostage",
+  "sp": 1.38,
+  "sp_t": 0.46,
+  "tau": 1.06,
+  "v_y": 0.85,
+  "v_t": 1.16,
+  "lo": 0.2,
+  "hi": 0.7
+ },
+ "equations": [
+  "300 clusters of 20 units",
+  "V ~ N(0,1) per cluster   c ~ N(0, 0.5\u00b2) per cluster [hidden]   X1 ~ N(0,1)",
+  "SAT ~ Uniform{0.2, 0.7} per cluster;  T ~ Bernoulli(SAT)",
+  "EXPO = share of the other 19 members with T = 1",
+  "Y = X1 + 0.85\u00b7V + c + 1.06\u00b7T + (1.38 if T = 0 else 0.46)\u00b7EXPO + N(0,1)",
+  "estimand: E[Y(T = 0, EXPO = 0.7)] \u2212 E[Y(T = 0, EXPO = 0.2)] = 1.38\u00b7(0.7 \u2212 0.2)"
+ ],
+ "columns": {
+  "cluster": "precinct_id",
+  "V": "precinct_idx",
+  "SAT": "coverage",
+  "X1": "age",
+  "T": "contacted",
+  "EXPO": "share_contacted_others",
+  "Y": "turnout_score"
+ },
+ "hidden": {},
+ "diagnostics": {
+  "cluster coverage: min / median / max": [
+   0.0,
+   0.5,
+   0.95
+  ],
+  "corr(cluster coverage, V)": -0.027,
+  "slope of Y on EXPO among untreated units": 1.335
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "violations": [
+    {
+     "id": "S1.7",
+     "assumption": "No interference between units",
+     "status": "Untestable",
+     "mechanism": "An untreated voter's `turnout_score` rises with the share of the other members of its precinct who are treated, so one voter's treatment changes other voters' outcomes.",
+     "scm_term": "Y += 1.38\u00b7EXPO for untreated units, 0.46\u00b7EXPO for treated units",
+     "knobs": {
+      "sp": 1.38,
+      "sp_t": 0.46
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 12.03331266415535,
+    "se": 1.175014646778381,
+    "error": 1.6833126641553524,
+    "z": 1.4325886649758854,
+    "miss_ratio": 0.4775295549919618,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "Identifies a different estimand (DOSE_RESPONSE), not the one asked for."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Identifies a different estimand (DTR), not the one asked for."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "target",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "numeric": {
+    "estimate": 9.267553399041939,
+    "se": 1.9612198834020824,
+    "error": -1.0824466009580591,
+    "z": 0.5519251615379119,
+    "miss_ratio": 0.18397505384597063
+   }
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "violations": [
+    {
+     "id": "S7.6",
+     "assumption": "No interference between units",
+     "status": "Untestable",
+     "mechanism": "An untreated voter's `turnout_score` rises with the share of the other members of its precinct who are treated, so one voter's treatment changes other voters' outcomes.",
+     "scm_term": "Y += 1.38\u00b7EXPO for untreated units, 0.46\u00b7EXPO for treated units",
+     "knobs": {
+      "sp": 1.38,
+      "sp_t": 0.46
+     },
+     "shows_in": "description"
+    }
+   ]
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "target",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "numeric": {
+    "estimate": 10.267011486770887,
+    "se": 0.9308245129336485,
+    "error": -0.08298851322911138,
+    "z": 0.08915591722822087,
+    "miss_ratio": 0.029718639076073625
+   }
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE, ATT, CATE), not the one asked for."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATE, ATT), not the one asked for."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATE, ATT), not the one asked for."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE, ATT, CATE), not the one asked for."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "Identifies a different estimand (LATE), not the one asked for."
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for."
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for."
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for."
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "Identifies a different estimand (DOSE_RESPONSE), not the one asked for."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "Identifies a different estimand (QTE), not the one asked for."
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "Identifies a different estimand (CATE), not the one asked for."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Identifies a different estimand (LATE), not the one asked for."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "Identifies a different estimand (CATE), not the one asked for."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATE, ATT), not the one asked for."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Identifies a different estimand (LATE), not the one asked for."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "Identifies a different estimand (DOSE_RESPONSE), not the one asked for."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Identifies a different estimand (DTR), not the one asked for."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "Identifies a different estimand (DTR), not the one asked for."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "Identifies a different estimand (CDE), not the one asked for."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "Identifies a different estimand (CDE), not the one asked for."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "Identifies a different estimand (NDE, NIE), not the one asked for."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "Identifies a different estimand (CDE, NDE, NIE), not the one asked for."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "Identifies a different estimand (NDE, NIE), not the one asked for."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "Identifies a different estimand (PN), not the one asked for."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S6": 0.5519251615379119,
+   "S11": 0.08915591722822087
+  },
+  "min_decoy_miss_ratio": 0.4775295549919618,
+  "decoys_run": 1,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [
+   "S1"
+  ],
+  "decoys_clearly_wrong": [],
+  "n_violated": 2,
+  "n_absent": 34,
+  "also_holds": []
+ },
+ "seconds": 9.3
+}

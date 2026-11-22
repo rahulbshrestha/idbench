@@ -1,0 +1,512 @@
+{
+ "world_id": "m_DOSE_RESPONSE_00_full",
+ "set": "multi",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "dose",
+ "domain": "charity_match",
+ "replicate": 0,
+ "seed": 2723821194,
+ "mode": "full",
+ "tier": "standard",
+ "n_rows": 8000,
+ "story": {
+  "id": "charity_match",
+  "topic": "behavior",
+  "source": {
+   "name": "Does Price Matter in Charitable Giving? Evidence from a Large-Scale Natural Field Experiment",
+   "doi": "doi:10.7910/DVN/27853",
+   "url": "https://doi.org/10.7910/DVN/27853",
+   "publisher": "Innovations for Poverty Action Dataverse",
+   "authors": [
+    "Karlan, Dean",
+    "List, John A."
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S2",
+  "S7"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "DOSE_RESPONSE",
+ "estimand_name": "Dose-Response Curve",
+ "targets": [
+  "S2",
+  "S7"
+ ],
+ "question": "Comparing two points on the dose-response curve of the match ratio offered: what is the average amount given if the match ratio offered were set to 3.0 for every donor, minus the average if it were set to 1.0?",
+ "truth": 1.5299999999999994,
+ "truth_raw": 1.0199999999999996,
+ "y_scale": 1.5,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 27238211940,
+   "passed": true,
+   "target": {
+    "S2": {
+     "estimate": 0.9393454448288738,
+     "se": 0.059403031149015476,
+     "z": 1.3577515088211536
+    },
+    "S7": {
+     "estimate": 0.9930433172290767,
+     "se": 0.023622022894256325,
+     "z": 1.1411674136289736
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "none",
+  "did": "ant"
+ },
+ "knobs": {
+  "d_mode": "random",
+  "d_x": 0.57,
+  "d_u": 0.0,
+  "d_z": 1.56,
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "b1": 1.19,
+  "b2": -0.17,
+  "bu": 0.99,
+  "tau_u": 0.0,
+  "utrend": 0.0,
+  "ant": 0.36,
+  "rho": 0.6,
+  "g_u": 0.0,
+  "d_lo": 1.0,
+  "d_hi": 3.0
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "Z = Uniform(\u22121, 1) + 0\u00b7U",
+  "D ~ Uniform{0, 1, 2, 3, 4}  (assigned at random)",
+  "Y = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 0.99\u00b7U + 1.19\u00b7D + -0.17\u00b7D\u00b2 + 0\u00b7U\u00b7D + 0\u00b7Z + \u03b5y",
+  "Ypre = X1 + 0.6\u00b7X2 + (0.99 \u2212 0)\u00b7U + 0.36\u00b7D + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "estimand: E[Y(D = 3)] \u2212 E[Y(D = 1)]"
+ ],
+ "columns": {
+  "X1": "years_donor",
+  "X2": "red_state",
+  "X3": "prior_gift",
+  "Z": "mail_wave",
+  "D": "match",
+  "Ypre": "gift_prev",
+  "Y": "gift"
+ },
+ "hidden": {
+  "U": "donor's generosity"
+ },
+ "diagnostics": {
+  "first_stage_F (Z on D)": 1.2,
+  "share of units with zero dose": 0.202,
+  "distinct dose values": 5
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "absent",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs a binary treatment assigned at random."
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "target",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "numeric": {
+    "estimate": 1.4090181672433109,
+    "se": 0.08910454672352322,
+    "error": -0.12098183275668861,
+    "z": 1.3577515088211536,
+    "miss_ratio": 0.4525838362737178
+   }
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs treatment randomized at two stages."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs clusters with randomly assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "target",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "numeric": {
+    "estimate": 1.489564975843615,
+    "se": 0.035433034341384485,
+    "error": -0.040435024156384336,
+    "z": 1.1411674136289736,
+    "miss_ratio": 0.38038913787632456
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs a recorded exposure to other donors' treatment."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs a separate target population."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs an experimental sample with a short-term surrogate and a second sample with the long-term outcome."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs a mediator that carries the effect."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs two proxies of the hidden confounder."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs an instrument for a binary treatment."
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs an instrument for a binary treatment."
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs a continuous instrument for a binary treatment."
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs an encouragement with one-sided take-up."
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "violated",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "violations": [
+    {
+     "id": "S23.1",
+     "assumption": "Instrument affects treatment",
+     "status": "Testable",
+     "mechanism": "`mail_wave` does not change `match`: the dose was assigned at random.",
+     "scm_term": "no Z term in the dose equation",
+     "knobs": {
+      "d_z": 1.56,
+      "d_mode": "random"
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 3.5749575790296966,
+    "se": 4.337357364000969,
+    "error": 2.044957579029697,
+    "z": 0.47147546476164437,
+    "miss_ratio": 0.15715848825388146,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs an instrument for a binary treatment."
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs a score with a cutoff that shifts treatment."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs treated and untreated groups observed before and after one treatment date."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs donors adopting treatment at different dates, with never-treated donors."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs an untreated subgroup inside the treated group."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs groups whose treatment uptake changes over time."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "violated",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "violations": [
+    {
+     "id": "S38.5",
+     "assumption": "No anticipation",
+     "status": "Untestable",
+     "mechanism": "`gift_prev` was measured after doses were known, and donors had already responded.",
+     "scm_term": "Ypre += 0.36\u00b7D",
+     "knobs": {
+      "ant": 0.36
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 0.4587639213226554,
+    "se": 0.021548358983963803,
+    "error": -1.071236078677344,
+    "z": 49.71311641292747,
+    "miss_ratio": 14.003085995782278,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs treated and untreated groups observed before and after one treatment date."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs one treated donor, a donor pool and a long pre-treatment series."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs a long panel with untreated donors."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs a treated donor, a donor pool and a long pre-treatment series."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs a long pre-treatment time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs a treatment given at several times."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs an assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs a treatment and a mediator both assigned at random."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs separate instruments for treatment and mediator."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs a mediator and an earlier outcome measurement."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "The treatment is a dose with many levels, recorded once per donor. The strategy needs a binary outcome in experimental and observational samples."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S2": 1.3577515088211536,
+   "S7": 1.1411674136289736
+  },
+  "min_decoy_miss_ratio": 0.15715848825388146,
+  "decoys_run": 2,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [
+   "S23"
+  ],
+  "decoys_clearly_wrong": [
+   "S38"
+  ],
+  "n_violated": 2,
+  "n_absent": 34,
+  "also_holds": []
+ },
+ "seconds": 1.3
+}

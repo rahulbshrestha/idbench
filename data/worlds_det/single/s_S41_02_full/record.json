@@ -1,0 +1,544 @@
+{
+ "world_id": "s_S41_02_full",
+ "set": "single",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "panel",
+ "domain": "reunification",
+ "replicate": 2,
+ "seed": 1950164321,
+ "mode": "full",
+ "tier": "standard",
+ "n_rows": 0,
+ "story": {
+  "id": "reunification",
+  "topic": "politics",
+  "source": {
+   "name": "Replication data for: Comparative Politics and the Synthetic Control Method",
+   "doi": "doi:10.7910/DVN/24714",
+   "url": "https://doi.org/10.7910/DVN/24714",
+   "publisher": "American Journal of Political Science (AJPS) Dataverse",
+   "authors": [
+    "Hainmueller, Jens"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S41",
+  "S42",
+  "S43"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "ATT",
+ "estimand_name": "Average Treatment Effect on the Treated (ATT)",
+ "targets": [
+  "S41"
+ ],
+ "question": "What is the average effect of reunification on GDP per capita over the country-years in which it was in place?",
+ "truth": 3.1187249999999995,
+ "truth_raw": 2.07915,
+ "y_scale": 1.5,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 19501643210,
+   "passed": true,
+   "target": {
+    "S41": {
+     "estimate": 2.115645482503708,
+     "se": 0.25601821582918677,
+     "z": 0.1425503352779301
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "design": "sc"
+ },
+ "knobs": {
+  "mode": "sc",
+  "tau": 1.67,
+  "growth": 0.07,
+  "shock": 1.0,
+  "f_slope": 0.17,
+  "noise": 0.15,
+  "lam_gap": 0.5,
+  "a_gap": 2.87,
+  "drift": 0.0
+ },
+ "equations": [
+  "1 treated unit and 40 donors, periods 1\u201326; treatment starts in period 21",
+  "donors: a_i ~ N(0,1), lam_i ~ Uniform(0.5, 1.5) [hidden]",
+  "treated unit: a_1 = 65th percentile of donors' a;  lam_1 = 80th percentile of donors' lam",
+  "F_t = 0.17\u00b7t + random walk (sd 0.15);  delta_t = random walk (sd 0.2) + 1\u00b71{t > 20}",
+  "Y_it(0) = a_i + delta_t + lam_i\u00b7F_t + N(0, 0.15\u00b2)",
+  "effect_1t = 1.67 \u00b7 (1 + 0.07\u00b7(t \u2212 20))",
+  "Y_it = Y_it(0) + D_it\u00b7effect_it"
+ ],
+ "columns": {
+  "unit": "country",
+  "period": "year",
+  "D": "reunified",
+  "Y": "gdp_pc"
+ },
+ "hidden": {},
+ "diagnostics": {
+  "units": 41,
+  "periods": 26,
+  "treated units": 1,
+  "synthetic control pre-period RMSE": 0.128,
+  "treated pre-period mean vs donor range": [
+   4.51,
+   -0.15,
+   6.3
+  ],
+  "treated pre-period growth vs donor range": [
+   5.13,
+   2.95,
+   5.73
+  ]
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "violations": [
+    {
+     "id": "S1.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "Treatment was not assigned at random; the treated countrys were chosen.",
+     "scm_term": "treatment follows unit characteristics",
+     "knobs": {
+      "mode": "sc"
+     },
+     "shows_in": "description"
+    }
+   ]
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs a multi-level dose assigned at random."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs treatment randomized at two stages."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs clusters with randomly assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "violations": [
+    {
+     "id": "S7.2",
+     "assumption": "No unmeasured confounding given X",
+     "status": "Untestable",
+     "mechanism": "What sets the treated countrys apart (their unrecorded level and their unrecorded sensitivity to common conditions) is not a recorded covariate.",
+     "scm_term": "Y(0) = a_i + delta_t + lam_i\u00b7F_t + e ;  a_i, lam_i unrecorded",
+     "knobs": {
+      "mode": "sc"
+     },
+     "shows_in": "description"
+    }
+   ]
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs a recorded exposure to other countries' treatment."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs a separate target population."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs an experimental sample with a short-term surrogate and a second sample with the long-term outcome."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs a mediator that carries the effect."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs two proxies of the hidden confounder."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs an instrument for a binary treatment."
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs an instrument for a binary treatment."
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs a continuous instrument for a binary treatment."
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs an encouragement with one-sided take-up."
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs a continuous instrument for a continuous dose."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs an instrument for a binary treatment."
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs a score with a cutoff that shifts treatment."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "violated",
+   "links": {
+    "ATT": "main"
+   },
+   "violations": [
+    {
+     "id": "S34.2",
+     "assumption": "Parallel trends without treatment",
+     "status": "Untestable",
+     "mechanism": "The treated country responds more strongly than the average donor to a common factor that trends over time, so it would have pulled away from the donor average without treatment.",
+     "scm_term": "lam_treated \u2260 mean(lam_donors) ;  F_t trends",
+     "knobs": {},
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 4.022305086332166,
+    "se": 0.8606463936975635,
+    "error": 0.9035800863321664,
+    "z": 1.0498854035164762,
+    "miss_ratio": 0.3499618011721587,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs countries adopting treatment at different dates, with never-treated countries."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs an untreated subgroup inside the treated group."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs groups whose treatment uptake changes over time."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs a continuous dose with untreated countries observed before and after."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs treated and untreated groups observed before and after one treatment date."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "target",
+   "links": {
+    "ATT": "main"
+   },
+   "numeric": {
+    "estimate": 3.173468223755562,
+    "se": 0.3840273237437801,
+    "error": 0.054743223755562065,
+    "z": 0.1425503352779301,
+    "miss_ratio": 0.0475167784259767
+   }
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "also_holds",
+   "links": {
+    "ATT": "main"
+   },
+   "why": "Untreated outcomes follow a low-rank factor model here, which is all the factor-model strategy needs.",
+   "numeric": {
+    "estimate": 3.3684039199244635,
+    "se": 0.2534456883158285,
+    "error": 0.249678919924464,
+    "z": 0.9851377688987529,
+    "miss_ratio": 0.3283792562995843
+   }
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "also_holds",
+   "links": {
+    "ATT": "main"
+   },
+   "why": "Donor weights that reproduce the treated unit also give parallel weighted trends.",
+   "numeric": {
+    "estimate": 3.225671110132399,
+    "se": 0.1652016913796472,
+    "error": 0.10694611013239919,
+    "z": 0.6473669200312736,
+    "miss_ratio": 0.21578897334375782
+   }
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "violated",
+   "links": {
+    "ATT": "added"
+   },
+   "violations": [
+    {
+     "id": "S44.3",
+     "assumption": "No concurrent event at the interruption",
+     "status": "Untestable",
+     "mechanism": "Something else changed for every country at the date treatment began.",
+     "scm_term": "delta_t += 1.0 from the first treated period on, for all units",
+     "knobs": {
+      "shock": 1.0
+     },
+     "shows_in": "description"
+    },
+    {
+     "id": "S44.2",
+     "assumption": "Trend would have continued without treatment",
+     "status": "Untestable",
+     "mechanism": "Common conditions move irregularly from period to period, so a country's own past trend does not predict its path.",
+     "scm_term": "delta_t and F_t are random walks",
+     "knobs": {},
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 3.0704839423899397,
+    "se": 0.24193968307113156,
+    "error": -0.04824105761005981,
+    "z": 0.19939291065317583,
+    "miss_ratio": 0.0664643035510586,
+    "flag_close": true,
+    "flag_imprecise": false
+   }
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs a treatment given at several times."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs an assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs a treatment and a mediator both assigned at random."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs separate instruments for treatment and mediator."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs a mediator and an earlier outcome measurement."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "One aggregate country is treated and the rest never are; each country is one time series. The strategy needs a binary outcome in experimental and observational samples."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S41": 0.1425503352779301
+  },
+  "min_decoy_miss_ratio": 0.0664643035510586,
+  "decoys_run": 2,
+  "decoys_close_to_truth": [
+   "S44"
+  ],
+  "decoys_imprecise": [
+   "S34"
+  ],
+  "decoys_clearly_wrong": [],
+  "n_violated": 4,
+  "n_absent": 31,
+  "also_holds": [
+   "S42",
+   "S43"
+  ]
+ },
+ "seconds": 0.1
+}

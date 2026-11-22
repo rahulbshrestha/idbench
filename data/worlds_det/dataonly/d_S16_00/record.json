@@ -1,0 +1,809 @@
+{
+ "world_id": "d_S16_00",
+ "set": "dataonly",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "xs",
+ "domain": "clinical_medicine",
+ "replicate": 0,
+ "seed": 3473208196,
+ "estimand": "LATE",
+ "estimand_name": "Local Average Treatment Effect (LATE)",
+ "targets": [
+  "S16"
+ ],
+ "question": "What is the average effect of `rehab` on `fitness_12m` among the patients who take `rehab` if invited by `invited` and not otherwise?",
+ "truth": 4.2224,
+ "truth_raw": 0.5278,
+ "y_scale": 8.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 34732081960,
+   "passed": true,
+   "target": {
+    "S16": {
+     "estimate": 0.9224624964974301,
+     "se": 0.2709405526415557,
+     "z": 1.4566387078258967
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "protected",
+  "rd": "manip",
+  "did": "trend"
+ },
+ "knobs": {
+  "t_mode": "index",
+  "t0": -0.23,
+  "t_x": 0.81,
+  "t_u": 0.0,
+  "t_z": 1.16,
+  "t_e": 1.13,
+  "p": 0.5,
+  "z_kind": "binary",
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "defier": 0.0,
+  "manip": 0.76,
+  "y_e": 0.0,
+  "y_r": 0.47,
+  "tau_r": 0.0,
+  "flat_w": 0.0,
+  "trend_r": 0.0,
+  "bu": 0.98,
+  "utrend": 0.0,
+  "ant": 0.0,
+  "rho": 0.6,
+  "tau": 0.0,
+  "tau_x2": 0.0,
+  "tau_u": 0.0,
+  "tau_rank": 0.0,
+  "b_tm": 0.0,
+  "m_mode": "natural",
+  "m_t": 0.91,
+  "b_m": 0.58,
+  "m_u": 0.0,
+  "m_w": 0.0,
+  "y_w": 0.66,
+  "y_w_pre": 0.0,
+  "l_t": 0.0,
+  "l_m": 0.49,
+  "l_y": 0.56,
+  "m_z2": 0.0,
+  "y_z2": 0.0,
+  "p_a": 0.8,
+  "y_p1": 0.0,
+  "trend_a": 0.0,
+  "trend_b": 0.0,
+  "trend_ab": 0.0,
+  "g_up": 0.0,
+  "g_level": 0.0,
+  "g_trend": 0.0,
+  "sample": null,
+  "s_x": 0.0,
+  "y_binary": false,
+  "y_cut": 1.2,
+  "q": 0.75,
+  "m_ref": 1.0,
+  "cate_pop": "x2",
+  "late_pop": "z"
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)   [hidden] W ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "P1 = 0.8\u00b7U + N(0, 0.6\u00b2)   P2 = 0.8\u00b7U + N(0, 0.6\u00b2)",
+  "R ~ N(0,1);  if \u22120.4 < R < 0 and U > 0: R \u2192 \u2212R/2 with probability 0.76   E = 1{R \u2265 0}",
+  "Z ~ Bernoulli(\u03c3(0\u00b7U))   Zc = Z \u2212 0.5   s = 1",
+  "Z2 ~ Bernoulli(0.5)",
+  "T = 1{-0.23 + 0.81(0.6\u00b7X1 + X2 \u2212 0.45) + 0\u00b7U + 1.16\u00b7s\u00b7Zc + 1.13(E \u2212 0.5) + logistic > 0}",
+  "L = 0\u00b7T + 0.5\u00b7X1 + N(0,1)",
+  "M = 0.91\u00b7T + 0.4\u00b7X1 + 0\u00b7U + 0\u00b7W + 0.49\u00b7L + 0\u00b7Z2 + N(0,1)",
+  "Rf = R",
+  "Y0part = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 0.98\u00b7U + 0.66\u00b7W + 0.47\u00b7Rf + 0\u00b7Zc + 0\u00b7E + 0\u00b7P1 + 0\u00b7Z2 + 0.56\u00b7L + 0.58\u00b7M + \u03b5y",
+  "effect_i = 0 + 0\u00b7X2 + 0\u00b7U + 0\u00b7Rf + 0\u00b7(Y0part at T=0 \u2212 0.27)",
+  "Ycont = Y0part + T\u00b7(effect_i + 0\u00b7M)",
+  "Y = Ycont",
+  "Ypre = X1 + 0.6\u00b7X2 + (0.98 \u2212 0)\u00b7U + 0\u00b7W + (0.47 \u2212 0)\u00b7Rf + 0\u00b7T + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre"
+ ],
+ "columns": {
+  "X1": "age",
+  "X2": "female",
+  "X3": "creatinine",
+  "P1": "frailty_nurse",
+  "P2": "frailty_physio",
+  "R": "risk_score",
+  "Z": "invited",
+  "Z2": "reminder",
+  "T": "rehab",
+  "L": "bp_change",
+  "M": "exercise_hours",
+  "Ypre": "fitness_base",
+  "Y": "fitness_12m"
+ },
+ "hidden": {
+  "U": "patient's underlying physical resilience",
+  "W": "patient's motivation to exercise"
+ },
+ "diagnostics": {
+  "first_stage_F (Z on T)": 452.1,
+  "P(T=1 | Z off)": 0.336,
+  "P(T=1 | Z on)": 0.601,
+  "jump in P(T) at the cutoff (|R| < 0.25)": 0.225,
+  "density ratio at the cutoff: n(0 <= R < 0.2) / n(-0.2 <= R < 0)": 2.78,
+  "effect of T on M (difference in means)": 1.128,
+  "corr(P1, T)": 0.028,
+  "first_stage_F (Z2 on M)": 0.1
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "violations": [
+    {
+     "id": "S1.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "Treatment was not randomized: `rehab` was chosen by the people involved; it depends on `age`, `female`, the invitation `invited` and whether `risk_score` is at or above the cutoff 40.0.",
+     "scm_term": "T = 1{t0 + t_x(0.6\u00b7X1 + X2) + t_u\u00b7U + t_z\u00b7Z + t_e\u00b7E + logistic > 0}",
+     "knobs": {
+      "t_mode": "index",
+      "t_u": 0.0
+     },
+     "shows_in": "design (stated as a fact of how treatment was assigned)"
+    }
+   ],
+   "numeric": {
+    "estimate": 11.399265543090745,
+    "se": 0.5344440141376864,
+    "error": 7.176865543090745,
+    "z": 13.428657358377302,
+    "miss_ratio": 4.476219119459101,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "The treatment is binary; there is no multi-level dose."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no second treatment stage."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units are sampled independently; there are no clusters with assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "also_holds",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "why": "No violation is visible in the data, and none was hidden in the SCM.",
+   "numeric": {
+    "estimate": 3.5060381127345255,
+    "se": 0.3621170666458501,
+    "error": -0.7163618872654749,
+    "z": 1.9782604943226154,
+    "miss_ratio": 0.6594201647742053
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units are sampled independently; no network or cluster exposure is recorded."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "All patients come from one population; there is no separate target population to carry an effect to."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`fitness_12m` is recorded for the same patients as `rehab`; there is no experimental sample with only short-term outcomes."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "also_holds",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "why": "No violation is visible in the data, and none was hidden in the SCM.",
+   "numeric": {
+    "estimate": 4.109116396545553,
+    "se": 0.19514041919264408,
+    "error": -0.11328360345444732,
+    "z": 0.5805235221033983,
+    "miss_ratio": 0.19350784070113275
+   }
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "violated",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "violations": [
+    {
+     "id": "S15.1",
+     "assumption": "Proxies are related to treatment and outcome",
+     "status": "Testable",
+     "mechanism": "Given the recorded covariates, `frailty_nurse` is unrelated to `rehab`: the hidden factor it measures plays no part in who is treated.",
+     "scm_term": "no U term in the treatment equation",
+     "knobs": {
+      "t_u": 0.0,
+      "t_mode": "index"
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 3.416473276925113,
+    "se": 0.3984819534479484,
+    "error": -0.8059267230748874,
+    "z": 2.0224924017297097,
+    "miss_ratio": 0.6741641339099032,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "target",
+   "links": {
+    "LATE": "main"
+   },
+   "numeric": {
+    "estimate": 7.3796999719794405,
+    "se": 2.1675244211324456,
+    "error": 3.15729997197944,
+    "z": 1.4566387078258967,
+    "miss_ratio": 0.48554623594196555
+   }
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "also_holds",
+   "links": {
+    "ATE": "added"
+   },
+   "why": "No violation is visible in the data, and none was hidden in the SCM.",
+   "numeric": {
+    "estimate": 7.3796999719794405,
+    "se": 2.1675244211324456,
+    "error": 3.15729997197944,
+    "z": 1.4566387078258967,
+    "miss_ratio": 0.48554623594196555
+   }
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "violated",
+   "links": {
+    "ATE": "added"
+   },
+   "violations": [
+    {
+     "id": "S19.2",
+     "assumption": "Treatment probability reaches 0 and 1 across instrument values",
+     "status": "Testable",
+     "mechanism": "At every value of `invited` some patients take `rehab` and some do not; the treatment probability never reaches 0 or 1.",
+     "scm_term": "0 < P(T=1 | Z=z) < 1 for all z",
+     "knobs": {
+      "z_kind": "binary",
+      "t_z": 1.16
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 7.3796999719794405,
+    "se": 2.1675244211324456,
+    "error": 3.15729997197944,
+    "z": 1.4566387078258967,
+    "miss_ratio": 0.48554623594196555,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "violated",
+   "links": {
+    "ATT": "added"
+   },
+   "violations": [
+    {
+     "id": "S20.2",
+     "assumption": "No treated units when the instrument is off",
+     "status": "Testable",
+     "mechanism": "Units without `invited` can still get `rehab` (always-takers exist).",
+     "scm_term": "P(T=1 | Z=0) > 0",
+     "knobs": {
+      "t_mode": "index"
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 7.3796999719794405,
+    "se": 2.1675244211324456,
+    "error": 3.15729997197944,
+    "z": 1.4566387078258967,
+    "miss_ratio": 0.48554623594196555,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose and no continuous instrument for it."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "also_holds",
+   "links": {
+    "QTE": "added"
+   },
+   "why": "No violation is visible in the data, and none was hidden in the SCM.",
+   "numeric": {
+    "estimate": 5.871977794362209,
+    "se": 2.7961378745969427,
+    "error": 1.6495777943622087,
+    "z": 0.5899486607397684,
+    "miss_ratio": 0.19664955357992278
+   }
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "violated",
+   "links": {
+    "CATE": "added"
+   },
+   "violations": [
+    {
+     "id": "S29.1",
+     "assumption": "Treatment jumps from 0 to 1 at the cutoff",
+     "status": "Testable",
+     "mechanism": "Crossing the cutoff of `risk_score` does not move treatment from 0 to 1: it only raises the chance of `rehab`.",
+     "scm_term": "t_e = 1.13",
+     "knobs": {
+      "t_mode": "index",
+      "t_e": 1.13
+     },
+     "shows_in": "data"
+    },
+    {
+     "id": "S29.3",
+     "assumption": "No precise manipulation of the score",
+     "status": "Untestable",
+     "mechanism": "Units just below the cutoff with high unrecorded patient's underlying physical resilience got their `risk_score` pushed just above it.",
+     "scm_term": "if \u22120.4 < R < 0 and U > 0: R \u2192 \u2212R/2 with probability 0.76",
+     "knobs": {
+      "manip": 0.76
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 5.651485117004346,
+    "se": 1.5060220112980405,
+    "error": 1.4290851170043455,
+    "z": 0.9489138314602832,
+    "miss_ratio": 0.31630461048676106,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "violated",
+   "links": {
+    "LATE": "added"
+   },
+   "violations": [
+    {
+     "id": "S30.3",
+     "assumption": "No precise manipulation of the score",
+     "status": "Untestable",
+     "mechanism": "Units just below the cutoff with high unrecorded patient's underlying physical resilience got their `risk_score` pushed just above it.",
+     "scm_term": "if \u22120.4 < R < 0 and U > 0: R \u2192 \u2212R/2 with probability 0.76",
+     "knobs": {
+      "manip": 0.76
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 26.881567260977622,
+    "se": 9.521601710550037,
+    "error": 22.659167260977622,
+    "z": 2.379764240282286,
+    "miss_ratio": 0.7932547467607619,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "violated",
+   "links": {
+    "CATE": "added"
+   },
+   "violations": [
+    {
+     "id": "S31.4",
+     "assumption": "No precise manipulation of the score",
+     "status": "Untestable",
+     "mechanism": "Units just below the cutoff with high unrecorded patient's underlying physical resilience got their `risk_score` pushed just above it.",
+     "scm_term": "if \u22120.4 < R < 0 and U > 0: R \u2192 \u2212R/2 with probability 0.76",
+     "knobs": {
+      "manip": 0.76
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 21.123983924250545,
+    "se": 7.537746963113452,
+    "error": 16.901583924250545,
+    "z": 2.2422593922241956,
+    "miss_ratio": 0.7474197974080652,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "violated",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "violations": [
+    {
+     "id": "S32.3",
+     "assumption": "No precise manipulation of the score",
+     "status": "Untestable",
+     "mechanism": "Units just below the cutoff with high unrecorded patient's underlying physical resilience got their `risk_score` pushed just above it.",
+     "scm_term": "if \u22120.4 < R < 0 and U > 0: R \u2192 \u2212R/2 with probability 0.76",
+     "knobs": {
+      "manip": 0.76
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 5.651485117004346,
+    "se": 1.5060220112980405,
+    "error": 1.4290851170043455,
+    "z": 0.9489138314602832,
+    "miss_ratio": 0.31630461048676106,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "also_holds",
+   "links": {
+    "ATT": "main"
+   },
+   "why": "No violation is visible in the data, and none was hidden in the SCM.",
+   "numeric": {
+    "estimate": 3.925993145576355,
+    "se": 0.32248013844606865,
+    "error": -0.29640685442364534,
+    "z": 0.9191476282909629,
+    "miss_ratio": 0.3063825427636543
+   }
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "There are two outcome measurements per patient and one adoption date; adoption is not staggered."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment does not follow a group-by-subgroup rule; there is no untreated subgroup inside the treated group to difference against."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment status is recorded once; there is no change in uptake over time between groups."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose to compare across groups over time."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "also_holds",
+   "links": {
+    "ATE": "added"
+   },
+   "why": "No violation is visible in the data, and none was hidden in the SCM.",
+   "numeric": {
+    "estimate": 3.925993145576355,
+    "se": 0.32248013844606865,
+    "error": -0.29640685442364534,
+    "z": 0.9191476282909629,
+    "miss_ratio": 0.3063825427636543
+   }
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are patient-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are patient-level with one earlier outcome; a latent factor model cannot be estimated."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are patient-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "There is one earlier outcome measurement, not a time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no time-varying treatment."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "There is no assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "violated",
+   "links": {
+    "CDE": "main"
+   },
+   "violations": [
+    {
+     "id": "S49.2",
+     "assumption": "Treatment and mediator were randomly assigned",
+     "status": "By design",
+     "mechanism": "`exercise_hours` was not assigned at random; it follows from `rehab`, `age`, `bp_change` and unrecorded factors. Treatment was not randomized: `rehab` was chosen by the people involved; it depends on `age`, `female`, the invitation `invited` and whether `risk_score` is at or above the cutoff 40.0.",
+     "scm_term": "M = m_t\u00b7T + 0.4\u00b7X1 + m_w\u00b7W + l_m\u00b7L + noise",
+     "knobs": {
+      "m_mode": "natural",
+      "t_mode": "index"
+     },
+     "shows_in": "design (stated as a fact of how treatment was assigned)"
+    }
+   ],
+   "numeric": {
+    "estimate": 0.17780645916509133,
+    "se": 0.438937021104857,
+    "error": -4.044593540834909,
+    "z": 9.214519045703147,
+    "miss_ratio": 3.071506348567716,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "also_holds",
+   "links": {
+    "CDE": "main"
+   },
+   "why": "No violation is visible in the data, and none was hidden in the SCM.",
+   "numeric": {
+    "estimate": -0.6132360708128154,
+    "se": 0.3265526450985005,
+    "error": -4.835636070812816,
+    "z": 14.808136278774306,
+    "miss_ratio": 4.936045426258103
+   }
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "also_holds",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "why": "No violation is visible in the data, and none was hidden in the SCM.",
+   "numeric": {
+    "estimate": -0.8376918671238488,
+    "se": 0.3611480826384899,
+    "error": -5.060091867123849,
+    "z": 14.011127596623608,
+    "miss_ratio": 4.670375865541202
+   }
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "violated",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "violations": [
+    {
+     "id": "S55.2",
+     "assumption": "A second instrument affects the mediator",
+     "status": "Testable",
+     "mechanism": "`reminder` does not move `exercise_hours`.",
+     "scm_term": "no Z2 term in the mediator equation",
+     "knobs": {
+      "m_z2": 0.0
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 171.92308619526952,
+    "se": 166.5052584243773,
+    "error": 167.70068619526953,
+    "z": 1.0071795196272144,
+    "miss_ratio": 0.3357265065424048,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "violated",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "violations": [
+    {
+     "id": "S56.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "Treatment was not randomized: `rehab` was chosen by the people involved; it depends on `age`, `female`, the invitation `invited` and whether `risk_score` is at or above the cutoff 40.0.",
+     "scm_term": "",
+     "knobs": {
+      "t_mode": "index"
+     },
+     "shows_in": "design (stated as a fact of how treatment was assigned)"
+    }
+   ],
+   "numeric": {
+    "estimate": -0.190105945047361,
+    "se": 0.2779366058013243,
+    "error": -4.412505945047362,
+    "z": 15.875943840954603,
+    "miss_ratio": 5.2919812803182005,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "There is one sample and a continuous outcome; the probability of necessity needs a binary outcome with experimental and observational data."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S16": 1.4566387078258967
+  },
+  "min_decoy_miss_ratio": 0.31630461048676106,
+  "decoys_run": 11,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [
+   "S15",
+   "S19",
+   "S20",
+   "S29",
+   "S30",
+   "S31",
+   "S32",
+   "S55"
+  ],
+  "decoys_clearly_wrong": [
+   "S1",
+   "S49",
+   "S56"
+  ],
+  "n_violated": 11,
+  "n_absent": 18,
+  "also_holds": [
+   "S7",
+   "S14",
+   "S18",
+   "S24",
+   "S34",
+   "S39",
+   "S50",
+   "S51"
+  ]
+ },
+ "seconds": 16.0
+}

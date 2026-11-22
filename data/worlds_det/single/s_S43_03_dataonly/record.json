@@ -1,0 +1,559 @@
+{
+ "world_id": "s_S43_03_dataonly",
+ "set": "single",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "panel",
+ "domain": "westtv",
+ "replicate": 3,
+ "seed": 2838748540,
+ "mode": "dataonly",
+ "tier": "standard",
+ "n_rows": 0,
+ "story": {
+  "id": "westtv",
+  "topic": "politics",
+  "source": {
+   "name": "Replication data for: Opium for the Masses? Conflict-Induced Narcotics Production in Afghanistan",
+   "doi": "doi:10.7910/DVN/26742",
+   "url": "https://doi.org/10.7910/DVN/26742",
+   "publisher": "Review of Economics and Statistics Dataverse",
+   "authors": [
+    "Lind, Jo Thori",
+    "Moene, Karl Ove",
+    "Willumsen, Fredrik"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {
+  "shock": 1.08
+ },
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S43",
+  "S42"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "ATT",
+ "estimand_name": "Average Treatment Effect on the Treated (ATT)",
+ "targets": [
+  "S43"
+ ],
+ "question": "What is the average effect of the military operation on opium cultivation over the province-years in which it was in place?",
+ "truth": 3.1872,
+ "truth_raw": 2.1248,
+ "y_scale": 1.5,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 28387485400,
+   "passed": true,
+   "target": {
+    "S43": {
+     "estimate": 2.208711672164993,
+     "se": 0.12504234631790284,
+     "z": 0.6710660399130649
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "design": "sdid"
+ },
+ "knobs": {
+  "mode": "sdid",
+  "tau": 1.66,
+  "growth": 0.08,
+  "shock": 0.0,
+  "f_slope": 0.13,
+  "noise": 0.15,
+  "lam_gap": 0.59,
+  "a_gap": 2.18,
+  "drift": 0.0
+ },
+ "equations": [
+  "1 treated unit and 40 donors, periods 1\u201326; treatment starts in period 21",
+  "donors: a_i ~ N(0,1), lam_i ~ Uniform(0.5, 1.5) [hidden]",
+  "treated unit: a_1 = max(donors' a) + 2.18;  lam_1 = 80th percentile of donors' lam",
+  "F_t = 0.13\u00b7t + random walk (sd 0.15);  delta_t = random walk (sd 0.2) + 0\u00b71{t > 20}",
+  "Y_it(0) = a_i + delta_t + lam_i\u00b7F_t + N(0, 0.15\u00b2)",
+  "effect_1t = 1.66 \u00b7 (1 + 0.08\u00b7(t \u2212 20))",
+  "Y_it = Y_it(0) + D_it\u00b7effect_it"
+ ],
+ "columns": {
+  "unit": "province",
+  "period": "year",
+  "D": "operation",
+  "Y": "opium_ha"
+ },
+ "hidden": {},
+ "diagnostics": {
+  "units": 41,
+  "periods": 26,
+  "treated units": 1,
+  "synthetic control pre-period RMSE": 2.304,
+  "treated pre-period mean vs donor range": [
+   4.45,
+   -1.5,
+   2.16
+  ],
+  "treated pre-period growth vs donor range": [
+   1.16,
+   -0.15,
+   1.66
+  ]
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "violations": [
+    {
+     "id": "S1.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "Treatment was not assigned at random; the treated provinces were chosen.",
+     "scm_term": "treatment follows unit characteristics",
+     "knobs": {
+      "mode": "sdid"
+     },
+     "shows_in": "description"
+    }
+   ]
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs a multi-level dose assigned at random."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs treatment randomized at two stages."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs clusters with randomly assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "violations": [
+    {
+     "id": "S7.2",
+     "assumption": "No unmeasured confounding given X",
+     "status": "Untestable",
+     "mechanism": "What sets the treated provinces apart (their unrecorded level and their unrecorded sensitivity to common conditions) is not a recorded covariate.",
+     "scm_term": "Y(0) = a_i + delta_t + lam_i\u00b7F_t + e ;  a_i, lam_i unrecorded",
+     "knobs": {
+      "mode": "sdid"
+     },
+     "shows_in": "description"
+    }
+   ]
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs a recorded exposure to other provinces' treatment."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs a separate target population."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs an experimental sample with a short-term surrogate and a second sample with the long-term outcome."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs a mediator that carries the effect."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs two proxies of the hidden confounder."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs an instrument for a binary treatment."
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs an instrument for a binary treatment."
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs a continuous instrument for a binary treatment."
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs an encouragement with one-sided take-up."
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs a continuous instrument for a continuous dose."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs an instrument for a binary treatment."
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs a score with a cutoff that shifts treatment."
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs a score with a cutoff that sets treatment."
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "violated",
+   "links": {
+    "ATT": "main"
+   },
+   "violations": [
+    {
+     "id": "S34.2",
+     "assumption": "Parallel trends without treatment",
+     "status": "Untestable",
+     "mechanism": "The treated province responds more strongly than the average donor to a common factor that trends over time, so it would have pulled away from the donor average without treatment.",
+     "scm_term": "lam_treated \u2260 mean(lam_donors) ;  F_t trends",
+     "knobs": {},
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 4.155604685072907,
+    "se": 0.8544913767530766,
+    "error": 0.9684046850729076,
+    "z": 1.1333112438801691,
+    "miss_ratio": 0.37777041462672306,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs provinces adopting treatment at different dates, with never-treated provinces."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs an untreated subgroup inside the treated group."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs groups whose treatment uptake changes over time."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs a continuous dose with untreated provinces observed before and after."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs treated and untreated groups observed before and after one treatment date."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "violated",
+   "links": {
+    "ATT": "main"
+   },
+   "violations": [
+    {
+     "id": "S41.2",
+     "assumption": "Treated unit lies within the donor range",
+     "status": "Testable",
+     "mechanism": "The treated province's level of `opium_ha` is far above every donor's; no weighted average of donors reaches it.",
+     "scm_term": "a_treated = max(a_donors) + 2.18",
+     "knobs": {
+      "a_gap": 2.18
+     },
+     "shows_in": "data"
+    },
+    {
+     "id": "S41.1",
+     "assumption": "Donors reproduce the treated unit's pre-treatment outcomes",
+     "status": "Testable",
+     "mechanism": "The treated province's level of `opium_ha` is far above every donor's; no weighted average of donors reaches it.",
+     "scm_term": "a_treated = max(a_donors) + 2.18",
+     "knobs": {},
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 6.821492562119213,
+    "se": 0.278558885779454,
+    "error": 3.634292562119212,
+    "z": 13.046765864064463,
+    "miss_ratio": 4.348921954688154,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "also_holds",
+   "links": {
+    "ATT": "main"
+   },
+   "why": "Untreated outcomes follow a low-rank factor model here, which is all the factor-model strategy needs.",
+   "numeric": {
+    "estimate": 3.3861501231200704,
+    "se": 0.1663698895244279,
+    "error": 0.19895012312007054,
+    "z": 1.1958301089744903,
+    "miss_ratio": 0.3986100363248301
+   }
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "target",
+   "links": {
+    "ATT": "main"
+   },
+   "numeric": {
+    "estimate": 3.3130675082474896,
+    "se": 0.18756351947685426,
+    "error": 0.1258675082474896,
+    "z": 0.6710660399130649,
+    "miss_ratio": 0.22368867997102163
+   }
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "violated",
+   "links": {
+    "ATT": "added"
+   },
+   "violations": [
+    {
+     "id": "S44.2",
+     "assumption": "Trend would have continued without treatment",
+     "status": "Untestable",
+     "mechanism": "Common conditions move irregularly from period to period, so a province's own past trend does not predict its path.",
+     "scm_term": "delta_t and F_t are random walks",
+     "knobs": {},
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 4.974818245031532,
+    "se": 0.19322922651917535,
+    "error": 1.7876182450315319,
+    "z": 9.251282930815517,
+    "miss_ratio": 3.0837609769385055,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs a treatment given at several times."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs an assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs a treatment and a mediator both assigned at random."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs a mediator recorded after a single treatment."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs separate instruments for treatment and mediator."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs a mediator and an earlier outcome measurement."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "One aggregate province is treated and the rest never are; each province is one time series. The strategy needs a binary outcome in experimental and observational samples."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S43": 0.6710660399130649
+  },
+  "min_decoy_miss_ratio": 0.37777041462672306,
+  "decoys_run": 3,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [
+   "S34"
+  ],
+  "decoys_clearly_wrong": [
+   "S41",
+   "S44"
+  ],
+  "n_violated": 5,
+  "n_absent": 31,
+  "also_holds": [
+   "S42"
+  ]
+ },
+ "seconds": 0.1
+}

@@ -1,0 +1,249 @@
+{
+  "variables": {
+    "treatment": [
+      "uses"
+    ],
+    "outcome": [
+      "symptoms"
+    ],
+    "covariates": [
+      "hh_size",
+      "heating_degree",
+      "owner",
+      "income_k",
+      "home_sqm"
+    ],
+    "unit_id": [
+      "id"
+    ]
+  },
+  "types": {
+    "id": {
+      "roles": [
+        "unit_id"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 6000
+      }
+    },
+    "hh_size": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 16
+      }
+    },
+    "female_cook": {
+      "roles": [],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "income": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 538
+      }
+    },
+    "heating_degree": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 58
+      }
+    },
+    "owner": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "income_k": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 125
+      }
+    },
+    "home_sqm": {
+      "roles": [
+        "covariates"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 243
+      }
+    },
+    "occupants": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 10
+      }
+    },
+    "pool": {
+      "roles": [],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "home_age": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 102
+      }
+    },
+    "lung_1": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 69
+      }
+    },
+    "lung_2": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 64
+      }
+    },
+    "uses": {
+      "roles": [
+        "treatment"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "survey_concern": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 65
+      }
+    },
+    "symptoms": {
+      "roles": [
+        "outcome"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 690
+      }
+    }
+  },
+  "design": {
+    "method": "S-learner",
+    "time_variable": null,
+    "unit_variable": null
+  },
+  "missingness": {
+    "id": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "hh_size": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "female_cook": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "income": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "heating_degree": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "owner": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "income_k": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "home_sqm": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "occupants": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "pool": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "home_age": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "lung_1": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "lung_2": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "uses": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "survey_concern": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "symptoms": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "transformations": [],
+  "structural_prerequisites": [
+    "missing-by-role",
+    "binary-treatment-validity",
+    "baseline-covariates-precede-treatment",
+    "subgroup-support-by-treatment"
+  ],
+  "provenance": {
+    "source": "dataset profile, causal query, variable contract and LLM proposal",
+    "generated_spec": true,
+    "unresolved_role_ambiguities": []
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "executed_operations": {
+    "column_ops": [],
+    "created_columns": [
+      "ipw_weight"
+    ],
+    "method_constructs": [],
+    "row_filters": []
+  },
+  "method": "IPW",
+  "prechecks": {
+    "binary-treatment-support": {
+      "observed_values": [
+        0,
+        1
+      ],
+      "passed": true
+    },
+    "missing-by-role": {
+      "missing_counts": {
+        "diarrhea_days": 0,
+        "uses_spring": 0
+      },
+      "passed": true
+    },
+    "positivity-under-randomization": {
+      "estimated_randomization_propensity": 0.48183333333333334,
+      "passed": true
+    }
+  },
+  "spec": {
+    "assumption_prechecks": [
+      "missing-by-role",
+      "binary-treatment-support",
+      "positivity-under-randomization"
+    ],
+    "column_ops": [],
+    "method": "IPW",
+    "method_constructs": [],
+    "notes": "Treatment and outcome are complete binary and continuous variables, requiring no transformation. Use the randomized treatment assignment mechanism for ATT weighting; exclude post-treatment satisfaction from adjustment.",
+    "roles": {
+      "cluster_id": null,
+      "covariates": [],
+      "duration": null,
+      "event": null,
+      "instrument_var": [
+        "area_protected"
+      ],
+      "mediator": [],
+      "outcome": "diarrhea_days",
+      "running_var": null,
+      "time_var": null,
+      "treatment": "uses_spring",
+      "unit_id": "id"
+    },
+    "row_filters": [],
+    "weights": {
+      "estimand": "ATT",
+      "propensity_spec": "known_randomization",
+      "type": "ipw"
+    }
+  },
+  "weights": {
+    "estimand": "ATT",
+    "propensity_spec": "known_randomization",
+    "propensity_used": 0.48183333333333334,
+    "type": "ipw",
+    "weight_column": "ipw_weight"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "spec":{
+    "method":"backdoor_adjustment",
+    "roles":{
+      "treatment":"aid",
+      "outcome":"share",
+      "duration":null,
+      "event":null,
+      "covariates":[
+        "east",
+        "precinct_density",
+        "party_id",
+        "church",
+        "union_hh",
+        "share_prev"
+      ],
+      "unit_id":"id",
+      "time_var":null,
+      "running_var":null,
+      "instrument_var":[
+        "density"
+      ],
+      "mediator":[
+
+      ],
+      "cluster_id":null
+    },
+    "row_filters":[
+
+    ],
+    "column_ops":[
+
+    ],
+    "method_constructs":[
+
+    ],
+    "assumption_prechecks":[
+      "missing-by-role",
+      "sparse-instrument"
+    ],
+    "notes":"Use the specified baseline confounders for backdoor adjustment of the binary aid treatment. Exclude follow-up interest because it is measured after treatment."
+  },
+  "execution":{
+    "dataset_path":"\/Users\/rshrestha\/projects\/idbench\/data\/worlds_det\/single\/s_S39_09_full\/data.csv",
+    "method":"backdoor_adjustment",
+    "row_filters_applied":0,
+    "column_operations_applied":0,
+    "method_constructs_applied":0,
+    "rows_before":6000,
+    "rows_after":6000,
+    "columns_before":15,
+    "columns_after":15,
+    "columns_dropped":[
+
+    ],
+    "new_columns":[
+
+    ],
+    "missing_required_columns":[
+
+    ],
+    "assumption_prechecks":{
+      "missing-by-role":{
+        "treatment":{
+          "aid":{
+            "present":true,
+            "missing_count":0,
+            "missing_pct":0.0
+          }
+        },
+        "outcome":{
+          "share":{
+            "present":true,
+            "missing_count":0,
+            "missing_pct":0.0
+          }
+        },
+        "covariates":{
+          "east":{
+            "present":true,
+            "missing_count":0,
+            "missing_pct":0.0
+          },
+          "precinct_density":{
+            "present":true,
+            "missing_count":0,
+            "missing_pct":0.0
+          },
+          "party_id":{
+            "present":true,
+            "missing_count":0,
+            "missing_pct":0.0
+          },
+          "church":{
+            "present":true,
+            "missing_count":0,
+            "missing_pct":0.0
+          },
+          "union_hh":{
+            "present":true,
+            "missing_count":0,
+            "missing_pct":0.0
+          },
+          "share_prev":{
+            "present":true,
+            "missing_count":0,
+            "missing_pct":0.0
+          }
+        },
+        "unit_id":{
+          "id":{
+            "present":true,
+            "missing_count":0,
+            "missing_pct":0.0
+          }
+        },
+        "instrument_var":{
+          "density":{
+            "present":true,
+            "missing_count":0,
+            "missing_pct":0.0
+          }
+        },
+        "duration":{
+
+        },
+        "event":{
+
+        },
+        "time_var":{
+
+        },
+        "running_var":{
+
+        },
+        "mediator":{
+
+        },
+        "cluster_id":{
+
+        }
+      },
+      "sparse-instrument":{
+        "density":{
+          "present":true,
+          "nonmissing_count":6000,
+          "unique_nonmissing":531,
+          "minimum_level_count":1,
+          "flagged_sparse":true
+        }
+      }
+    }
+  }
+}

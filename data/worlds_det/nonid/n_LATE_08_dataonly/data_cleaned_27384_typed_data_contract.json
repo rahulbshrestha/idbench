@@ -1,0 +1,184 @@
+{
+  "variables": {
+    "treatment": [
+      "wfh"
+    ],
+    "outcome": [
+      "calls"
+    ],
+    "instrument": [
+      "won_wfh"
+    ],
+    "mediator": [
+      "job_satisfaction"
+    ],
+    "unit_id": [
+      "id"
+    ],
+    "instrument_var": [
+      "won_wfh"
+    ]
+  },
+  "types": {
+    "id": {
+      "roles": [
+        "unit_id"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 6000
+      }
+    },
+    "tenure": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 128
+      }
+    },
+    "married": {
+      "roles": [],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "commute": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 156
+      }
+    },
+    "union": {
+      "roles": [],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "months_unemp": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 28
+      }
+    },
+    "experience": {
+      "roles": [],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 43
+      }
+    },
+    "won_wfh": {
+      "roles": [
+        "instrument",
+        "instrument_var"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "wfh": {
+      "roles": [
+        "treatment"
+      ],
+      "type": {
+        "dtype": "int64",
+        "missing_pct": 0.0,
+        "n_unique": 2
+      }
+    },
+    "job_satisfaction": {
+      "roles": [
+        "mediator"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 59
+      }
+    },
+    "calls": {
+      "roles": [
+        "outcome"
+      ],
+      "type": {
+        "dtype": "float64",
+        "missing_pct": 0.0,
+        "n_unique": 3022
+      }
+    }
+  },
+  "design": {
+    "method": "IV",
+    "time_variable": null,
+    "unit_variable": null
+  },
+  "missingness": {
+    "id": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "tenure": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "married": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "commute": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "union": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "months_unemp": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "experience": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "won_wfh": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "wfh": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "job_satisfaction": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "calls": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "transformations": [],
+  "structural_prerequisites": [
+    "missing-by-role",
+    "sparse-instrument"
+  ],
+  "provenance": {
+    "source": "dataset profile, causal query, variable contract and LLM proposal",
+    "generated_spec": true,
+    "unresolved_role_ambiguities": []
+  }
+}

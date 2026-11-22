@@ -1,0 +1,650 @@
+{
+ "world_id": "hm_LATE_01_dataonly",
+ "set": "multi",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "xs",
+ "domain": "colombia_vouchers",
+ "replicate": 1,
+ "seed": 3474912239,
+ "mode": "dataonly",
+ "tier": "hard",
+ "n_rows": 1500,
+ "story": {
+  "id": "colombia_vouchers",
+  "topic": "education",
+  "source": {
+   "name": "Replication data for: Vouchers for Private Schooling in Colombia: Evidence from a Randomized Natural Experiment",
+   "doi": "doi:10.7910/DVN/K57TOZ",
+   "url": "https://doi.org/10.7910/DVN/K57TOZ",
+   "publisher": "Joshua Angrist Dataverse",
+   "authors": [
+    "Joshua D. Angrist",
+    "Eric Bettinger",
+    "Erik Bloom",
+    "Elizabeth King",
+    "Michael Kremer"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {
+  "t_u": 0.4
+ },
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S16",
+  "S30"
+ ],
+ "holds_other_estimand": [
+  "S7"
+ ],
+ "estimand": "LATE",
+ "estimand_name": "Local Average Treatment Effect (LATE)",
+ "targets": [
+  "S16",
+  "S30"
+ ],
+ "question": "What is the average effect of attending a private school on years of schooling completed by 21 among the students at the threshold value 0.00 of the poverty score below the voucher threshold who would receive the treatment (attending a private school) if they were above the threshold, and would not receive it otherwise?",
+ "truth": 2.911664750710989,
+ "truth_raw": 1.941109833807326,
+ "y_scale": 1.5,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 34749122390,
+   "passed": true,
+   "target": {
+    "S16": {
+     "estimate": 1.858768646819491,
+     "se": 0.6142543629448965,
+     "z": 0.13405063432202538
+    },
+    "S30": {
+     "estimate": 2.0450671413398256,
+     "se": 1.4717346893859435,
+     "z": 0.0706359021651341
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "protected",
+  "rd": "protected",
+  "did": "ant"
+ },
+ "knobs": {
+  "t_mode": "index",
+  "t0": -0.21,
+  "t_x": 0.73,
+  "t_u": 0.0,
+  "t_z": 1.52,
+  "t_e": 2.29,
+  "p": 0.5,
+  "z_kind": "binary",
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "defier": 0.0,
+  "manip": 0.0,
+  "y_e": 0.0,
+  "y_r": 0.41,
+  "tau_r": 0.37,
+  "flat_w": 0.0,
+  "trend_r": 0.0,
+  "bu": 0.95,
+  "utrend": 0.0,
+  "ant": 0.25,
+  "rho": 0.6,
+  "tau": 0.92,
+  "tau_x2": 0.52,
+  "tau_u": 0.44,
+  "tau_rank": 0.0,
+  "b_tm": 0.0,
+  "m_mode": "natural",
+  "m_t": 0.69,
+  "b_m": 0.41,
+  "m_u": 0.0,
+  "m_w": 0.3,
+  "y_w": 0.65,
+  "y_w_pre": 0.0,
+  "l_t": 0.69,
+  "l_m": 0.43,
+  "l_y": 0.55,
+  "m_z2": 0.0,
+  "y_z2": 0.0,
+  "p_a": 0.8,
+  "y_p1": 0.0,
+  "trend_a": 0.0,
+  "trend_b": 0.0,
+  "trend_ab": 0.0,
+  "g_up": 0.0,
+  "g_level": 0.0,
+  "g_trend": 0.0,
+  "sample": null,
+  "s_x": 0.0,
+  "y_binary": false,
+  "y_cut": 1.2,
+  "q": 0.75,
+  "m_ref": 1.0,
+  "cate_pop": "x2",
+  "late_pop": "e",
+  "hard": true,
+  "nl_t": 0.49,
+  "nl_y": 0.94,
+  "z_natural": false,
+  "released": [
+   "R",
+   "Z"
+  ],
+  "c_t": [
+   0.38,
+   -0.48,
+   0.45
+  ],
+  "c_y": [
+   0.41,
+   0.54,
+   0.41
+  ],
+  "n_noise": 3,
+  "collider": true,
+  "extra_roles": {
+   "C1": "siblings|number of siblings|2|1.2|0",
+   "C2": "attendance_prev|attendance rate the year before, %|91|5|1",
+   "C3": "special_ed|special-education status (1 = yes)",
+   "N1": "parent_income|parents' income, $1000s|40|15|0",
+   "N2": "urban|lives in an urban area (1 = yes)",
+   "N3": "books_home|books at home, tens|5|3|0",
+   "K": "homework_hrs|weekly homework hours at follow-up|5|2|1"
+  },
+  "binary_extras": [
+   "C3",
+   "N2"
+  ]
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)   [hidden] W ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "P1 = 0.8\u00b7U + N(0, 0.6\u00b2)   P2 = 0.8\u00b7U + N(0, 0.6\u00b2)",
+  "R ~ N(0,1)   E = 1{R \u2265 0}",
+  "Z ~ Bernoulli(\u03c3(0\u00b7U))   Zc = Z \u2212 0.5   s = 1",
+  "Z2 ~ Bernoulli(0.5)",
+  "T = 1{-0.21 + 0.73(0.6\u00b7X1 + X2 \u2212 0.45) + 0\u00b7U + 1.52\u00b7s\u00b7Zc + 2.29(E \u2212 0.5) + logistic > 0}",
+  "L = 0.69\u00b7T + 0.5\u00b7X1 + N(0,1)",
+  "M = 0.69\u00b7T + 0.4\u00b7X1 + 0\u00b7U + 0.3\u00b7W + 0.43\u00b7L + 0\u00b7Z2 + N(0,1)",
+  "Rf = R",
+  "Y0part = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 0.95\u00b7U + 0.65\u00b7W + 0.41\u00b7Rf + 0\u00b7Zc + 0\u00b7E + 0\u00b7P1 + 0\u00b7Z2 + 0.55\u00b7L + 0.41\u00b7M + \u03b5y",
+  "effect_i = 0.92 + 0.52\u00b7X2 + 0.44\u00b7U + 0.37\u00b7Rf + 0\u00b7(Y0part at T=0 \u2212 0.27)",
+  "Ycont = Y0part + T\u00b7(effect_i + 0\u00b7M)",
+  "Y = Ycont",
+  "Ypre = X1 + 0.6\u00b7X2 + (0.95 \u2212 0)\u00b7U + 0\u00b7W + (0.41 \u2212 0)\u00b7Rf + 0.25\u00b7T + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "recorded confounders C1 ~ N(0,1), C2 ~ N(0,1), C3 ~ N(0,1) (0/1 if a yes/no column)",
+  "T index += 0.38\u00b7C1 + -0.48\u00b7C2 + 0.45\u00b7C3",
+  "Y0part and Ypre += 0.41\u00b7C1 + 0.54\u00b7C2 + 0.41\u00b7C3",
+  "irrelevant covariates N1 ~ N(0,1), N2 ~ N(0,1), N3 ~ N(0,1) (affect nothing)",
+  "K = 0.6\u00b7T + 0.5\u00b7standardized(Ycont) + N(0, 0.8\u00b2)  (follow-up measure: a bad control)",
+  "hard tier: T index += 0.49\u00b7(X1\u00b2 \u2212 1);  Y0part and Ypre += 0.94\u00b7(X1\u00b2 \u2212 1) + 0.94\u00b7X3\u00b7(X2 \u2212 0.45)"
+ ],
+ "columns": {
+  "X1": "age",
+  "X2": "girl",
+  "X3": "hh_income",
+  "C1": "siblings",
+  "C2": "attendance_prev",
+  "C3": "special_ed",
+  "N1": "parent_income",
+  "N2": "urban",
+  "N3": "books_home",
+  "R": "poverty_stratum",
+  "Z": "won_voucher",
+  "T": "private",
+  "K": "homework_hrs",
+  "Y": "years_school"
+ },
+ "hidden": {
+  "U": "child's motivation",
+  "W": "parents' involvement"
+ },
+ "diagnostics": {
+  "first_stage_F (Z on T)": 95.4,
+  "P(T=1 | Z off)": 0.344,
+  "P(T=1 | Z on)": 0.589,
+  "jump in P(T) at the cutoff (|R| < 0.25)": 0.386,
+  "density ratio at the cutoff: n(0 <= R < 0.2) / n(-0.2 <= R < 0)": 1.1
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "violations": [
+    {
+     "id": "S1.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "Treatment was not randomized: `private` was chosen by the people involved; it depends on `age`, `girl`, `siblings`, `attendance_prev`, `special_ed`, `won_voucher` and whether `poverty_stratum` is at or above the cutoff 0.00.",
+     "scm_term": "T = 1{t0 + t_x(0.6\u00b7X1 + X2) + t_u\u00b7U + t_z\u00b7Z + t_e\u00b7E + logistic > 0}",
+     "knobs": {
+      "t_mode": "index",
+      "t_u": 0.0
+     },
+     "shows_in": "description"
+    }
+   ],
+   "numeric": {
+    "estimate": 5.009242775161758,
+    "se": 0.20894944797680093,
+    "error": 2.0975780244507694,
+    "z": 10.038686604635862,
+    "miss_ratio": 3.3462288682119543,
+    "flag_close": false,
+    "flag_imprecise": false
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "The treatment is binary; there is no multi-level dose."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no second treatment stage."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units are sampled independently; there are no clusters with assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "also_holds",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "why": "No violation shows in the data, and none was left hidden in the SCM (dataonly mode).",
+   "numeric": {
+    "estimate": 2.856321984766475,
+    "se": 0.19180488720265235,
+    "error": -0.05534276594451393,
+    "z": 0.2885367873136688,
+    "miss_ratio": 0.09617892910455625
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units are sampled independently; no network or cluster exposure is recorded."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "All students come from one population; there is no separate target population to carry an effect to."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`years_school` is recorded for the same students as `private`; there is no experimental sample with only short-term outcomes."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No variable on the path from `private` to `years_school` is recorded."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "No pair of proxy measurements of an unrecorded factor is recorded."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "target",
+   "links": {
+    "LATE": "main"
+   },
+   "numeric": {
+    "estimate": 2.7881529702292367,
+    "se": 0.9213815444173448,
+    "error": -0.12351178048175249,
+    "z": 0.13405063432202538,
+    "miss_ratio": 0.04468354477400847
+   }
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": 2.7881529702292367,
+    "se": 0.9213815444173448,
+    "error": -0.12351178048175249,
+    "z": 0.13405063432202538,
+    "miss_ratio": 0.04468354477400847
+   }
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "Identifies a different estimand (ATE), not the one asked for.",
+   "numeric": {
+    "estimate": 2.7881529702292367,
+    "se": 0.9213815444173448,
+    "error": -0.12351178048175249,
+    "z": 0.13405063432202538,
+    "miss_ratio": 0.04468354477400847
+   }
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 2.7881529702292367,
+    "se": 0.9213815444173448,
+    "error": -0.12351178048175249,
+    "z": 0.13405063432202538,
+    "miss_ratio": 0.04468354477400847
+   }
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose and no continuous instrument for it."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "Identifies a different estimand (QTE), not the one asked for.",
+   "numeric": {
+    "estimate": 3.282973261311663,
+    "se": 1.8635857941524252,
+    "error": 0.37130851060067427,
+    "z": 0.19924411946354664,
+    "miss_ratio": 0.06641470648784889
+   }
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "Identifies a different estimand (CATE), not the one asked for.",
+   "numeric": {
+    "estimate": 1.031766689948722,
+    "se": 0.8222343601280265,
+    "error": -1.879898060762267,
+    "z": 2.286328754820653,
+    "miss_ratio": 0.7621095849402176
+   }
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "target",
+   "links": {
+    "LATE": "added"
+   },
+   "numeric": {
+    "estimate": 3.0676007120097384,
+    "se": 2.2076020340789153,
+    "error": 0.15593596129874931,
+    "z": 0.0706359021651341,
+    "miss_ratio": 0.02354530072171137
+   }
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "absent",
+   "links": {
+    "CATE": "added"
+   },
+   "reason": "Identifies a different estimand (CATE), not the one asked for.",
+   "numeric": {
+    "estimate": 3.3324404707395856,
+    "se": 1.8255270284191574,
+    "error": 0.42077572002859653,
+    "z": 0.23049547526720196,
+    "miss_ratio": 0.07683182508906732
+   }
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATE, ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 1.031766689948722,
+    "se": 0.8222343601280265,
+    "error": -1.879898060762267,
+    "z": 2.286328754820653,
+    "miss_ratio": 0.7621095849402176
+   }
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "`years_school` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "There are two outcome measurements per student and one adoption date; adoption is not staggered."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment does not follow a group-by-subgroup rule; there is no untreated subgroup inside the treated group to difference against."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment status is recorded once; there is no change in uptake over time between groups."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose to compare across groups over time."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "`years_school` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are student-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are student-level with one earlier outcome; a latent factor model cannot be estimated."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are student-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "There is one earlier outcome measurement, not a time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no time-varying treatment."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "There is no assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `private` to `years_school` is recorded."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `private` to `years_school` is recorded."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "No variable on the path from `private` to `years_school` is recorded."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No variable on the path from `private` to `years_school` is recorded."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No variable on the path from `private` to `years_school` is recorded."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "There is one sample and a continuous outcome; the probability of necessity needs a binary outcome with experimental and observational data."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S16": 0.13405063432202538,
+   "S30": 0.0706359021651341
+  },
+  "min_decoy_miss_ratio": 3.3462288682119543,
+  "decoys_run": 1,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [],
+  "decoys_clearly_wrong": [
+   "S1"
+  ],
+  "n_violated": 1,
+  "n_absent": 34,
+  "also_holds": [
+   "S7"
+  ]
+ },
+ "seconds": 5.8
+}

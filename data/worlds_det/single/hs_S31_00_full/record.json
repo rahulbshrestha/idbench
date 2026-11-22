@@ -1,0 +1,615 @@
+{
+ "world_id": "hs_S31_00_full",
+ "set": "single",
+ "generator": "idbench.det (hardcoded parametric SCM families; no LLM)",
+ "archetype": "xs",
+ "domain": "incumbency_dis",
+ "replicate": 0,
+ "seed": 1283682342,
+ "mode": "full",
+ "tier": "hard",
+ "n_rows": 1500,
+ "story": {
+  "id": "incumbency_dis",
+  "topic": "politics",
+  "source": {
+   "name": "Replication Data for \"Corruption and the Incumbency Disadvantage: Theory and Evidence\"",
+   "doi": "doi:10.7910/DVN/XTQJEN",
+   "url": "https://doi.org/10.7910/DVN/XTQJEN",
+   "publisher": "The Journal of Politics Dataverse",
+   "authors": [
+    "Klasnja, Marko"
+   ]
+  },
+  "note": "Setting modelled on this study; the data are simulated."
+ },
+ "switched_off_dataonly": {},
+ "identified": true,
+ "withheld_dataonly": [],
+ "hidden_violations": {},
+ "valid_strategies": [
+  "S31",
+  "S29"
+ ],
+ "holds_other_estimand": [],
+ "estimand": "CATE",
+ "estimand_name": "Conditional Average Treatment Effect (CATE)",
+ "targets": [
+  "S31"
+ ],
+ "question": "What is the average effect of holding the mayor's office on party's vote share for municipalities whose value of the party's margin at the previous election lies within 2.24 of the threshold 0.0?",
+ "truth": 21.78171083627275,
+ "truth_raw": 2.178171083627275,
+ "y_scale": 10.0,
+ "passed": true,
+ "attempts": [
+  {
+   "attempt": 0,
+   "data_seed": 12836823420,
+   "passed": true,
+   "target": {
+    "S31": {
+     "estimate": 1.9781353535221062,
+     "se": 0.3339038851596963,
+     "z": 0.5990817687236487
+    }
+   }
+  }
+ ],
+ "decoy_family_choices": {
+  "iv": "none",
+  "rd": "protected",
+  "did": "rtrend"
+ },
+ "knobs": {
+  "t_mode": "sharp",
+  "t0": -0.24,
+  "t_x": 0.65,
+  "t_u": 0.52,
+  "t_z": 1.61,
+  "t_e": 1.41,
+  "p": 0.5,
+  "z_kind": "binary",
+  "z_u": 0.0,
+  "y_z": 0.0,
+  "defier": 0.0,
+  "manip": 0.0,
+  "y_e": 0.0,
+  "y_r": 0.53,
+  "tau_r": 0.0,
+  "flat_w": 0.28,
+  "trend_r": 0.26,
+  "bu": 0.92,
+  "utrend": 0.0,
+  "ant": 0.0,
+  "rho": 0.6,
+  "tau": 0.92,
+  "tau_x2": 0.68,
+  "tau_u": 0.42,
+  "tau_rank": 0.0,
+  "b_tm": 0.0,
+  "m_mode": "natural",
+  "m_t": 0.89,
+  "b_m": 0.59,
+  "m_u": 0.0,
+  "m_w": 0.395,
+  "y_w": 0.61,
+  "y_w_pre": 0.0,
+  "l_t": 0.6,
+  "l_m": 0.45,
+  "l_y": 0.45,
+  "m_z2": 0.0,
+  "y_z2": 0.0,
+  "p_a": 0.8,
+  "y_p1": 0.0,
+  "trend_a": 0.0,
+  "trend_b": 0.0,
+  "trend_ab": 0.0,
+  "g_up": 0.0,
+  "g_level": 0.0,
+  "g_trend": 0.0,
+  "sample": null,
+  "s_x": 0.0,
+  "y_binary": false,
+  "y_cut": 1.2,
+  "q": 0.75,
+  "m_ref": 1.0,
+  "cate_pop": "window",
+  "late_pop": "z",
+  "hard": true,
+  "nl_t": 0.49,
+  "nl_y": 0.88,
+  "z_natural": false,
+  "released": [
+   "R"
+  ],
+  "c_t": [
+   0.38,
+   -0.37,
+   0.34,
+   -0.45
+  ],
+  "c_y": [
+   0.51,
+   0.43,
+   0.49,
+   0.43
+  ],
+  "n_noise": 3,
+  "collider": true,
+  "extra_roles": {
+   "C1": "church|attends religious services weekly (1 = yes)",
+   "C2": "union_hh|union household (1 = yes)",
+   "C3": "news_days|days a week following the news|4|2|0",
+   "C4": "registered_years|years registered to vote|12|8|0",
+   "N1": "homeowner|owns a home (1 = yes)",
+   "N2": "party_id|party identification, 1\u20137|4|1.8|0",
+   "N3": "precinct_density|precinct population density, log|7|1|2",
+   "K": "interest_followup|political interest at follow-up, 1\u20134|2.5|0.8|1"
+  },
+  "binary_extras": [
+   "C1",
+   "C2",
+   "N1"
+  ]
+ },
+ "equations": [
+  "[hidden] U ~ N(0,1)   [hidden] W ~ N(0,1)",
+  "X1 ~ N(0,1)   X2 ~ Bernoulli(0.45)   X3 ~ N(0,1)",
+  "P1 = 0.8\u00b7U + N(0, 0.6\u00b2)   P2 = 0.8\u00b7U + N(0, 0.6\u00b2)",
+  "R ~ N(0,1)   E = 1{R \u2265 0}",
+  "Z ~ Bernoulli(\u03c3(0\u00b7U))   Zc = Z \u2212 0.5   s = 1",
+  "Z2 ~ Bernoulli(0.5)",
+  "T = E",
+  "L = 0.6\u00b7T + 0.5\u00b7X1 + N(0,1)",
+  "M = 0.89\u00b7T + 0.4\u00b7X1 + 0\u00b7U + 0.395\u00b7W + 0.45\u00b7L + 0\u00b7Z2 + N(0,1)",
+  "Rf = R \u2212 clip(R, \u2212w, w), w = 0.28",
+  "Y0part = X1 + 0.6\u00b7X2 + 0.4\u00b7X3 + 0.92\u00b7U + 0.61\u00b7W + 0.53\u00b7Rf + 0\u00b7Zc + 0\u00b7E + 0\u00b7P1 + 0\u00b7Z2 + 0.45\u00b7L + 0.59\u00b7M + \u03b5y",
+  "effect_i = 0.92 + 0.68\u00b7X2 + 0.42\u00b7U + 0\u00b7Rf + 0\u00b7(Y0part at T=0 \u2212 0.27)",
+  "Ycont = Y0part + T\u00b7(effect_i + 0\u00b7M)",
+  "Y = Ycont",
+  "Ypre = X1 + 0.6\u00b7X2 + (0.92 \u2212 0)\u00b7U + 0\u00b7W + (0.53 \u2212 0.26)\u00b7Rf + 0\u00b7T + 0.6\u00b7\u03b5y + \u221a(1 \u2212 0.6\u00b2)\u00b7\u03b5pre",
+  "recorded confounders C1 ~ N(0,1), C2 ~ N(0,1), C3 ~ N(0,1), C4 ~ N(0,1) (0/1 if a yes/no column)",
+  "T index += 0.38\u00b7C1 + -0.37\u00b7C2 + 0.34\u00b7C3 + -0.45\u00b7C4",
+  "Y0part and Ypre += 0.51\u00b7C1 + 0.43\u00b7C2 + 0.49\u00b7C3 + 0.43\u00b7C4",
+  "irrelevant covariates N1 ~ N(0,1), N2 ~ N(0,1), N3 ~ N(0,1) (affect nothing)",
+  "K = 0.6\u00b7T + 0.5\u00b7standardized(Ycont) + N(0, 0.8\u00b2)  (follow-up measure: a bad control)",
+  "hard tier: T index += 0.49\u00b7(X1\u00b2 \u2212 1);  Y0part and Ypre += 0.88\u00b7(X1\u00b2 \u2212 1) + 0.88\u00b7X3\u00b7(X2 \u2212 0.45)"
+ ],
+ "columns": {
+  "X1": "pop_k",
+  "X2": "urban",
+  "X3": "income_idx",
+  "C1": "church",
+  "C2": "union_hh",
+  "C3": "news_days",
+  "C4": "registered_years",
+  "N1": "homeowner",
+  "N2": "party_id",
+  "N3": "precinct_density",
+  "R": "margin",
+  "T": "incumbent",
+  "K": "interest_followup",
+  "Y": "vote_share"
+ },
+ "hidden": {
+  "U": "party's local strength"
+ },
+ "diagnostics": {
+  "jump in P(T) at the cutoff (|R| < 0.25)": 1.0,
+  "density ratio at the cutoff: n(0 <= R < 0.2) / n(-0.2 <= R < 0)": 0.9
+ },
+ "strategies": {
+  "S1": {
+   "strategy": "Randomization",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main"
+   },
+   "violations": [
+    {
+     "id": "S1.2",
+     "assumption": "Treatment was randomly assigned",
+     "status": "By design",
+     "mechanism": "Treatment was not randomized: `incumbent` was set by the rule `margin` >= cutoff, not at random.",
+     "scm_term": "T mode = sharp",
+     "knobs": {
+      "t_mode": "sharp",
+      "t_u": 0.52
+     },
+     "shows_in": "data + description"
+    }
+   ],
+   "numeric": {
+    "estimate": 26.245243403087244,
+    "se": 1.5361638021154604,
+    "error": 4.463532566814492,
+    "z": 2.9056358186983275,
+    "miss_ratio": 0.9685452728994426,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S2": {
+   "strategy": "Randomized dose",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "main"
+   },
+   "reason": "The treatment is binary; there is no multi-level dose."
+  },
+  "S4": {
+   "strategy": "Sequential randomization",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no second treatment stage."
+  },
+  "S6": {
+   "strategy": "Two-stage randomization",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "main"
+   },
+   "reason": "Units are sampled independently; there are no clusters with assigned coverage."
+  },
+  "S7": {
+   "strategy": "Backdoor adjustment",
+   "kind": "violated",
+   "links": {
+    "ATE": "main",
+    "ATT": "main",
+    "CATE": "main",
+    "QTE": "main",
+    "DOSE_RESPONSE": "main"
+   },
+   "violations": [
+    {
+     "id": "S7.1",
+     "assumption": "Overlap: every covariate level has treated and untreated units",
+     "status": "Testable",
+     "mechanism": "Treatment is a deterministic function of recorded variables, so no covariate profile contains both treated and untreated municipalities.",
+     "scm_term": "T = 1{R >= 0}",
+     "knobs": {
+      "t_mode": "sharp"
+     },
+     "shows_in": "data"
+    }
+   ],
+   "numeric": {
+    "estimate": 19.574878129313454,
+    "se": 1.9104350021063072,
+    "error": -2.2068327069592963,
+    "z": 1.1551467097944723,
+    "miss_ratio": 0.3850489032648241,
+    "flag_close": false,
+    "flag_imprecise": true
+   }
+  },
+  "S11": {
+   "strategy": "Exposure mapping",
+   "kind": "absent",
+   "links": {
+    "SPILLOVER": "added"
+   },
+   "reason": "Units are sampled independently; no network or cluster exposure is recorded."
+  },
+  "S12": {
+   "strategy": "Transportability",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "All municipalities come from one population; there is no separate target population to carry an effect to."
+  },
+  "S13": {
+   "strategy": "Surrogate index",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "`vote_share` is recorded for the same municipalities as `incumbent`; there is no experimental sample with only short-term outcomes."
+  },
+  "S14": {
+   "strategy": "Front-door adjustment",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "No variable on the path from `incumbent` to `vote_share` is recorded."
+  },
+  "S15": {
+   "strategy": "Proximal inference",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added",
+    "CATE": "added"
+   },
+   "reason": "No pair of proxy measurements of an unrecorded factor is recorded."
+  },
+  "S16": {
+   "strategy": "IV",
+   "kind": "absent",
+   "links": {
+    "LATE": "main"
+   },
+   "reason": "No instrument is recorded: no variable shifts `incumbent` from outside the municipality's own choice."
+  },
+  "S18": {
+   "strategy": "IV with homogeneity",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `incumbent` from outside the municipality's own choice."
+  },
+  "S19": {
+   "strategy": "IV with full support",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `incumbent` from outside the municipality's own choice."
+  },
+  "S20": {
+   "strategy": "IV with no always-takers",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `incumbent` from outside the municipality's own choice."
+  },
+  "S23": {
+   "strategy": "Nonparametric IV",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose and no continuous instrument for it."
+  },
+  "S24": {
+   "strategy": "IV quantile regression",
+   "kind": "absent",
+   "links": {
+    "QTE": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `incumbent` from outside the municipality's own choice."
+  },
+  "S29": {
+   "strategy": "Sharp RDD",
+   "kind": "also_holds",
+   "links": {
+    "CATE": "added"
+   },
+   "why": "The outcome is continuous in the score at the cutoff, so the continuity-based design holds.",
+   "numeric": {
+    "estimate": 15.689468334852181,
+    "se": 4.2985652404165595,
+    "error": -6.0922425014205706,
+    "z": 1.417273476307688,
+    "miss_ratio": 0.47242449210256265
+   }
+  },
+  "S30": {
+   "strategy": "Fuzzy RDD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Identifies a different estimand (LATE), not the one asked for.",
+   "numeric": {
+    "estimate": 18.07653793087963,
+    "se": 4.785711665787716,
+    "error": -3.7051729053931215,
+    "z": 0.7742156578050466,
+    "miss_ratio": 0.25807188593501557
+   }
+  },
+  "S31": {
+   "strategy": "Local randomization RDD",
+   "kind": "target",
+   "links": {
+    "CATE": "added"
+   },
+   "numeric": {
+    "estimate": 19.78135353522106,
+    "se": 3.339038851596963,
+    "error": -2.0003573010516895,
+    "z": 0.5990817687236487,
+    "miss_ratio": 0.1996939229078829
+   }
+  },
+  "S32": {
+   "strategy": "RDD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added",
+    "ATT": "added"
+   },
+   "reason": "Identifies a different estimand (ATE, ATT), not the one asked for.",
+   "numeric": {
+    "estimate": 15.689468334852181,
+    "se": 4.2985652404165595,
+    "error": -6.0922425014205706,
+    "z": 1.417273476307688,
+    "miss_ratio": 0.47242449210256265
+   }
+  },
+  "S34": {
+   "strategy": "DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "`vote_share` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S35": {
+   "strategy": "Staggered DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "There are two outcome measurements per municipality and one adoption date; adoption is not staggered."
+  },
+  "S36": {
+   "strategy": "Triple differences",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "Treatment does not follow a group-by-subgroup rule; there is no untreated subgroup inside the treated group to difference against."
+  },
+  "S37": {
+   "strategy": "Fuzzy DiD",
+   "kind": "absent",
+   "links": {
+    "LATE": "added"
+   },
+   "reason": "Treatment status is recorded once; there is no change in uptake over time between groups."
+  },
+  "S38": {
+   "strategy": "Continuous DiD",
+   "kind": "absent",
+   "links": {
+    "DOSE_RESPONSE": "added"
+   },
+   "reason": "The treatment is binary; there is no continuous dose to compare across groups over time."
+  },
+  "S39": {
+   "strategy": "DiD with strong assumptions",
+   "kind": "absent",
+   "links": {
+    "ATE": "added"
+   },
+   "reason": "`vote_share` is measured once; there is no earlier measurement of the outcome."
+  },
+  "S41": {
+   "strategy": "Synthetic control",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are municipality-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S42": {
+   "strategy": "Factor models",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are municipality-level with one earlier outcome; a latent factor model cannot be estimated."
+  },
+  "S43": {
+   "strategy": "Synthetic DiD",
+   "kind": "absent",
+   "links": {
+    "ATT": "main"
+   },
+   "reason": "The data are municipality-level with one earlier outcome; there is no long pre-treatment series and no donor pool."
+  },
+  "S44": {
+   "strategy": "Interrupted time series",
+   "kind": "absent",
+   "links": {
+    "ATT": "added"
+   },
+   "reason": "There is one earlier outcome measurement, not a time series."
+  },
+  "S45": {
+   "strategy": "Sequential exchangeability with g-methods",
+   "kind": "absent",
+   "links": {
+    "DTR": "main"
+   },
+   "reason": "Treatment is given once; there is no time-varying treatment."
+  },
+  "S48": {
+   "strategy": "Randomization plus sequential exchangeability for adherence",
+   "kind": "absent",
+   "links": {
+    "DTR": "added"
+   },
+   "reason": "There is no assigned multi-stage strategy with recorded adherence."
+  },
+  "S49": {
+   "strategy": "Randomized treatment and mediator",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `incumbent` to `vote_share` is recorded."
+  },
+  "S50": {
+   "strategy": "No unmeasured treatment or mediator confounding",
+   "kind": "absent",
+   "links": {
+    "CDE": "main"
+   },
+   "reason": "No variable on the path from `incumbent` to `vote_share` is recorded."
+  },
+  "S51": {
+   "strategy": "Imai et al. sequential ignorability",
+   "kind": "absent",
+   "links": {
+    "NDE": "main",
+    "NIE": "main"
+   },
+   "reason": "No variable on the path from `incumbent` to `vote_share` is recorded."
+  },
+  "S55": {
+   "strategy": "IV mediation",
+   "kind": "absent",
+   "links": {
+    "CDE": "added",
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No instrument is recorded: no variable shifts `incumbent` from outside the municipality's own choice."
+  },
+  "S56": {
+   "strategy": "DiD mediation",
+   "kind": "absent",
+   "links": {
+    "NDE": "added",
+    "NIE": "added"
+   },
+   "reason": "No variable on the path from `incumbent` to `vote_share` is recorded."
+  },
+  "S59": {
+   "strategy": "Experimental and observational data plus monotonicity",
+   "kind": "absent",
+   "links": {
+    "PN": "main"
+   },
+   "reason": "There is one sample and a continuous outcome; the probability of necessity needs a binary outcome with experimental and observational data."
+  }
+ },
+ "scores": {
+  "target_z": {
+   "S31": 0.5990817687236487
+  },
+  "min_decoy_miss_ratio": 0.3850489032648241,
+  "decoys_run": 2,
+  "decoys_close_to_truth": [],
+  "decoys_imprecise": [
+   "S1",
+   "S7"
+  ],
+  "decoys_clearly_wrong": [],
+  "n_violated": 2,
+  "n_absent": 34,
+  "also_holds": [
+   "S29"
+  ]
+ },
+ "seconds": 2.1
+}

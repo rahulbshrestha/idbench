@@ -1,0 +1,101 @@
+{
+  "transformation_spec_executed": {
+    "method": "PSW",
+    "roles": {
+      "treatment": "uses_spring",
+      "outcome": "diarrhea_days",
+      "duration": null,
+      "event": null,
+      "covariates": [
+        "hh_size",
+        "female_head",
+        "ecoli_base",
+        "distance_km",
+        "insured_before",
+        "household_size",
+        "diarrhea_base"
+      ],
+      "unit_id": "id",
+      "time_var": null,
+      "running_var": null,
+      "instrument_var": [
+        "area_protected"
+      ],
+      "mediator": [],
+      "cluster_id": null
+    },
+    "row_filters": [
+      {
+        "type": "drop_missing_any",
+        "cols": [
+          "uses_spring",
+          "diarrhea_days"
+        ],
+        "why": "Treatment and outcome are required for ATT estimation."
+      }
+    ],
+    "column_ops": [],
+    "method_constructs": [],
+    "weights": {
+      "type": "ipw",
+      "propensity_spec": "binlogit(hh_size,female_head,ecoli_base,distance_km,insured_before,household_size,diarrhea_base)",
+      "estimand": "ATT"
+    },
+    "assumption_prechecks": [
+      "missing-by-role",
+      "treatment-binary-support",
+      "positivity-for-controls",
+      "instrument-excluded-from-propensity-model",
+      "pre-treatment-covariates-only"
+    ],
+    "notes": "Estimate the ATT among households using the spring, with propensity weighting based on observed pre-treatment confounders. Keep area_protected as an instrument metadata field, not a propensity covariate; exclude follow-up satisfaction to avoid post-treatment leakage."
+  },
+  "execution": {
+    "dataset_path": "/Users/rshrestha/projects/idbench/data/worlds_det/single/hs_S15_01_dataonly/data.csv",
+    "cleaned_path": "/Users/rshrestha/projects/idbench/data/worlds_det/single/hs_S15_01_dataonly/data_cleaned_27373.csv",
+    "initial_rows": 1500,
+    "final_rows": 1500,
+    "rows_dropped": 0,
+    "propensity_column": "propensity_score",
+    "weight_column": "ipw_weight",
+    "rows_with_propensity_scores": 1500,
+    "precheck_results": {
+      "missing-by-role": {
+        "treatment_missing_after_filter": 0,
+        "outcome_missing_after_filter": 0,
+        "covariate_complete_rows": 1500
+      },
+      "treatment-binary-support": {
+        "values": [
+          0,
+          1
+        ],
+        "passed": true
+      },
+      "positivity-for-controls": {
+        "control_propensity_min": 0.08359365509209038,
+        "control_propensity_max": 0.8460262317856948,
+        "passed": true
+      },
+      "instrument-excluded-from-propensity-model": {
+        "instrument_columns": [
+          "area_protected"
+        ],
+        "excluded": true,
+        "passed": true
+      },
+      "pre-treatment-covariates-only": {
+        "covariates": [
+          "hh_size",
+          "female_head",
+          "ecoli_base",
+          "distance_km",
+          "insured_before",
+          "household_size",
+          "diarrhea_base"
+        ],
+        "passed": true
+      }
+    }
+  }
+}

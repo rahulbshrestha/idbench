@@ -1,0 +1,30 @@
+A rural savings experiment that offered simple boxes and locked boxes for health savings. The data contain 1,500 rows.
+
+`age`, `female`, `income`, `hh_members`, `land_acres`, `dist_market`, `livestock` and `roof_metal` were recorded at baseline, before `used_box`. `offered_box` records whether the person was offered a savings box. It was determined by chance. `lockbox` records whether the person received a separate reminder aimed at `savings`, assigned by a separate lottery. `used_box` was assigned by a computer-generated lottery. `emerg_prev` is the same outcome as `health_spend`, measured once earlier; it was measured before `used_box` began. `earmarked` and `savings` were measured after `used_box` began and before `health_spend`. `savings_followup` comes from the follow-up survey. Apart from its effect on `used_box`, `offered_box` has no effect on `health_spend`. Without `used_box`, the change from `emerg_prev` to `health_spend` would on average have been the same for people that took `used_box` as for comparable people that did not. Nothing unrecorded affects both `savings` and `health_spend`. Apart from its effect on `savings`, `lockbox` has no effect on `health_spend`.
+
+
+
+## Variables
+
+| Column | Meaning |
+|---|---|
+| `age` | age in years |
+| `female` | female (1 = yes) |
+| `income` | weekly income, $ |
+| `hh_members` | household members |
+| `land_acres` | land owned, acres |
+| `dist_market` | km to the nearest market |
+| `livestock` | livestock units |
+| `roof_metal` | metal roof (1 = yes) |
+| `offered_box` | offered a savings box (1 = yes) |
+| `lockbox` | offered a locked box (1 = yes) |
+| `used_box` | used the box (1 = yes) |
+| `earmarked` | savings earmarked for health, % |
+| `savings` | health savings, $ |
+| `emerg_prev` | unaffordable emergencies before |
+| `savings_followup` | savings at follow-up, $10s |
+| `health_spend` | preventive health spending, $ |
+
+## Question
+
+What is the average effect of using a savings box on preventive health spending that does not run through health savings, that is, with health savings kept at the value it would take without the treatment?

@@ -1,0 +1,25 @@
+National survey records of adults around the age of Medicare eligibility. The data contain 1,500 rows.
+
+`income_k`, `female`, `bmi_base`, `insured_before`, `household_size`, `smoker` and `distance_km` were recorded at baseline, before `medicare`. `age_q` is age in quarters relative to the 65th birthday (0.0), the age of Medicare eligibility. `medicare` was chosen by the adults and the staff working with them; the choice took account of information recorded at baseline. Nothing else entered the choice. `satisfaction` comes from the follow-up survey. Nothing else changes for adults at the cutoff of `age_q`.
+
+
+
+## Variables
+
+| Column | Meaning |
+|---|---|
+| `income_k` | household income, $1000s |
+| `female` | female (1 = yes) |
+| `bmi_base` | body-mass index |
+| `insured_before` | insured in the year before (1 = yes) |
+| `household_size` | household members |
+| `smoker` | current smoker (1 = yes) |
+| `distance_km` | km to the nearest clinic |
+| `age_q` | age relative to 65, quarters |
+| `medicare` | covered by Medicare (1 = yes) |
+| `satisfaction` | satisfaction with care at follow-up, 0–10 |
+| `oop` | out-of-pocket spending, $100s |
+
+## Question
+
+What is the average effect of Medicare coverage on out-of-pocket spending among the adults at the threshold value 0.0 of the age relative to 65 who would receive the treatment (Medicare coverage) if they were above the threshold, and would not receive it otherwise?
